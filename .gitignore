@@ -1,0 +1,46 @@
+# Environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# WordPress runtime files
+/wordpress/
+/.wordpress-playground/
+/.playground/
+wp-content/database/
+wp-content/uploads/
+wp-content/cache/
+wp-content/upgrade/
+wp-content/backup*/
+wp-content/plugins/woocommerce/
+wp-content/plugins/akismet/
+
+# Database files and backups
+*.sql
+*.sql.gz
+*.dump
+*.ibd
+*.ibdata*
+*.log
+logs/
+
+# Installed dependencies
+node_modules/
+vendor/
+*.sqlite
+*.sqlite3
+*.db
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+.codex/
+*.private.md
+AGENTS.md
+assignment.md
+design-reference/

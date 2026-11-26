@@ -1,0 +1,93 @@
+/*
+Theme Name: BagPicker
+Description: En enkel butiksmall för BagPicker.
+Version: 1.0.0
+Text Domain: bagpicker
+*/
+
+:root {
+	color-scheme: light;
+	font-family: Arial, sans-serif;
+	color: #18231f;
+	background: #f7f8f6;
+}
+
+body {
+	margin: 0;
+	line-height: 1.6;
+}
+
+a {
+	color: #174b38;
+}
+
+.site-header,
+.site-main,
+.site-footer {
+	width: min(100% - 2rem, 68rem);
+	margin-inline: auto;
+}
+
+.site-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding-block: 1.25rem;
+	border-bottom: 1px solid #d9dfdb;
+}
+
+.site-title {
+	margin: 0;
+	font-size: 1.25rem;
+}
+
+.site-title a {
+	text-decoration: none;
+}
+
+.site-navigation ul {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.site-main {
+	min-height: 65vh;
+	padding-block: 3rem;
+}
+
+.home-intro {
+	max-width: 42rem;
+	padding-block: 3rem;
+}
+
+.home-intro h1 {
+	max-width: 12ch;
+	font-size: clamp(2.5rem, 8vw, 5rem);
+	line-height: 1.05;
+}
+
+.button-link {
+	display: inline-block;
+	padding: 0.7rem 1rem;
+	border-radius: 0.25rem;
+	background: #174b38;
+	color: #fff;
+	text-decoration: none;
+}
+
+.site-footer {
+	padding-block: 1.5rem;
+	border-top: 1px solid #d9dfdb;
+}
+
+@media (max-width: 36rem) {
+	.site-header {
+		align-items: flex-start;
+		flex-direction: column;
+	}
+}

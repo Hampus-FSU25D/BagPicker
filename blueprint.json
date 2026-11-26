@@ -1,0 +1,41 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "preferredVersions": {
+    "wp": "7.1.5",
+    "php": "8.3"
+  },
+  "login": true,
+  "steps": [
+    {
+      "step": "setSiteLanguage",
+      "language": "sv_SE"
+    },
+    {
+      "step": "installPlugin",
+      "ifAlreadyInstalled": "skip",
+      "pluginData": {
+        "resource": "wordpress.org/plugins",
+        "slug": "woocommerce"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "activatePlugin",
+      "pluginPath": "woocommerce/woocommerce.php"
+    },
+    {
+      "step": "activateTheme",
+      "themeFolderName": "bagpicker"
+    },
+    {
+      "step": "activatePlugin",
+      "pluginPath": "bagpicker/bagpicker.php"
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php require_once '/wordpress/wp-load.php'; if (!get_option('bagpicker_local_setup_complete')) { update_option('blogname', 'BagPicker'); update_option('blogdescription', 'Golfutrustning och hjälp att bygga din bag.'); update_option('woocommerce_default_country', 'SE'); update_option('woocommerce_currency', 'SEK'); update_option('woocommerce_currency_pos', 'right_space'); update_option('woocommerce_price_decimal_sep', ','); update_option('woocommerce_price_thousand_sep', ' '); update_option('woocommerce_price_num_decimals', '2'); update_option('WPLANG', 'sv_SE'); if (class_exists('WC_Product_Simple') && !get_page_by_path('testprodukt-golfklubba', OBJECT, 'product')) { $product = new WC_Product_Simple(); $product->set_name('Testprodukt – Golfklubba'); $product->set_slug('testprodukt-golfklubba'); $product->set_status('publish'); $product->set_regular_price('999'); $product->set_catalog_visibility('visible'); $product->set_stock_status('instock'); $product->set_virtual(true); $product->set_description('Illustrativ lokal testprodukt för att kontrollera butikens flöde. Produkten är fiktiv och ska inte beställas.'); $product->save(); } update_option('bagpicker_local_setup_complete', 'yes'); }"
+    }
+  ]
+}
