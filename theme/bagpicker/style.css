@@ -33,6 +33,10 @@ html {
 }
 
 body {
+	display: flex;
+	min-height: 100vh;
+	min-height: 100svh;
+	flex-direction: column;
 	margin: 0;
 	line-height: 1.6;
 }
@@ -156,6 +160,7 @@ summary:focus-visible {
 }
 
 .site-main {
+	flex: 1 0 auto;
 	width: min(100% - var(--page-gutter) * 2, var(--content-width));
 	margin-inline: auto;
 }
