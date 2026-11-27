@@ -1,10 +1,14 @@
-﻿# BagPicker catalog research candidates
+# BagPicker demo catalog
 
 ## Status
 
-research-candidates.json is a research staging file, not a WooCommerce import file. It contains 181 distinct source records across six club categories from the pinned Golf Equipment Database snapshot. All are marked research_candidate and import_ready: false. Two brand/model names recur across categories (Srixon ZX5 Mk II and ZX7 Mk II), representing different club types.
+`research-candidates.json` remains the unchanged source/staging dataset. `products.json` is the reusable import dataset: 181 candidate club models plus 15 documented golf bag models, with internal SKU, source-linked specifications, simulated SEK prices and stock, WooCommerce attributes, BagPicker metadata and limited demonstration variations. It contains 196 parent products and 293 variations.
 
-The source records preserve model, brand, year, category, and source specifications. Unknown facts remain null or unknown. No purchasable variation is generated from a Cartesian combination of loft, handedness, flex, wedge configuration, or iron position. The source's loft and iron-position details remain under source_record until checked against actual retail offers.
+The store is an educational demonstration. Retailer availability is not required. Prices, stock and purchasing are simulated and must not be presented as verified retailer information. Import products once into each WordPress environment; then use WooCommerce Admin to maintain them. No external product API is needed at runtime.
+
+Pricing uses source MSRP only as relative positioning, applies category-specific multipliers and age reductions, rounds to retail-style amounts, and clamps to the category ranges in `products.json`. Prices are generated demo values, not currency conversions or market observations. Stock is deterministic for reproducibility; most products are in stock and a small subset are out of stock.
+
+Variations use a limited selection of nominal lofts or documented iron positions. SKUs are BagPicker identifiers, not manufacturer part numbers. Iron variations are demo set compositions assembled from documented per-club specifications, not claims about authentic retail packages. Swing speed ranges, carry predictions and fitting estimates are excluded.
 
 ## Source and license
 
@@ -25,12 +29,17 @@ The live export endpoint was also inspected on 2026-11-27. Its metadata reports 
 - GolfData (https://golfdata.co/license/, https://golfdata.co/terms/, https://golfdata.co/docs/) allows certain published index data under CC BY 4.0 and describes keyless API access, but prohibits redistributing bulk API records as another dataset. Its prices are observations, not retailer guarantees, and are not specifically Swedish. Not incorporated.
 - iFroth Golf (https://ifrothgolf.com/data) states that its gear data is CC BY 4.0 and the endpoint needs no key. Its page advertises approximate GBP/USD/AUD prices and retailer availability. The API returned HTTP 402 “DEPLOYMENT_DISABLED” when accessed on 2026-11-27, so no records were incorporated.
 - Channel3 (https://channel3.ai/developers) advertises product offers, API keys, and sales commissions. A clear open-data redistribution license was not found on the developer page. Not incorporated; no key or paid account created.
-- Callaway Media Europe (https://callawaymedia.com/europe/), Titleist Media Center (https://mediacenter.titleist.com/en-US/assets/), and TaylorMade/PING websites were checked for image sources. Access to an asset library does not establish reuse permission. TaylorMade's terms prohibit copying or distributing website materials without prior written consent; PING's terms also restrict reproducing and distributing content. No images were downloaded or included.
+- Manufacturer product images were not included because reuse permission was not established. The catalog instead uses three clearly identified CC0 / CC BY category placeholders described below.
 
-## Required enrichment before import
+## Product and image sources
 
-For each candidate, verify the current manufacturer model and official specification URL, new-product availability from a Swedish retailer, a stable internal WooCommerce SKU, SEK price and observation date, and exact purchasable variations. Record an image URL and usage permission only when established. Do not promote a candidate to import_ready until required facts and category-specific metadata are checked.
+Bag models are selected from official [Titleist](https://www.titleist.com/golf-bag-selector/en/app.html?sendResult=true) and [PING](https://ping.com/en-us/shop/bags?page=1) catalogues. Product facts and types are linked on each product record. Prices and stock are simulated.
 
-For iron sets, keep per-iron source specifications separate from an actual purchasable set composition. For every club, verify each option combination against a real offer; model-level handedness and loft fields are not a purchasable-variant matrix.
+No suitable reuse-cleared photos of exact catalog models were found. The three Media Library assets are category placeholders, not product photos: [Golf-driver 1.jpg](https://commons.wikimedia.org/wiki/File:Golf-driver_1.jpg) by Skitterphoto (CC0), [Golf clubs.jpg](https://commons.wikimedia.org/wiki/File:Golf_clubs.jpg) by post406 / Jeff Egnaczyk (CC BY 2.0), and [Golf bag and clubs.jpg](https://commons.wikimedia.org/wiki/File:Golf_bag_and_clubs.jpg) by Alejandrocuadro (CC0). Product alt text and attachment descriptions identify the images as illustrative placeholders. The importer downloads these fixed files during import and records author, license and source on each attachment. It does not request images during normal operation.
 
-_bagpicker_enabled is no for every candidate. Classifications and their sources remain blank pending review against the project research and manufacturer evidence. source_record.msrp is retained only as source data; it is not mapped to a SEK retail price or used as a price.
+Genuine model-specific images obtained: 0. Additional gallery images: 0. Products assigned placeholders: 196. No product-specific image without established reuse rights was included.
+
+## Import
+
+`import.php` uses WordPress APIs and WooCommerce CRUD. In Docker, the `catalog/` directory is mounted read-only inside the plugin; run the PHP command in the project README to invoke `bagpicker_import_demo_catalog()` with WordPress bootstrapped. The importer matches parents and variations by stable SKU, reuses the seven product categories and six global attributes, creates missing attribute/tag terms, saves BagPicker metadata, and downloads and assigns the licensed category images. Its function accepts a category slug to keep local Playground requests small. Reruns update matching products and media attachments rather than creating duplicates. It does not reset or write directly to the database.
+`research-candidates.json` is preserved for attribution and provenance. The source snapshot lacks field-level citations; product descriptions disclose this limitation. Classifications are only populated from source fields that map clearly to approved BagPicker values; optional fields otherwise remain unset. Normal catalog editing remains in WooCommerce Admin.
