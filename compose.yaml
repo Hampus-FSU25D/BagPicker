@@ -32,6 +32,7 @@ services:
       - wordpress_data:/var/www/html
       - ./theme/bagpicker:/var/www/html/wp-content/themes/bagpicker
       - ./plugin/bagpicker:/var/www/html/wp-content/plugins/bagpicker
+      - ./catalog:/var/www/html/wp-content/plugins/bagpicker/catalog:ro
 
 volumes:
   db_data:

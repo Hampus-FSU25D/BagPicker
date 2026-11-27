@@ -47,3 +47,6 @@
 		</div>
 	</div>
 </header>
+<aside class="demo-notice" aria-label="Information om utbildningsbutiken">
+	<p><strong>Utbildningsdemo.</strong> Priser, lager och köpflöde är simulerade. Kategoribilder kan vara platshållare och visa en annan modell.</p>
+</aside>

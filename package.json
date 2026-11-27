@@ -2,7 +2,7 @@
   "name": "bagpicker",
   "private": true,
   "scripts": {
-    "dev": "wp-playground-cli start --skip-browser --port=9400 --wp=7.1.5 --php=8.3 --blueprint=blueprint.json --no-auto-mount --mount=./theme/bagpicker:/wordpress/wp-content/themes/bagpicker --mount=./plugin/bagpicker:/wordpress/wp-content/plugins/bagpicker"
+    "dev": "wp-playground-cli start --skip-browser --port=9400 --wp=7.1.5 --php=8.3 --blueprint=blueprint.json --no-auto-mount --mount=./theme/bagpicker:/wordpress/wp-content/themes/bagpicker --mount=./plugin/bagpicker:/wordpress/wp-content/plugins/bagpicker --mount=./catalog:/wordpress/wp-content/plugins/bagpicker/catalog"
   },
   "devDependencies": {
     "@wp-playground/cli": "3.1.54"
