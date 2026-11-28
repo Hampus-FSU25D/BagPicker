@@ -32,7 +32,7 @@ function bagpicker_import_demo_catalog($category_filter = '') {
 	$report = array('models' => 0, 'created' => 0, 'updated' => 0, 'variations' => 0, 'images_assigned' => 0, 'image_warnings' => array(), 'errors' => array());
 	foreach ($products as $data) {
 		try {
-			$image_id = bagpicker_import_image($data['image'], $report);
+			$image_id = bagpicker_catalog_image_id($data['sku'], $data['name'], $report);
 			$product_id = wc_get_product_id_by_sku($data['sku']);
 			$product = $product_id ? wc_get_product($product_id) : false;
 			$was_existing = $product instanceof WC_Product;
@@ -54,6 +54,11 @@ function bagpicker_import_demo_catalog($category_filter = '') {
 			$product->set_category_ids(array(bagpicker_import_category_id($data['category']['slug'])));
 			$product->set_tag_ids(array(bagpicker_import_brand_tag($data['brand'])));
 			$product->set_image_id($image_id);
+			$image_entry = bagpicker_catalog_image_entry($data['sku'], $data['name']);
+			if ($image_entry) {
+				$product->update_meta_data('_bagpicker_image_status', sanitize_key($image_entry['status'] ?? 'missing'));
+				$product->update_meta_data('_bagpicker_product_image_alt', sanitize_text_field($image_entry['alt'] ?? $data['name'] . ' – Produktbild saknas'));
+			}
 			$product->set_attributes(bagpicker_import_attributes($data['attributes']));
 			bagpicker_import_product_metadata($product, $data['bagpicker_metadata']);
 
@@ -89,6 +94,129 @@ function bagpicker_import_demo_catalog($category_filter = '') {
 		}
 	}
 
+	return $report;
+}
+
+function bagpicker_catalog_image_manifest() {
+	static $loaded = false;
+	static $cached_manifest = null;
+	if ($loaded) {
+		return $cached_manifest;
+	}
+	$loaded = true;
+	$path = __DIR__ . '/images.json';
+	$manifest = is_readable($path) ? json_decode(file_get_contents($path), true) : null;
+	if (!is_array($manifest) || (int) ($manifest['schema_version'] ?? 0) !== 1 || empty($manifest['assets']) || empty($manifest['products'])) {
+		$cached_manifest = new WP_Error('bagpicker_image_manifest_invalid', 'catalog/images.json saknas eller har ett ogiltigt format.');
+		return $cached_manifest;
+	}
+	$cached_manifest = $manifest;
+	return $cached_manifest;
+}
+
+function bagpicker_catalog_image_entry($sku, $product_name = '') {
+	$manifest = bagpicker_catalog_image_manifest();
+	if (is_wp_error($manifest)) {
+		return null;
+	}
+	return $manifest['products'][$sku] ?? array(
+		'asset_id' => $manifest['fallback_asset_id'] ?? 'missing-product',
+		'status' => 'placeholder',
+		'alt' => ($product_name ? $product_name . ' – ' : '') . 'Produktbild saknas',
+	);
+}
+
+function bagpicker_catalog_image_id($sku, $product_name, &$report) {
+	$manifest = bagpicker_catalog_image_manifest();
+	if (is_wp_error($manifest)) {
+		throw new RuntimeException($manifest->get_error_message());
+	}
+	$entry = bagpicker_catalog_image_entry($sku, $product_name);
+	if (!$entry || empty($entry['asset_id']) || empty($manifest['assets'][$entry['asset_id']])) {
+		throw new RuntimeException('SKU saknar en giltig bild i katalogens bildmanifest: ' . $sku);
+	}
+	$asset_id = sanitize_key($entry['asset_id']);
+	$attachment_id = bagpicker_catalog_local_image_attachment($asset_id, $manifest['assets'][$entry['asset_id']]);
+	if ($attachment_id && !empty($entry['status']) && $entry['status'] === 'placeholder') {
+		$report['image_placeholders'] = ($report['image_placeholders'] ?? 0) + 1;
+	}
+	return $attachment_id;
+}
+
+function bagpicker_catalog_local_image_attachment($asset_id, $asset) {
+	$existing = get_posts(array(
+		'post_type' => 'attachment',
+		'post_status' => 'inherit',
+		'posts_per_page' => 1,
+		'fields' => 'ids',
+		'meta_key' => '_bagpicker_image_asset_id',
+		'meta_value' => $asset_id,
+	));
+	if ($existing) {
+		return (int) $existing[0];
+	}
+	$catalog_root = realpath(__DIR__);
+	$file_path = realpath(__DIR__ . '/' . ltrim((string) ($asset['path'] ?? ''), '/\\'));
+	if (!$catalog_root || !$file_path || strpos($file_path, $catalog_root . DIRECTORY_SEPARATOR) !== 0 || !is_readable($file_path)) {
+		throw new RuntimeException('Bildfilen saknas eller ligger utanför katalogmappen: ' . $asset_id);
+	}
+	$filetype = wp_check_filetype($file_path);
+	if (empty($filetype['type']) || strpos($filetype['type'], 'image/') !== 0 || !@getimagesize($file_path)) {
+		throw new RuntimeException('Katalogbilden är inte en giltig bildfil: ' . $asset_id);
+	}
+	require_once ABSPATH . 'wp-admin/includes/file.php';
+	require_once ABSPATH . 'wp-admin/includes/media.php';
+	require_once ABSPATH . 'wp-admin/includes/image.php';
+	$temporary_file = wp_tempnam(basename($file_path));
+	if (!$temporary_file || !copy($file_path, $temporary_file)) {
+		throw new RuntimeException('Kunde inte förbereda katalogbilden för Media Library.');
+	}
+	$attachment_id = media_handle_sideload(array(
+		'name' => sanitize_file_name('bagpicker-' . $asset_id . '.' . pathinfo($file_path, PATHINFO_EXTENSION)),
+		'tmp_name' => $temporary_file,
+	), 0, 'BagPicker neutral produktbildsplatshållare');
+	if (is_wp_error($attachment_id)) {
+		@unlink($temporary_file);
+		throw new RuntimeException($attachment_id->get_error_message());
+	}
+	wp_update_post(array(
+		'ID' => $attachment_id,
+		'post_title' => 'BagPicker – Produktbild saknas',
+		'post_excerpt' => 'Neutral projektbild, inte ett foto av en golfprodukt.',
+	));
+	update_post_meta($attachment_id, '_wp_attachment_image_alt', 'Produktbild saknas');
+	update_post_meta($attachment_id, '_bagpicker_image_asset_id', $asset_id);
+	update_post_meta($attachment_id, '_bagpicker_image_source', sanitize_text_field($asset['source'] ?? ''));
+	update_post_meta($attachment_id, '_bagpicker_image_license', sanitize_text_field($asset['license'] ?? ''));
+	update_post_meta($attachment_id, '_bagpicker_image_sha256', hash_file('sha256', $file_path));
+	return (int) $attachment_id;
+}
+
+function bagpicker_update_catalog_images() {
+	$manifest = bagpicker_catalog_image_manifest();
+	if (is_wp_error($manifest)) {
+		return $manifest;
+	}
+	$report = array('updated' => 0, 'unchanged' => 0, 'missing_skus' => array(), 'errors' => array());
+	foreach ($manifest['products'] as $sku => $entry) {
+		$product_id = wc_get_product_id_by_sku($sku);
+		$product = $product_id ? wc_get_product($product_id) : false;
+		if (!$product instanceof WC_Product || $product instanceof WC_Product_Variation) {
+			$report['missing_skus'][] = $sku;
+			continue;
+		}
+		try {
+			$image_id = bagpicker_catalog_local_image_attachment($entry['asset_id'], $manifest['assets'][$entry['asset_id']]);
+			$changed = (int) $product->get_image_id() !== $image_id;
+			$product->set_image_id($image_id);
+			$product->update_meta_data('_bagpicker_image_status', sanitize_key($entry['status'] ?? 'missing'));
+			$product->update_meta_data('_bagpicker_product_image_alt', sanitize_text_field($entry['alt'] ?? $product->get_name() . ' – Produktbild saknas'));
+			$product->save();
+			$report[$changed ? 'updated' : 'unchanged']++;
+		} catch (Throwable $error) {
+			$report['errors'][] = array('sku' => $sku, 'message' => $error->getMessage());
+		}
+	}
 	return $report;
 }
 

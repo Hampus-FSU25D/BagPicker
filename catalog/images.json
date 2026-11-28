@@ -1,0 +1,994 @@
+{
+    "schema_version":  1,
+    "assets":  {
+                   "missing-product":  {
+                                           "path":  "images/product-image-missing.png",
+                                           "placeholder":  true,
+                                           "source":  "Original BagPicker placeholder graphic",
+                                           "license":  "Project-created artwork"
+                                       }
+               },
+    "products":  {
+                     "BP-TAYLORMADE-QI4D-DRV":  {
+                                                    "asset_id":  "missing-product",
+                                                    "status":  "placeholder",
+                                                    "alt":  "TaylorMade Qi4D – Produktbild saknas"
+                                                },
+                     "BP-TAYLORMADE-QI4D-LS-DRV":  {
+                                                       "asset_id":  "missing-product",
+                                                       "status":  "placeholder",
+                                                       "alt":  "TaylorMade Qi4D LS – Produktbild saknas"
+                                                   },
+                     "BP-TAYLORMADE-QI4D-MAX-DRV":  {
+                                                        "asset_id":  "missing-product",
+                                                        "status":  "placeholder",
+                                                        "alt":  "TaylorMade Qi4D Max – Produktbild saknas"
+                                                    },
+                     "BP-TAYLORMADE-QI4D-MAX-LITE-DRV":  {
+                                                             "asset_id":  "missing-product",
+                                                             "status":  "placeholder",
+                                                             "alt":  "TaylorMade Qi4D Max Lite – Produktbild saknas"
+                                                         },
+                     "BP-CALLAWAY-QUANTUM-MAX-DRV":  {
+                                                         "asset_id":  "missing-product",
+                                                         "status":  "placeholder",
+                                                         "alt":  "Callaway Quantum Max – Produktbild saknas"
+                                                     },
+                     "BP-CALLAWAY-QUANTUM-MAX-D-DRV":  {
+                                                           "asset_id":  "missing-product",
+                                                           "status":  "placeholder",
+                                                           "alt":  "Callaway Quantum Max D – Produktbild saknas"
+                                                       },
+                     "BP-CALLAWAY-QUANTUM-MAX-FAST-DRV":  {
+                                                              "asset_id":  "missing-product",
+                                                              "status":  "placeholder",
+                                                              "alt":  "Callaway Quantum Max Fast – Produktbild saknas"
+                                                          },
+                     "BP-CALLAWAY-QUANTUM-TRIPLE-DIAMOND-DRV":  {
+                                                                    "asset_id":  "missing-product",
+                                                                    "status":  "placeholder",
+                                                                    "alt":  "Callaway Quantum Triple Diamond – Produktbild saknas"
+                                                                },
+                     "BP-CALLAWAY-QUANTUM-TRIPLE-DIAMOND-MAX-DRV":  {
+                                                                        "asset_id":  "missing-product",
+                                                                        "status":  "placeholder",
+                                                                        "alt":  "Callaway Quantum Triple Diamond Max – Produktbild saknas"
+                                                                    },
+                     "BP-PING-G440-K-DRV":  {
+                                                "asset_id":  "missing-product",
+                                                "status":  "placeholder",
+                                                "alt":  "PING G440 K – Produktbild saknas"
+                                            },
+                     "BP-PING-G440-MAX-DRV":  {
+                                                  "asset_id":  "missing-product",
+                                                  "status":  "placeholder",
+                                                  "alt":  "PING G440 Max – Produktbild saknas"
+                                              },
+                     "BP-PING-G440-SFT-DRV":  {
+                                                  "asset_id":  "missing-product",
+                                                  "status":  "placeholder",
+                                                  "alt":  "PING G440 SFT – Produktbild saknas"
+                                              },
+                     "BP-PING-G440-LST-DRV":  {
+                                                  "asset_id":  "missing-product",
+                                                  "status":  "placeholder",
+                                                  "alt":  "PING G440 LST – Produktbild saknas"
+                                              },
+                     "BP-COBRA-OPTM-X-DRV":  {
+                                                 "asset_id":  "missing-product",
+                                                 "status":  "placeholder",
+                                                 "alt":  "Cobra OPTM X – Produktbild saknas"
+                                             },
+                     "BP-COBRA-OPTM-LS-DRV":  {
+                                                  "asset_id":  "missing-product",
+                                                  "status":  "placeholder",
+                                                  "alt":  "Cobra OPTM LS – Produktbild saknas"
+                                              },
+                     "BP-COBRA-OPTM-MAX-K-DRV":  {
+                                                     "asset_id":  "missing-product",
+                                                     "status":  "placeholder",
+                                                     "alt":  "Cobra OPTM Max-K – Produktbild saknas"
+                                                 },
+                     "BP-COBRA-OPTM-MAX-D-DRV":  {
+                                                     "asset_id":  "missing-product",
+                                                     "status":  "placeholder",
+                                                     "alt":  "Cobra OPTM Max-D – Produktbild saknas"
+                                                 },
+                     "BP-TITLEIST-GT1-DRV":  {
+                                                 "asset_id":  "missing-product",
+                                                 "status":  "placeholder",
+                                                 "alt":  "Titleist GT1 – Produktbild saknas"
+                                             },
+                     "BP-TITLEIST-GTS2-DRV":  {
+                                                  "asset_id":  "missing-product",
+                                                  "status":  "placeholder",
+                                                  "alt":  "Titleist GTS2 – Produktbild saknas"
+                                              },
+                     "BP-TITLEIST-GTS3-DRV":  {
+                                                  "asset_id":  "missing-product",
+                                                  "status":  "placeholder",
+                                                  "alt":  "Titleist GTS3 – Produktbild saknas"
+                                              },
+                     "BP-TITLEIST-GTS4-DRV":  {
+                                                  "asset_id":  "missing-product",
+                                                  "status":  "placeholder",
+                                                  "alt":  "Titleist GTS4 – Produktbild saknas"
+                                              },
+                     "BP-TAYLORMADE-QI10-MAX-DRV":  {
+                                                        "asset_id":  "missing-product",
+                                                        "status":  "placeholder",
+                                                        "alt":  "TaylorMade Qi10 Max – Produktbild saknas"
+                                                    },
+                     "BP-TAYLORMADE-QI10-DRV":  {
+                                                    "asset_id":  "missing-product",
+                                                    "status":  "placeholder",
+                                                    "alt":  "TaylorMade Qi10 – Produktbild saknas"
+                                                },
+                     "BP-TAYLORMADE-QI10-LS-DRV":  {
+                                                       "asset_id":  "missing-product",
+                                                       "status":  "placeholder",
+                                                       "alt":  "TaylorMade Qi10 LS – Produktbild saknas"
+                                                   },
+                     "BP-CALLAWAY-PARADYM-AI-SMOKE-MAX-DRV":  {
+                                                                  "asset_id":  "missing-product",
+                                                                  "status":  "placeholder",
+                                                                  "alt":  "Callaway Paradym Ai Smoke Max – Produktbild saknas"
+                                                              },
+                     "BP-CALLAWAY-PARADYM-AI-SMOKE-TRIPLE-DIAMOND-DRV":  {
+                                                                             "asset_id":  "missing-product",
+                                                                             "status":  "placeholder",
+                                                                             "alt":  "Callaway Paradym Ai Smoke Triple Diamond – Produktbild saknas"
+                                                                         },
+                     "BP-CALLAWAY-PARADYM-AI-SMOKE-MAX-D-DRV":  {
+                                                                    "asset_id":  "missing-product",
+                                                                    "status":  "placeholder",
+                                                                    "alt":  "Callaway Paradym Ai Smoke Max D – Produktbild saknas"
+                                                                },
+                     "BP-PING-G430-MAX-DRV":  {
+                                                  "asset_id":  "missing-product",
+                                                  "status":  "placeholder",
+                                                  "alt":  "PING G430 Max – Produktbild saknas"
+                                              },
+                     "BP-PING-G430-LST-DRV":  {
+                                                  "asset_id":  "missing-product",
+                                                  "status":  "placeholder",
+                                                  "alt":  "PING G430 LST – Produktbild saknas"
+                                              },
+                     "BP-PING-G430-SFT-DRV":  {
+                                                  "asset_id":  "missing-product",
+                                                  "status":  "placeholder",
+                                                  "alt":  "PING G430 SFT – Produktbild saknas"
+                                              },
+                     "BP-PING-G430-MAX-10K-DRV":  {
+                                                      "asset_id":  "missing-product",
+                                                      "status":  "placeholder",
+                                                      "alt":  "PING G430 Max 10K – Produktbild saknas"
+                                                  },
+                     "BP-TITLEIST-TSR2-DRV":  {
+                                                  "asset_id":  "missing-product",
+                                                  "status":  "placeholder",
+                                                  "alt":  "Titleist TSR2 – Produktbild saknas"
+                                              },
+                     "BP-TITLEIST-TSR3-DRV":  {
+                                                  "asset_id":  "missing-product",
+                                                  "status":  "placeholder",
+                                                  "alt":  "Titleist TSR3 – Produktbild saknas"
+                                              },
+                     "BP-COBRA-DARKSPEED-X-DRV":  {
+                                                      "asset_id":  "missing-product",
+                                                      "status":  "placeholder",
+                                                      "alt":  "Cobra DARKSPEED X – Produktbild saknas"
+                                                  },
+                     "BP-COBRA-DARKSPEED-LS-DRV":  {
+                                                       "asset_id":  "missing-product",
+                                                       "status":  "placeholder",
+                                                       "alt":  "Cobra DARKSPEED LS – Produktbild saknas"
+                                                   },
+                     "BP-COBRA-DARKSPEED-MAX-DRV":  {
+                                                        "asset_id":  "missing-product",
+                                                        "status":  "placeholder",
+                                                        "alt":  "Cobra DARKSPEED MAX – Produktbild saknas"
+                                                    },
+                     "BP-SRIXON-ZX5-MK-II-DRV":  {
+                                                     "asset_id":  "missing-product",
+                                                     "status":  "placeholder",
+                                                     "alt":  "Srixon ZX5 Mk II – Produktbild saknas"
+                                                 },
+                     "BP-SRIXON-ZX7-MK-II-DRV":  {
+                                                     "asset_id":  "missing-product",
+                                                     "status":  "placeholder",
+                                                     "alt":  "Srixon ZX7 Mk II – Produktbild saknas"
+                                                 },
+                     "BP-MIZUNO-ST-MAX-230-DRV":  {
+                                                      "asset_id":  "missing-product",
+                                                      "status":  "placeholder",
+                                                      "alt":  "Mizuno ST-MAX 230 – Produktbild saknas"
+                                                  },
+                     "BP-MIZUNO-ST-G-230-DRV":  {
+                                                    "asset_id":  "missing-product",
+                                                    "status":  "placeholder",
+                                                    "alt":  "Mizuno ST-G 230 – Produktbild saknas"
+                                                },
+                     "BP-PXG-0311-BLACK-OPS-DRV":  {
+                                                       "asset_id":  "missing-product",
+                                                       "status":  "placeholder",
+                                                       "alt":  "PXG 0311 Black Ops – Produktbild saknas"
+                                                   },
+                     "BP-TAYLORMADE-R7-QUAD-MINI-FW":  {
+                                                           "asset_id":  "missing-product",
+                                                           "status":  "placeholder",
+                                                           "alt":  "TaylorMade R7 Quad Mini – Produktbild saknas"
+                                                       },
+                     "BP-CALLAWAY-QUANTUM-MINI-FW":  {
+                                                         "asset_id":  "missing-product",
+                                                         "status":  "placeholder",
+                                                         "alt":  "Callaway Quantum Mini – Produktbild saknas"
+                                                     },
+                     "BP-TITLEIST-GT280-MINI-FW":  {
+                                                       "asset_id":  "missing-product",
+                                                       "status":  "placeholder",
+                                                       "alt":  "Titleist GT280 Mini – Produktbild saknas"
+                                                   },
+                     "BP-TAYLORMADE-QI4D-FAIRWAY-FW":  {
+                                                           "asset_id":  "missing-product",
+                                                           "status":  "placeholder",
+                                                           "alt":  "TaylorMade Qi4D Fairway – Produktbild saknas"
+                                                       },
+                     "BP-TAYLORMADE-QI4D-MAX-FAIRWAY-FW":  {
+                                                               "asset_id":  "missing-product",
+                                                               "status":  "placeholder",
+                                                               "alt":  "TaylorMade Qi4D Max Fairway – Produktbild saknas"
+                                                           },
+                     "BP-TAYLORMADE-QI4D-LS-FAIRWAY-FW":  {
+                                                              "asset_id":  "missing-product",
+                                                              "status":  "placeholder",
+                                                              "alt":  "TaylorMade Qi4D LS Fairway – Produktbild saknas"
+                                                          },
+                     "BP-CALLAWAY-QUANTUM-FAIRWAY-FW":  {
+                                                            "asset_id":  "missing-product",
+                                                            "status":  "placeholder",
+                                                            "alt":  "Callaway Quantum Fairway – Produktbild saknas"
+                                                        },
+                     "BP-CALLAWAY-QUANTUM-MAX-FAIRWAY-FW":  {
+                                                                "asset_id":  "missing-product",
+                                                                "status":  "placeholder",
+                                                                "alt":  "Callaway Quantum Max Fairway – Produktbild saknas"
+                                                            },
+                     "BP-CALLAWAY-QUANTUM-TRIPLE-DIAMOND-FAIRWAY-FW":  {
+                                                                           "asset_id":  "missing-product",
+                                                                           "status":  "placeholder",
+                                                                           "alt":  "Callaway Quantum Triple Diamond Fairway – Produktbild saknas"
+                                                                       },
+                     "BP-PING-G440-MAX-FAIRWAY-FW":  {
+                                                         "asset_id":  "missing-product",
+                                                         "status":  "placeholder",
+                                                         "alt":  "PING G440 Max Fairway – Produktbild saknas"
+                                                     },
+                     "BP-PING-G440-SFT-FAIRWAY-FW":  {
+                                                         "asset_id":  "missing-product",
+                                                         "status":  "placeholder",
+                                                         "alt":  "PING G440 SFT Fairway – Produktbild saknas"
+                                                     },
+                     "BP-PING-G440-LST-FAIRWAY-FW":  {
+                                                         "asset_id":  "missing-product",
+                                                         "status":  "placeholder",
+                                                         "alt":  "PING G440 LST Fairway – Produktbild saknas"
+                                                     },
+                     "BP-COBRA-OPTM-FAIRWAY-FW":  {
+                                                      "asset_id":  "missing-product",
+                                                      "status":  "placeholder",
+                                                      "alt":  "Cobra OPTM Fairway – Produktbild saknas"
+                                                  },
+                     "BP-COBRA-OPTM-MAX-FAIRWAY-FW":  {
+                                                          "asset_id":  "missing-product",
+                                                          "status":  "placeholder",
+                                                          "alt":  "Cobra OPTM Max Fairway – Produktbild saknas"
+                                                      },
+                     "BP-TITLEIST-GT2-FAIRWAY-FW":  {
+                                                        "asset_id":  "missing-product",
+                                                        "status":  "placeholder",
+                                                        "alt":  "Titleist GT2 Fairway – Produktbild saknas"
+                                                    },
+                     "BP-TITLEIST-GT3-FAIRWAY-FW":  {
+                                                        "asset_id":  "missing-product",
+                                                        "status":  "placeholder",
+                                                        "alt":  "Titleist GT3 Fairway – Produktbild saknas"
+                                                    },
+                     "BP-TITLEIST-GT4-FAIRWAY-FW":  {
+                                                        "asset_id":  "missing-product",
+                                                        "status":  "placeholder",
+                                                        "alt":  "Titleist GT4 Fairway – Produktbild saknas"
+                                                    },
+                     "BP-TAYLORMADE-QI10-FAIRWAY-FW":  {
+                                                           "asset_id":  "missing-product",
+                                                           "status":  "placeholder",
+                                                           "alt":  "TaylorMade Qi10 Fairway – Produktbild saknas"
+                                                       },
+                     "BP-TAYLORMADE-QI10-MAX-FAIRWAY-FW":  {
+                                                               "asset_id":  "missing-product",
+                                                               "status":  "placeholder",
+                                                               "alt":  "TaylorMade Qi10 Max Fairway – Produktbild saknas"
+                                                           },
+                     "BP-CALLAWAY-PARADYM-AI-SMOKE-FAIRWAY-FW":  {
+                                                                     "asset_id":  "missing-product",
+                                                                     "status":  "placeholder",
+                                                                     "alt":  "Callaway Paradym Ai Smoke Fairway – Produktbild saknas"
+                                                                 },
+                     "BP-CALLAWAY-PARADYM-AI-SMOKE-TRIPLE-DIAMOND-FAIRWAY-FW":  {
+                                                                                    "asset_id":  "missing-product",
+                                                                                    "status":  "placeholder",
+                                                                                    "alt":  "Callaway Paradym Ai Smoke Triple Diamond Fairway – Produktbild saknas"
+                                                                                },
+                     "BP-PING-G430-MAX-FAIRWAY-FW":  {
+                                                         "asset_id":  "missing-product",
+                                                         "status":  "placeholder",
+                                                         "alt":  "PING G430 Max Fairway – Produktbild saknas"
+                                                     },
+                     "BP-PING-G430-LST-FAIRWAY-FW":  {
+                                                         "asset_id":  "missing-product",
+                                                         "status":  "placeholder",
+                                                         "alt":  "PING G430 LST Fairway – Produktbild saknas"
+                                                     },
+                     "BP-TITLEIST-TSR2-FAIRWAY-FW":  {
+                                                         "asset_id":  "missing-product",
+                                                         "status":  "placeholder",
+                                                         "alt":  "Titleist TSR2 Fairway – Produktbild saknas"
+                                                     },
+                     "BP-TITLEIST-TSR3-FAIRWAY-FW":  {
+                                                         "asset_id":  "missing-product",
+                                                         "status":  "placeholder",
+                                                         "alt":  "Titleist TSR3 Fairway – Produktbild saknas"
+                                                     },
+                     "BP-COBRA-DARKSPEED-FAIRWAY-FW":  {
+                                                           "asset_id":  "missing-product",
+                                                           "status":  "placeholder",
+                                                           "alt":  "Cobra DARKSPEED Fairway – Produktbild saknas"
+                                                       },
+                     "BP-SRIXON-ZX-MK-II-FAIRWAY-FW":  {
+                                                           "asset_id":  "missing-product",
+                                                           "status":  "placeholder",
+                                                           "alt":  "Srixon ZX Mk II Fairway – Produktbild saknas"
+                                                       },
+                     "BP-MIZUNO-ST-MAX-230-FAIRWAY-FW":  {
+                                                             "asset_id":  "missing-product",
+                                                             "status":  "placeholder",
+                                                             "alt":  "Mizuno ST-MAX 230 Fairway – Produktbild saknas"
+                                                         },
+                     "BP-PXG-0311-BLACK-OPS-FAIRWAY-FW":  {
+                                                              "asset_id":  "missing-product",
+                                                              "status":  "placeholder",
+                                                              "alt":  "PXG 0311 Black Ops Fairway – Produktbild saknas"
+                                                          },
+                     "BP-TAYLORMADE-QI4D-RESCUE-HYB":  {
+                                                           "asset_id":  "missing-product",
+                                                           "status":  "placeholder",
+                                                           "alt":  "TaylorMade Qi4D Rescue – Produktbild saknas"
+                                                       },
+                     "BP-CALLAWAY-QUANTUM-HYBRID-HYB":  {
+                                                            "asset_id":  "missing-product",
+                                                            "status":  "placeholder",
+                                                            "alt":  "Callaway Quantum Hybrid – Produktbild saknas"
+                                                        },
+                     "BP-PING-G440-HYBRID-HYB":  {
+                                                     "asset_id":  "missing-product",
+                                                     "status":  "placeholder",
+                                                     "alt":  "PING G440 Hybrid – Produktbild saknas"
+                                                 },
+                     "BP-COBRA-OPTM-HYBRID-HYB":  {
+                                                      "asset_id":  "missing-product",
+                                                      "status":  "placeholder",
+                                                      "alt":  "Cobra OPTM Hybrid – Produktbild saknas"
+                                                  },
+                     "BP-TITLEIST-GT2-HYBRID-HYB":  {
+                                                        "asset_id":  "missing-product",
+                                                        "status":  "placeholder",
+                                                        "alt":  "Titleist GT2 Hybrid – Produktbild saknas"
+                                                    },
+                     "BP-TITLEIST-GT3-HYBRID-HYB":  {
+                                                        "asset_id":  "missing-product",
+                                                        "status":  "placeholder",
+                                                        "alt":  "Titleist GT3 Hybrid – Produktbild saknas"
+                                                    },
+                     "BP-CALLAWAY-APEX-HYBRID-HYB":  {
+                                                         "asset_id":  "missing-product",
+                                                         "status":  "placeholder",
+                                                         "alt":  "Callaway Apex Hybrid – Produktbild saknas"
+                                                     },
+                     "BP-CALLAWAY-APEX-UW-HYB":  {
+                                                     "asset_id":  "missing-product",
+                                                     "status":  "placeholder",
+                                                     "alt":  "Callaway Apex UW – Produktbild saknas"
+                                                 },
+                     "BP-PING-G440-SFT-HYBRID-HYB":  {
+                                                         "asset_id":  "missing-product",
+                                                         "status":  "placeholder",
+                                                         "alt":  "PING G440 SFT Hybrid – Produktbild saknas"
+                                                     },
+                     "BP-COBRA-OPTM-MAX-HYBRID-HYB":  {
+                                                          "asset_id":  "missing-product",
+                                                          "status":  "placeholder",
+                                                          "alt":  "Cobra OPTM Max Hybrid – Produktbild saknas"
+                                                      },
+                     "BP-TAYLORMADE-QI10-RESCUE-HYB":  {
+                                                           "asset_id":  "missing-product",
+                                                           "status":  "placeholder",
+                                                           "alt":  "TaylorMade Qi10 Rescue – Produktbild saknas"
+                                                       },
+                     "BP-TAYLORMADE-QI10-MAX-RESCUE-HYB":  {
+                                                               "asset_id":  "missing-product",
+                                                               "status":  "placeholder",
+                                                               "alt":  "TaylorMade Qi10 Max Rescue – Produktbild saknas"
+                                                           },
+                     "BP-CALLAWAY-PARADYM-AI-SMOKE-HYBRID-HYB":  {
+                                                                     "asset_id":  "missing-product",
+                                                                     "status":  "placeholder",
+                                                                     "alt":  "Callaway Paradym Ai Smoke Hybrid – Produktbild saknas"
+                                                                 },
+                     "BP-CALLAWAY-PARADYM-AI-SMOKE-MAX-FAST-HYBRID-HYB":  {
+                                                                              "asset_id":  "missing-product",
+                                                                              "status":  "placeholder",
+                                                                              "alt":  "Callaway Paradym Ai Smoke Max Fast Hybrid – Produktbild saknas"
+                                                                          },
+                     "BP-PING-G430-HYBRID-HYB":  {
+                                                     "asset_id":  "missing-product",
+                                                     "status":  "placeholder",
+                                                     "alt":  "PING G430 Hybrid – Produktbild saknas"
+                                                 },
+                     "BP-TITLEIST-TSR2-HYBRID-HYB":  {
+                                                         "asset_id":  "missing-product",
+                                                         "status":  "placeholder",
+                                                         "alt":  "Titleist TSR2 Hybrid – Produktbild saknas"
+                                                     },
+                     "BP-TITLEIST-TSR3-HYBRID-HYB":  {
+                                                         "asset_id":  "missing-product",
+                                                         "status":  "placeholder",
+                                                         "alt":  "Titleist TSR3 Hybrid – Produktbild saknas"
+                                                     },
+                     "BP-COBRA-DARKSPEED-HYBRID-HYB":  {
+                                                           "asset_id":  "missing-product",
+                                                           "status":  "placeholder",
+                                                           "alt":  "Cobra DARKSPEED Hybrid – Produktbild saknas"
+                                                       },
+                     "BP-SRIXON-ZX-MK-II-HYBRID-HYB":  {
+                                                           "asset_id":  "missing-product",
+                                                           "status":  "placeholder",
+                                                           "alt":  "Srixon ZX Mk II Hybrid – Produktbild saknas"
+                                                       },
+                     "BP-PXG-0311-BLACK-OPS-HYBRID-HYB":  {
+                                                              "asset_id":  "missing-product",
+                                                              "status":  "placeholder",
+                                                              "alt":  "PXG 0311 Black Ops Hybrid – Produktbild saknas"
+                                                          },
+                     "BP-TAYLORMADE-P790-IRN":  {
+                                                    "asset_id":  "missing-product",
+                                                    "status":  "placeholder",
+                                                    "alt":  "TaylorMade P790 – Produktbild saknas"
+                                                },
+                     "BP-TAYLORMADE-P770-IRN":  {
+                                                    "asset_id":  "missing-product",
+                                                    "status":  "placeholder",
+                                                    "alt":  "TaylorMade P770 – Produktbild saknas"
+                                                },
+                     "BP-TAYLORMADE-P7MC-IRN":  {
+                                                    "asset_id":  "missing-product",
+                                                    "status":  "placeholder",
+                                                    "alt":  "TaylorMade P7MC – Produktbild saknas"
+                                                },
+                     "BP-TITLEIST-T150-IRN":  {
+                                                  "asset_id":  "missing-product",
+                                                  "status":  "placeholder",
+                                                  "alt":  "Titleist T150 – Produktbild saknas"
+                                              },
+                     "BP-TITLEIST-T200-IRN":  {
+                                                  "asset_id":  "missing-product",
+                                                  "status":  "placeholder",
+                                                  "alt":  "Titleist T200 – Produktbild saknas"
+                                              },
+                     "BP-PING-I230-IRN":  {
+                                              "asset_id":  "missing-product",
+                                              "status":  "placeholder",
+                                              "alt":  "PING i230 – Produktbild saknas"
+                                          },
+                     "BP-PING-G440-IRONS-IRN":  {
+                                                    "asset_id":  "missing-product",
+                                                    "status":  "placeholder",
+                                                    "alt":  "PING G440 Irons – Produktbild saknas"
+                                                },
+                     "BP-CALLAWAY-APEX-PRO-IRN":  {
+                                                      "asset_id":  "missing-product",
+                                                      "status":  "placeholder",
+                                                      "alt":  "Callaway Apex Pro – Produktbild saknas"
+                                                  },
+                     "BP-MIZUNO-JPX-925-TOUR-IRN":  {
+                                                        "asset_id":  "missing-product",
+                                                        "status":  "placeholder",
+                                                        "alt":  "Mizuno JPX 925 Tour – Produktbild saknas"
+                                                    },
+                     "BP-MIZUNO-JPX-925-HOT-METAL-IRN":  {
+                                                             "asset_id":  "missing-product",
+                                                             "status":  "placeholder",
+                                                             "alt":  "Mizuno JPX 925 Hot Metal – Produktbild saknas"
+                                                         },
+                     "BP-TITLEIST-T100-IRN":  {
+                                                  "asset_id":  "missing-product",
+                                                  "status":  "placeholder",
+                                                  "alt":  "Titleist T100 – Produktbild saknas"
+                                              },
+                     "BP-TITLEIST-T350-IRN":  {
+                                                  "asset_id":  "missing-product",
+                                                  "status":  "placeholder",
+                                                  "alt":  "Titleist T350 – Produktbild saknas"
+                                              },
+                     "BP-TITLEIST-T400-IRN":  {
+                                                  "asset_id":  "missing-product",
+                                                  "status":  "placeholder",
+                                                  "alt":  "Titleist T400 – Produktbild saknas"
+                                              },
+                     "BP-TAYLORMADE-P7MB-IRN":  {
+                                                    "asset_id":  "missing-product",
+                                                    "status":  "placeholder",
+                                                    "alt":  "TaylorMade P7MB – Produktbild saknas"
+                                                },
+                     "BP-TAYLORMADE-QI-IRONS-IRN":  {
+                                                        "asset_id":  "missing-product",
+                                                        "status":  "placeholder",
+                                                        "alt":  "TaylorMade Qi Irons – Produktbild saknas"
+                                                    },
+                     "BP-PING-BLUEPRINT-S-IRN":  {
+                                                     "asset_id":  "missing-product",
+                                                     "status":  "placeholder",
+                                                     "alt":  "PING Blueprint S – Produktbild saknas"
+                                                 },
+                     "BP-PING-BLUEPRINT-T-IRN":  {
+                                                     "asset_id":  "missing-product",
+                                                     "status":  "placeholder",
+                                                     "alt":  "PING Blueprint T – Produktbild saknas"
+                                                 },
+                     "BP-PING-I530-IRN":  {
+                                              "asset_id":  "missing-product",
+                                              "status":  "placeholder",
+                                              "alt":  "PING i530 – Produktbild saknas"
+                                          },
+                     "BP-CALLAWAY-APEX-CB-2024-IRN":  {
+                                                          "asset_id":  "missing-product",
+                                                          "status":  "placeholder",
+                                                          "alt":  "Callaway Apex CB (2024) – Produktbild saknas"
+                                                      },
+                     "BP-CALLAWAY-APEX-MB-2024-IRN":  {
+                                                          "asset_id":  "missing-product",
+                                                          "status":  "placeholder",
+                                                          "alt":  "Callaway Apex MB (2024) – Produktbild saknas"
+                                                      },
+                     "BP-CALLAWAY-APEX-AI300-IRN":  {
+                                                        "asset_id":  "missing-product",
+                                                        "status":  "placeholder",
+                                                        "alt":  "Callaway Apex Ai300 – Produktbild saknas"
+                                                    },
+                     "BP-CALLAWAY-PARADYM-AI-SMOKE-HL-IRN":  {
+                                                                 "asset_id":  "missing-product",
+                                                                 "status":  "placeholder",
+                                                                 "alt":  "Callaway Paradym Ai Smoke HL – Produktbild saknas"
+                                                             },
+                     "BP-MIZUNO-MIZUNO-PRO-241-IRN":  {
+                                                          "asset_id":  "missing-product",
+                                                          "status":  "placeholder",
+                                                          "alt":  "Mizuno Mizuno Pro 241 – Produktbild saknas"
+                                                      },
+                     "BP-MIZUNO-MIZUNO-PRO-243-IRN":  {
+                                                          "asset_id":  "missing-product",
+                                                          "status":  "placeholder",
+                                                          "alt":  "Mizuno Mizuno Pro 243 – Produktbild saknas"
+                                                      },
+                     "BP-MIZUNO-MIZUNO-PRO-245-IRN":  {
+                                                          "asset_id":  "missing-product",
+                                                          "status":  "placeholder",
+                                                          "alt":  "Mizuno Mizuno Pro 245 – Produktbild saknas"
+                                                      },
+                     "BP-SRIXON-ZX5-MK-II-IRN":  {
+                                                     "asset_id":  "missing-product",
+                                                     "status":  "placeholder",
+                                                     "alt":  "Srixon ZX5 Mk II – Produktbild saknas"
+                                                 },
+                     "BP-SRIXON-ZX7-MK-II-IRN":  {
+                                                     "asset_id":  "missing-product",
+                                                     "status":  "placeholder",
+                                                     "alt":  "Srixon ZX7 Mk II – Produktbild saknas"
+                                                 },
+                     "BP-SRIXON-ZX4-MK-II-IRN":  {
+                                                     "asset_id":  "missing-product",
+                                                     "status":  "placeholder",
+                                                     "alt":  "Srixon ZX4 Mk II – Produktbild saknas"
+                                                 },
+                     "BP-COBRA-KING-TOUR-IRN":  {
+                                                    "asset_id":  "missing-product",
+                                                    "status":  "placeholder",
+                                                    "alt":  "Cobra King Tour – Produktbild saknas"
+                                                },
+                     "BP-COBRA-DARKSPEED-IRONS-IRN":  {
+                                                          "asset_id":  "missing-product",
+                                                          "status":  "placeholder",
+                                                          "alt":  "Cobra DARKSPEED Irons – Produktbild saknas"
+                                                      },
+                     "BP-PXG-0317-T-IRN":  {
+                                               "asset_id":  "missing-product",
+                                               "status":  "placeholder",
+                                               "alt":  "PXG 0317 T – Produktbild saknas"
+                                           },
+                     "BP-PXG-0311-BLACK-OPS-GEN6-XP-IRN":  {
+                                                               "asset_id":  "missing-product",
+                                                               "status":  "placeholder",
+                                                               "alt":  "PXG 0311 Black Ops GEN6 XP – Produktbild saknas"
+                                                           },
+                     "BP-WILSON-STAFF-MODEL-CB-IRN":  {
+                                                          "asset_id":  "missing-product",
+                                                          "status":  "placeholder",
+                                                          "alt":  "Wilson Staff Model CB – Produktbild saknas"
+                                                      },
+                     "BP-CLEVELAND-HALO-XL-FULL-FACE-IRN":  {
+                                                                "asset_id":  "missing-product",
+                                                                "status":  "placeholder",
+                                                                "alt":  "Cleveland HALO XL Full-Face – Produktbild saknas"
+                                                            },
+                     "BP-HONMA-T-WORLD-757-VX-IRN":  {
+                                                         "asset_id":  "missing-product",
+                                                         "status":  "placeholder",
+                                                         "alt":  "Honma T//World 757 Vx – Produktbild saknas"
+                                                     },
+                     "BP-TAYLORMADE-P790-2021-IRN":  {
+                                                         "asset_id":  "missing-product",
+                                                         "status":  "placeholder",
+                                                         "alt":  "TaylorMade P790 (2021) – Produktbild saknas"
+                                                     },
+                     "BP-TITLEIST-T100-2021-IRN":  {
+                                                       "asset_id":  "missing-product",
+                                                       "status":  "placeholder",
+                                                       "alt":  "Titleist T100 (2021) – Produktbild saknas"
+                                                   },
+                     "BP-MIZUNO-JPX923-HOT-METAL-IRN":  {
+                                                            "asset_id":  "missing-product",
+                                                            "status":  "placeholder",
+                                                            "alt":  "Mizuno JPX923 Hot Metal – Produktbild saknas"
+                                                        },
+                     "BP-CALLAWAY-APEX-21-IRN":  {
+                                                     "asset_id":  "missing-product",
+                                                     "status":  "placeholder",
+                                                     "alt":  "Callaway Apex 21 – Produktbild saknas"
+                                                 },
+                     "BP-PING-I525-IRN":  {
+                                              "asset_id":  "missing-product",
+                                              "status":  "placeholder",
+                                              "alt":  "PING i525 – Produktbild saknas"
+                                          },
+                     "BP-TITLEIST-VOKEY-SM10-WED":  {
+                                                        "asset_id":  "missing-product",
+                                                        "status":  "placeholder",
+                                                        "alt":  "Titleist Vokey SM10 – Produktbild saknas"
+                                                    },
+                     "BP-CLEVELAND-RTX-6-ZIPCORE-WED":  {
+                                                            "asset_id":  "missing-product",
+                                                            "status":  "placeholder",
+                                                            "alt":  "Cleveland RTX 6 ZipCore – Produktbild saknas"
+                                                        },
+                     "BP-CLEVELAND-CBX-4-ZIPCORE-WED":  {
+                                                            "asset_id":  "missing-product",
+                                                            "status":  "placeholder",
+                                                            "alt":  "Cleveland CBX 4 ZipCore – Produktbild saknas"
+                                                        },
+                     "BP-TAYLORMADE-MILLED-GRIND-4-WED":  {
+                                                              "asset_id":  "missing-product",
+                                                              "status":  "placeholder",
+                                                              "alt":  "TaylorMade Milled Grind 4 – Produktbild saknas"
+                                                          },
+                     "BP-MIZUNO-T24-WED":  {
+                                               "asset_id":  "missing-product",
+                                               "status":  "placeholder",
+                                               "alt":  "Mizuno T24 – Produktbild saknas"
+                                           },
+                     "BP-CALLAWAY-JAWS-RAW-WED":  {
+                                                      "asset_id":  "missing-product",
+                                                      "status":  "placeholder",
+                                                      "alt":  "Callaway Jaws Raw – Produktbild saknas"
+                                                  },
+                     "BP-PING-S159-WED":  {
+                                              "asset_id":  "missing-product",
+                                              "status":  "placeholder",
+                                              "alt":  "PING S159 – Produktbild saknas"
+                                          },
+                     "BP-PXG-0317-X-WED":  {
+                                               "asset_id":  "missing-product",
+                                               "status":  "placeholder",
+                                               "alt":  "PXG 0317 X – Produktbild saknas"
+                                           },
+                     "BP-TITLEIST-VOKEY-SM9-WED":  {
+                                                       "asset_id":  "missing-product",
+                                                       "status":  "placeholder",
+                                                       "alt":  "Titleist Vokey SM9 – Produktbild saknas"
+                                                   },
+                     "BP-TAYLORMADE-MILLED-GRIND-3-WED":  {
+                                                              "asset_id":  "missing-product",
+                                                              "status":  "placeholder",
+                                                              "alt":  "TaylorMade Milled Grind 3 – Produktbild saknas"
+                                                          },
+                     "BP-TAYLORMADE-HI-TOE-3-WED":  {
+                                                        "asset_id":  "missing-product",
+                                                        "status":  "placeholder",
+                                                        "alt":  "TaylorMade Hi-Toe 3 – Produktbild saknas"
+                                                    },
+                     "BP-CLEVELAND-RTX-FULL-FACE-2-WED":  {
+                                                              "asset_id":  "missing-product",
+                                                              "status":  "placeholder",
+                                                              "alt":  "Cleveland RTX Full-Face 2 – Produktbild saknas"
+                                                          },
+                     "BP-CLEVELAND-SMART-SOLE-FULL-FACE-WED":  {
+                                                                   "asset_id":  "missing-product",
+                                                                   "status":  "placeholder",
+                                                                   "alt":  "Cleveland Smart Sole Full-Face – Produktbild saknas"
+                                                               },
+                     "BP-PING-GLIDE-4-0-WED":  {
+                                                   "asset_id":  "missing-product",
+                                                   "status":  "placeholder",
+                                                   "alt":  "PING Glide 4.0 – Produktbild saknas"
+                                               },
+                     "BP-PING-CHIPR-WED":  {
+                                               "asset_id":  "missing-product",
+                                               "status":  "placeholder",
+                                               "alt":  "PING ChipR – Produktbild saknas"
+                                           },
+                     "BP-COBRA-SNAKEBITE-WED":  {
+                                                    "asset_id":  "missing-product",
+                                                    "status":  "placeholder",
+                                                    "alt":  "Cobra Snakebite – Produktbild saknas"
+                                                },
+                     "BP-MIZUNO-T22-WED":  {
+                                               "asset_id":  "missing-product",
+                                               "status":  "placeholder",
+                                               "alt":  "Mizuno T22 – Produktbild saknas"
+                                           },
+                     "BP-CALLAWAY-OPUS-WED":  {
+                                                  "asset_id":  "missing-product",
+                                                  "status":  "placeholder",
+                                                  "alt":  "Callaway Opus – Produktbild saknas"
+                                              },
+                     "BP-CALLAWAY-CB-WEDGE-WED":  {
+                                                      "asset_id":  "missing-product",
+                                                      "status":  "placeholder",
+                                                      "alt":  "Callaway CB Wedge – Produktbild saknas"
+                                                  },
+                     "BP-WILSON-STAFF-MODEL-WED":  {
+                                                       "asset_id":  "missing-product",
+                                                       "status":  "placeholder",
+                                                       "alt":  "Wilson Staff Model – Produktbild saknas"
+                                                   },
+                     "BP-TITLEIST-SCOTTY-CAMERON-PHANTOM-X-5-2024-PUT":  {
+                                                                             "asset_id":  "missing-product",
+                                                                             "status":  "placeholder",
+                                                                             "alt":  "Titleist Scotty Cameron Phantom X 5 (2024) – Produktbild saknas"
+                                                                         },
+                     "BP-TITLEIST-SCOTTY-CAMERON-PHANTOM-X-7-2024-PUT":  {
+                                                                             "asset_id":  "missing-product",
+                                                                             "status":  "placeholder",
+                                                                             "alt":  "Titleist Scotty Cameron Phantom X 7 (2024) – Produktbild saknas"
+                                                                         },
+                     "BP-TITLEIST-SCOTTY-CAMERON-PHANTOM-X-11-2024-PUT":  {
+                                                                              "asset_id":  "missing-product",
+                                                                              "status":  "placeholder",
+                                                                              "alt":  "Titleist Scotty Cameron Phantom X 11 (2024) – Produktbild saknas"
+                                                                          },
+                     "BP-TITLEIST-SCOTTY-CAMERON-NEWPORT-2-SPECIAL-SELECT-2023-PUT":  {
+                                                                                          "asset_id":  "missing-product",
+                                                                                          "status":  "placeholder",
+                                                                                          "alt":  "Titleist Scotty Cameron Newport 2 Special Select (2023) – Produktbild saknas"
+                                                                                      },
+                     "BP-TITLEIST-SCOTTY-CAMERON-NEWPORT-SPECIAL-SELECT-2023-PUT":  {
+                                                                                        "asset_id":  "missing-product",
+                                                                                        "status":  "placeholder",
+                                                                                        "alt":  "Titleist Scotty Cameron Newport Special Select (2023) – Produktbild saknas"
+                                                                                    },
+                     "BP-ODYSSEY-AI-ONE-SEVEN-2024-PUT":  {
+                                                              "asset_id":  "missing-product",
+                                                              "status":  "placeholder",
+                                                              "alt":  "Odyssey Ai-ONE Seven (2024) – Produktbild saknas"
+                                                          },
+                     "BP-ODYSSEY-WHITE-HOT-OG-1-2023-PUT":  {
+                                                                "asset_id":  "missing-product",
+                                                                "status":  "placeholder",
+                                                                "alt":  "Odyssey White Hot OG #1 (2023) – Produktbild saknas"
+                                                            },
+                     "BP-TAYLORMADE-SPIDER-TOUR-X-2024-PUT":  {
+                                                                  "asset_id":  "missing-product",
+                                                                  "status":  "placeholder",
+                                                                  "alt":  "TaylorMade Spider Tour X (2024) – Produktbild saknas"
+                                                              },
+                     "BP-TAYLORMADE-SPIDER-TOUR-X-ARM-LOCK-2024-PUT":  {
+                                                                           "asset_id":  "missing-product",
+                                                                           "status":  "placeholder",
+                                                                           "alt":  "TaylorMade Spider Tour X Arm Lock (2024) – Produktbild saknas"
+                                                                       },
+                     "BP-PING-PLD-MILLED-ANSER-2-2024-PUT":  {
+                                                                 "asset_id":  "missing-product",
+                                                                 "status":  "placeholder",
+                                                                 "alt":  "PING PLD Milled Anser 2 (2024) – Produktbild saknas"
+                                                             },
+                     "BP-L-A-B-GOLF-MEZZ-1-MAX-2024-PUT":  {
+                                                               "asset_id":  "missing-product",
+                                                               "status":  "placeholder",
+                                                               "alt":  "L.A.B. Golf MEZZ.1 Max (2024) – Produktbild saknas"
+                                                           },
+                     "BP-L-A-B-GOLF-DF3-2024-PUT":  {
+                                                        "asset_id":  "missing-product",
+                                                        "status":  "placeholder",
+                                                        "alt":  "L.A.B. Golf DF3 (2024) – Produktbild saknas"
+                                                    },
+                     "BP-L-A-B-GOLF-LINK-1-2024-PUT":  {
+                                                           "asset_id":  "missing-product",
+                                                           "status":  "placeholder",
+                                                           "alt":  "L.A.B. Golf Link.1 (2024) – Produktbild saknas"
+                                                       },
+                     "BP-ODYSSEY-WHITE-HOT-OG-7-2023-PUT":  {
+                                                                "asset_id":  "missing-product",
+                                                                "status":  "placeholder",
+                                                                "alt":  "Odyssey White Hot OG #7 (2023) – Produktbild saknas"
+                                                            },
+                     "BP-ODYSSEY-AI-ONE-JAILBIRD-CRUISER-2024-PUT":  {
+                                                                         "asset_id":  "missing-product",
+                                                                         "status":  "placeholder",
+                                                                         "alt":  "Odyssey Ai-ONE Jailbird Cruiser (2024) – Produktbild saknas"
+                                                                     },
+                     "BP-ODYSSEY-TRI-HOT-5K-JAILBIRD-2023-PUT":  {
+                                                                     "asset_id":  "missing-product",
+                                                                     "status":  "placeholder",
+                                                                     "alt":  "Odyssey Tri-Hot 5K Jailbird (2023) – Produktbild saknas"
+                                                                 },
+                     "BP-TAYLORMADE-SPIDER-TOUR-2024-PUT":  {
+                                                                "asset_id":  "missing-product",
+                                                                "status":  "placeholder",
+                                                                "alt":  "TaylorMade Spider Tour (2024) – Produktbild saknas"
+                                                            },
+                     "BP-TAYLORMADE-TP-RESERVE-B11-2023-PUT":  {
+                                                                   "asset_id":  "missing-product",
+                                                                   "status":  "placeholder",
+                                                                   "alt":  "TaylorMade TP Reserve B11 (2023) – Produktbild saknas"
+                                                               },
+                     "BP-TITLEIST-SCOTTY-CAMERON-SUPER-SELECT-SQUAREBACK-2-2023-PUT":  {
+                                                                                           "asset_id":  "missing-product",
+                                                                                           "status":  "placeholder",
+                                                                                           "alt":  "Titleist Scotty Cameron Super Select Squareback 2 (2023) – Produktbild saknas"
+                                                                                       },
+                     "BP-TITLEIST-SCOTTY-CAMERON-SUPER-SELECT-FASTBACK-1-5-2023-PUT":  {
+                                                                                           "asset_id":  "missing-product",
+                                                                                           "status":  "placeholder",
+                                                                                           "alt":  "Titleist Scotty Cameron Super Select Fastback 1.5 (2023) – Produktbild saknas"
+                                                                                       },
+                     "BP-PING-PLD-MILLED-DS72-2024-PUT":  {
+                                                              "asset_id":  "missing-product",
+                                                              "status":  "placeholder",
+                                                              "alt":  "PING PLD Milled DS72 (2024) – Produktbild saknas"
+                                                          },
+                     "BP-PING-ANSER-2023-PUT":  {
+                                                    "asset_id":  "missing-product",
+                                                    "status":  "placeholder",
+                                                    "alt":  "PING Anser 2023 – Produktbild saknas"
+                                                },
+                     "BP-BETTINARDI-STUDIO-STOCK-9-2023-PUT":  {
+                                                                   "asset_id":  "missing-product",
+                                                                   "status":  "placeholder",
+                                                                   "alt":  "Bettinardi Studio Stock 9 (2023) – Produktbild saknas"
+                                                               },
+                     "BP-BETTINARDI-QUEEN-B-6-2023-PUT":  {
+                                                              "asset_id":  "missing-product",
+                                                              "status":  "placeholder",
+                                                              "alt":  "Bettinardi Queen B #6 (2023) – Produktbild saknas"
+                                                          },
+                     "BP-EVNROLL-ER2-MIDBLADE-2023-PUT":  {
+                                                              "asset_id":  "missing-product",
+                                                              "status":  "placeholder",
+                                                              "alt":  "Evnroll ER2 MidBlade (2023) – Produktbild saknas"
+                                                          },
+                     "BP-MIZUNO-M-CRAFT-OMOI-TYPE-I-2023-PUT":  {
+                                                                    "asset_id":  "missing-product",
+                                                                    "status":  "placeholder",
+                                                                    "alt":  "Mizuno M.Craft OMOI Type I (2023) – Produktbild saknas"
+                                                                },
+                     "BP-L-A-B-GOLF-MEZZ-1-MAX-BROOMSTICK-2024-PUT":  {
+                                                                          "asset_id":  "missing-product",
+                                                                          "status":  "placeholder",
+                                                                          "alt":  "L.A.B. Golf MEZZ.1 Max Broomstick (2024) – Produktbild saknas"
+                                                                      },
+                     "BP-L-A-B-GOLF-DIRECTED-FORCE-2-1-PUT":  {
+                                                                  "asset_id":  "missing-product",
+                                                                  "status":  "placeholder",
+                                                                  "alt":  "L.A.B. Golf Directed Force 2.1 – Produktbild saknas"
+                                                              },
+                     "BP-L-A-B-GOLF-MEZZ-1-2022-PUT":  {
+                                                           "asset_id":  "missing-product",
+                                                           "status":  "placeholder",
+                                                           "alt":  "L.A.B. Golf MEZZ.1 (2022) – Produktbild saknas"
+                                                       },
+                     "BP-L-A-B-GOLF-OZ-1-2025-PUT":  {
+                                                         "asset_id":  "missing-product",
+                                                         "status":  "placeholder",
+                                                         "alt":  "L.A.B. Golf OZ.1 (2025) – Produktbild saknas"
+                                                     },
+                     "BP-L-A-B-GOLF-OZ-1I-2025-PUT":  {
+                                                          "asset_id":  "missing-product",
+                                                          "status":  "placeholder",
+                                                          "alt":  "L.A.B. Golf OZ.1i (2025) – Produktbild saknas"
+                                                      },
+                     "BP-TITLEIST-PLAYERS-S4-BAG":  {
+                                                        "asset_id":  "missing-product",
+                                                        "status":  "placeholder",
+                                                        "alt":  "Titleist Players S4 – Produktbild saknas"
+                                                    },
+                     "BP-TITLEIST-PLAYERS-S4-STADRY-BAG":  {
+                                                               "asset_id":  "missing-product",
+                                                               "status":  "placeholder",
+                                                               "alt":  "Titleist Players S4 StaDry – Produktbild saknas"
+                                                           },
+                     "BP-TITLEIST-PLAYERS-S5-BAG":  {
+                                                        "asset_id":  "missing-product",
+                                                        "status":  "placeholder",
+                                                        "alt":  "Titleist Players S5 – Produktbild saknas"
+                                                    },
+                     "BP-TITLEIST-PLAYERS-4-CARBON-BAG":  {
+                                                              "asset_id":  "missing-product",
+                                                              "status":  "placeholder",
+                                                              "alt":  "Titleist Players 4 Carbon – Produktbild saknas"
+                                                          },
+                     "BP-TITLEIST-HYBRID-5-BAG":  {
+                                                      "asset_id":  "missing-product",
+                                                      "status":  "placeholder",
+                                                      "alt":  "Titleist Hybrid 5 – Produktbild saknas"
+                                                  },
+                     "BP-TITLEIST-HYBRID-14-BAG":  {
+                                                       "asset_id":  "missing-product",
+                                                       "status":  "placeholder",
+                                                       "alt":  "Titleist Hybrid 14 – Produktbild saknas"
+                                                   },
+                     "BP-TITLEIST-LINKSLEGEND-MEMBERS-BAG":  {
+                                                                 "asset_id":  "missing-product",
+                                                                 "status":  "placeholder",
+                                                                 "alt":  "Titleist LINKSLEGEND Members – Produktbild saknas"
+                                                             },
+                     "BP-TITLEIST-CART-14-BAG":  {
+                                                     "asset_id":  "missing-product",
+                                                     "status":  "placeholder",
+                                                     "alt":  "Titleist Cart 14 – Produktbild saknas"
+                                                 },
+                     "BP-PING-HOOFER-BAG":  {
+                                                "asset_id":  "missing-product",
+                                                "status":  "placeholder",
+                                                "alt":  "PING Hoofer – Produktbild saknas"
+                                            },
+                     "BP-PING-HOOFER-LITE-BAG":  {
+                                                     "asset_id":  "missing-product",
+                                                     "status":  "placeholder",
+                                                     "alt":  "PING Hoofer Lite – Produktbild saknas"
+                                                 },
+                     "BP-PING-HOOFER-14-BAG":  {
+                                                   "asset_id":  "missing-product",
+                                                   "status":  "placeholder",
+                                                   "alt":  "PING Hoofer 14 – Produktbild saknas"
+                                               },
+                     "BP-PING-MOONLANDER-BAG":  {
+                                                    "asset_id":  "missing-product",
+                                                    "status":  "placeholder",
+                                                    "alt":  "PING Moonlander – Produktbild saknas"
+                                                },
+                     "BP-PING-MOONLITE-BAG":  {
+                                                  "asset_id":  "missing-product",
+                                                  "status":  "placeholder",
+                                                  "alt":  "PING Moonlite – Produktbild saknas"
+                                              },
+                     "BP-PING-TRAVERSE-BAG":  {
+                                                  "asset_id":  "missing-product",
+                                                  "status":  "placeholder",
+                                                  "alt":  "PING Traverse – Produktbild saknas"
+                                              },
+                     "BP-PING-DLX-BAG":  {
+                                             "asset_id":  "missing-product",
+                                             "status":  "placeholder",
+                                             "alt":  "PING DLX – Produktbild saknas"
+                                         }
+                 },
+    "fallback_asset_id":  "missing-product"
+}

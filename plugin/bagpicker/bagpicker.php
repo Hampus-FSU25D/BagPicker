@@ -14,6 +14,15 @@ if (!defined('ABSPATH')) {
 
 define('BAGPICKER_PLUGIN_FILE', __FILE__);
 
+function bagpicker_missing_product_image_alt($attributes, $attachment) {
+	global $product;
+	if ($product instanceof WC_Product && (int) $product->get_image_id() === (int) $attachment->ID && $product->get_meta('_bagpicker_image_status') === 'placeholder') {
+		$attributes['alt'] = $product->get_meta('_bagpicker_product_image_alt') ?: $product->get_name() . ' – Produktbild saknas';
+	}
+	return $attributes;
+}
+add_filter('wp_get_attachment_image_attributes', 'bagpicker_missing_product_image_alt', 10, 2);
+
 /** WooCommerce owns product categories and global attribute definitions. */
 function bagpicker_initialize_product_data() {
 	if (!class_exists('WooCommerce') || !function_exists('wc_create_attribute')) {
