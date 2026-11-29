@@ -58,6 +58,8 @@ function bagpicker_import_demo_catalog($category_filter = '') {
 			if ($image_entry) {
 				$product->update_meta_data('_bagpicker_image_status', sanitize_key($image_entry['status'] ?? 'missing'));
 				$product->update_meta_data('_bagpicker_product_image_alt', sanitize_text_field($image_entry['alt'] ?? $data['name'] . ' – Produktbild saknas'));
+				$product->update_meta_data('_bagpicker_image_asset_id', sanitize_key($image_entry['asset_id'] ?? ''));
+				$product->update_meta_data('_bagpicker_image_match_level', sanitize_key($image_entry['match_level'] ?? 'placeholder'));
 			}
 			$product->set_attributes(bagpicker_import_attributes($data['attributes']));
 			bagpicker_import_product_metadata($product, $data['bagpicker_metadata']);
@@ -155,40 +157,121 @@ function bagpicker_catalog_local_image_attachment($asset_id, $asset) {
 	if ($existing) {
 		return (int) $existing[0];
 	}
-	$catalog_root = realpath(__DIR__);
-	$file_path = realpath(__DIR__ . '/' . ltrim((string) ($asset['path'] ?? ''), '/\\'));
-	if (!$catalog_root || !$file_path || strpos($file_path, $catalog_root . DIRECTORY_SEPARATOR) !== 0 || !is_readable($file_path)) {
-		throw new RuntimeException('Bildfilen saknas eller ligger utanför katalogmappen: ' . $asset_id);
+	$temporary_file = '';
+	$source_url = esc_url_raw($asset['source_url'] ?? '');
+	if ($source_url) {
+		$existing_source = get_posts(array(
+			'post_type' => 'attachment', 'post_status' => 'inherit', 'posts_per_page' => 1, 'fields' => 'ids',
+			'meta_key' => '_bagpicker_image_source_url', 'meta_value' => $source_url,
+		));
+		if ($existing_source) {
+			$attachment_id = (int) $existing_source[0];
+			$file_path = get_attached_file($attachment_id);
+			if ($file_path && is_readable($file_path)) {
+				update_post_meta($attachment_id, '_bagpicker_image_sha256', hash_file('sha256', $file_path));
+			}
+			$source_page = esc_url_raw($asset['source_page'] ?? '');
+			wp_update_post(array(
+				'ID' => $attachment_id,
+				'post_title' => sanitize_text_field($asset['title'] ?? $asset_id),
+				'post_excerpt' => sanitize_text_field($asset['required_attribution'] ?? '') . ($source_page ? ' Källa: ' . $source_page . '.' : ''),
+			));
+			update_post_meta($attachment_id, '_wp_attachment_image_alt', sanitize_text_field($asset['alt'] ?? 'Illustrativ produktbild.'));
+			update_post_meta($attachment_id, '_bagpicker_image_asset_id', $asset_id);
+			update_post_meta($attachment_id, '_bagpicker_image_source_page', $source_page);
+			update_post_meta($attachment_id, '_bagpicker_image_author', sanitize_text_field($asset['author'] ?? ''));
+			update_post_meta($attachment_id, '_bagpicker_image_license', sanitize_text_field($asset['license'] ?? ''));
+			update_post_meta($attachment_id, '_bagpicker_image_license_url', esc_url_raw($asset['license_url'] ?? ''));
+			return $attachment_id;
+		}
 	}
+	if ($source_url && empty($asset['path'])) {
+		$source = wp_parse_url($source_url);
+		if (($source['scheme'] ?? '') !== 'https' || empty($source['host'])) {
+			throw new RuntimeException('Bildkällan måste använda HTTPS: ' . $asset_id);
+		}
+		require_once ABSPATH . 'wp-admin/includes/file.php';
+		$temporary_file = download_url($source_url, 30);
+		if (is_wp_error($temporary_file)) {
+			throw new RuntimeException('Kunde inte hämta bildkällan: ' . $temporary_file->get_error_message());
+		}
+		$file_path = $temporary_file;
+	} else {
+		$catalog_root = realpath(__DIR__);
+		$file_path = realpath(__DIR__ . '/' . ltrim((string) ($asset['path'] ?? ''), '/\\'));
+		if (!$catalog_root || !$file_path || strpos($file_path, $catalog_root . DIRECTORY_SEPARATOR) !== 0 || !is_readable($file_path)) {
+			throw new RuntimeException('Bildfilen saknas eller ligger utanför katalogmappen: ' . $asset_id);
+		}
+	}
+	$image_info = @getimagesize($file_path);
 	$filetype = wp_check_filetype($file_path);
-	if (empty($filetype['type']) || strpos($filetype['type'], 'image/') !== 0 || !@getimagesize($file_path)) {
+	$file_extension = pathinfo($file_path, PATHINFO_EXTENSION);
+	if (empty($image_info['mime']) || strpos($image_info['mime'], 'image/') !== 0) {
+		if ($temporary_file) {
+			@unlink($temporary_file);
+		}
 		throw new RuntimeException('Katalogbilden är inte en giltig bildfil: ' . $asset_id);
+	}
+	if (empty($filetype['type']) || strpos($filetype['type'], 'image/') !== 0) {
+		$mime_extensions = array('image/jpeg' => 'jpg', 'image/png' => 'png', 'image/gif' => 'gif', 'image/webp' => 'webp');
+		$file_extension = $mime_extensions[$image_info['mime']] ?? '';
+		if (!$file_extension) {
+			if ($temporary_file) {
+				@unlink($temporary_file);
+			}
+			throw new RuntimeException('Bildformatet stöds inte: ' . $asset_id);
+		}
 	}
 	require_once ABSPATH . 'wp-admin/includes/file.php';
 	require_once ABSPATH . 'wp-admin/includes/media.php';
 	require_once ABSPATH . 'wp-admin/includes/image.php';
-	$temporary_file = wp_tempnam(basename($file_path));
-	if (!$temporary_file || !copy($file_path, $temporary_file)) {
-		throw new RuntimeException('Kunde inte förbereda katalogbilden för Media Library.');
+	if (!$temporary_file) {
+		$temporary_file = wp_tempnam(basename($file_path));
+		if (!$temporary_file || !copy($file_path, $temporary_file)) {
+			throw new RuntimeException('Kunde inte förbereda katalogbilden för Media Library.');
+		}
 	}
+	$hash = hash_file('sha256', $file_path);
+	$duplicates = get_posts(array(
+		'post_type' => 'attachment', 'post_status' => 'inherit', 'posts_per_page' => 1, 'fields' => 'ids',
+		'meta_key' => '_bagpicker_image_sha256', 'meta_value' => $hash,
+	));
+	if ($duplicates) {
+		$duplicate_id = (int) $duplicates[0];
+		$same_license = get_post_meta($duplicate_id, '_bagpicker_image_license_url', true) === esc_url_raw($asset['license_url'] ?? '');
+		$same_author = get_post_meta($duplicate_id, '_bagpicker_image_author', true) === sanitize_text_field($asset['author'] ?? '');
+		if ($same_license && $same_author) {
+			@unlink($temporary_file);
+			update_post_meta($duplicate_id, '_bagpicker_image_asset_id', $asset_id);
+			return $duplicate_id;
+		}
+	}
+	$file_name = sanitize_file_name($asset['filename'] ?? ('bagpicker-' . $asset_id . '.' . $file_extension));
 	$attachment_id = media_handle_sideload(array(
-		'name' => sanitize_file_name('bagpicker-' . $asset_id . '.' . pathinfo($file_path, PATHINFO_EXTENSION)),
+		'name' => $file_name,
 		'tmp_name' => $temporary_file,
-	), 0, 'BagPicker neutral produktbildsplatshållare');
+	), 0, sanitize_text_field($asset['alt'] ?? $asset_id));
 	if (is_wp_error($attachment_id)) {
 		@unlink($temporary_file);
 		throw new RuntimeException($attachment_id->get_error_message());
 	}
+	$author = sanitize_text_field($asset['author'] ?? '');
+	$source_page = esc_url_raw($asset['source_page'] ?? '');
+	$license = sanitize_text_field($asset['license'] ?? '');
+	$license_url = esc_url_raw($asset['license_url'] ?? '');
 	wp_update_post(array(
 		'ID' => $attachment_id,
-		'post_title' => 'BagPicker – Produktbild saknas',
-		'post_excerpt' => 'Neutral projektbild, inte ett foto av en golfprodukt.',
+		'post_title' => sanitize_text_field($asset['title'] ?? $asset_id),
+		'post_excerpt' => sanitize_text_field($asset['required_attribution'] ?? '') . ($source_page ? ' Källa: ' . $source_page . '.' : ''),
 	));
-	update_post_meta($attachment_id, '_wp_attachment_image_alt', 'Produktbild saknas');
+	update_post_meta($attachment_id, '_wp_attachment_image_alt', sanitize_text_field($asset['alt'] ?? 'Illustrativ produktbild.'));
 	update_post_meta($attachment_id, '_bagpicker_image_asset_id', $asset_id);
-	update_post_meta($attachment_id, '_bagpicker_image_source', sanitize_text_field($asset['source'] ?? ''));
-	update_post_meta($attachment_id, '_bagpicker_image_license', sanitize_text_field($asset['license'] ?? ''));
-	update_post_meta($attachment_id, '_bagpicker_image_sha256', hash_file('sha256', $file_path));
+	update_post_meta($attachment_id, '_bagpicker_image_source_url', $source_url);
+	update_post_meta($attachment_id, '_bagpicker_image_source_page', $source_page);
+	update_post_meta($attachment_id, '_bagpicker_image_author', $author);
+	update_post_meta($attachment_id, '_bagpicker_image_license', $license);
+	update_post_meta($attachment_id, '_bagpicker_image_license_url', $license_url);
+	update_post_meta($attachment_id, '_bagpicker_image_sha256', $hash);
 	return (int) $attachment_id;
 }
 
@@ -197,7 +280,7 @@ function bagpicker_update_catalog_images() {
 	if (is_wp_error($manifest)) {
 		return $manifest;
 	}
-	$report = array('updated' => 0, 'unchanged' => 0, 'missing_skus' => array(), 'errors' => array());
+	$report = array('updated' => 0, 'unchanged' => 0, 'image_attributions_removed' => 0, 'missing_skus' => array(), 'errors' => array());
 	foreach ($manifest['products'] as $sku => $entry) {
 		$product_id = wc_get_product_id_by_sku($sku);
 		$product = $product_id ? wc_get_product($product_id) : false;
@@ -211,6 +294,32 @@ function bagpicker_update_catalog_images() {
 			$product->set_image_id($image_id);
 			$product->update_meta_data('_bagpicker_image_status', sanitize_key($entry['status'] ?? 'missing'));
 			$product->update_meta_data('_bagpicker_product_image_alt', sanitize_text_field($entry['alt'] ?? $product->get_name() . ' – Produktbild saknas'));
+			$product->update_meta_data('_bagpicker_image_asset_id', sanitize_key($entry['asset_id'] ?? ''));
+			$product->update_meta_data('_bagpicker_image_match_level', sanitize_key($entry['match_level'] ?? 'placeholder'));
+			$description = $product->get_description();
+			$description_parts = explode('</p>', $description);
+			$clean_description_parts = array();
+			$removed_attributions = 0;
+			foreach ($description_parts as $description_part) {
+				$is_old_image_credit = stripos($description_part, 'Illustrativ') !== false
+					&& stripos($description_part, 'kategoriebild') !== false;
+				foreach (array('File:Golf-driver_1.jpg', 'File:Golf_clubs.jpg', 'File:Golf_bag_and_clubs.jpg') as $old_image_source) {
+					if (stripos($description_part, $old_image_source) !== false) {
+						$is_old_image_credit = true;
+						break;
+					}
+				}
+				if ($is_old_image_credit) {
+					$removed_attributions++;
+				} else {
+					$clean_description_parts[] = $description_part;
+				}
+			}
+			$description = implode('</p>', $clean_description_parts);
+			if ($removed_attributions) {
+				$product->set_description($description);
+				$report['image_attributions_removed']++;
+			}
 			$product->save();
 			$report[$changed ? 'updated' : 'unchanged']++;
 		} catch (Throwable $error) {

@@ -28,6 +28,27 @@ Text Domain: bagpicker
 	box-sizing: border-box;
 }
 
+.bagpicker-product-image-note {
+	margin: .65rem 0 1rem;
+	color: var(--color-muted);
+	font-size: .8rem;
+	line-height: 1.5;
+}
+
+.bagpicker-product-image-note p {
+	margin: 0;
+}
+
+.bagpicker-product-image-note .bagpicker-product-image-credit {
+	margin-top: .2rem;
+	font-size: .72rem;
+}
+
+.bagpicker-product-image-note a {
+	color: inherit;
+	text-underline-offset: .15em;
+}
+
 html {
 	scroll-behavior: smooth;
 }

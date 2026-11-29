@@ -16,12 +16,38 @@ define('BAGPICKER_PLUGIN_FILE', __FILE__);
 
 function bagpicker_missing_product_image_alt($attributes, $attachment) {
 	global $product;
-	if ($product instanceof WC_Product && (int) $product->get_image_id() === (int) $attachment->ID && $product->get_meta('_bagpicker_image_status') === 'placeholder') {
-		$attributes['alt'] = $product->get_meta('_bagpicker_product_image_alt') ?: $product->get_name() . ' – Produktbild saknas';
+	if ($product instanceof WC_Product && (int) $product->get_image_id() === (int) $attachment->ID) {
+		$attributes['alt'] = $product->get_meta('_bagpicker_product_image_alt') ?: $attributes['alt'];
 	}
 	return $attributes;
 }
 add_filter('wp_get_attachment_image_attributes', 'bagpicker_missing_product_image_alt', 10, 2);
+
+function bagpicker_render_product_image_note() {
+	global $product;
+	if (!$product instanceof WC_Product || !$product->get_image_id() || $product->get_meta('_bagpicker_image_status') === 'placeholder') {
+		return;
+	}
+	$attachment_id = $product->get_image_id();
+	$level = $product->get_meta('_bagpicker_image_match_level');
+	if ($level === 'exact_model') {
+		return;
+	}
+	$source_page = get_post_meta($attachment_id, '_bagpicker_image_source_page', true);
+	$author = get_post_meta($attachment_id, '_bagpicker_image_author', true);
+	$license = get_post_meta($attachment_id, '_bagpicker_image_license', true);
+	$license_url = get_post_meta($attachment_id, '_bagpicker_image_license_url', true);
+	echo '<div class="bagpicker-product-image-note"><p>Illustrationsbild – produktens utseende kan avvika.</p>';
+	if ($source_page && $license_url) {
+		echo '<p class="bagpicker-product-image-credit">Bild: ';
+		if ($author) {
+			echo esc_html($author) . ' · ';
+		}
+		echo '<a href="' . esc_url($source_page) . '" rel="noopener">källa</a> · <a href="' . esc_url($license_url) . '" rel="license noopener">' . esc_html($license ?: 'Licens') . '</a></p>';
+	}
+	echo '</div>';
+}
+add_action('woocommerce_before_single_product_summary', 'bagpicker_render_product_image_note', 25);
 
 /** WooCommerce owns product categories and global attribute definitions. */
 function bagpicker_initialize_product_data() {
