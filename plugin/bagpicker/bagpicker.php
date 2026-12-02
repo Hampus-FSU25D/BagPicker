@@ -25,7 +25,7 @@ add_filter('wp_get_attachment_image_attributes', 'bagpicker_missing_product_imag
 
 function bagpicker_render_product_image_note() {
 	global $product;
-	if (!$product instanceof WC_Product || !$product->get_image_id() || $product->get_meta('_bagpicker_image_status') === 'placeholder') {
+	if (!$product instanceof WC_Product || !$product->get_image_id()) {
 		return;
 	}
 	$attachment_id = $product->get_image_id();
@@ -37,9 +37,9 @@ function bagpicker_render_product_image_note() {
 	$author = get_post_meta($attachment_id, '_bagpicker_image_author', true);
 	$license = get_post_meta($attachment_id, '_bagpicker_image_license', true);
 	$license_url = get_post_meta($attachment_id, '_bagpicker_image_license_url', true);
-	echo '<div class="bagpicker-product-image-note">';
+	echo '<div class="bagpicker-product-image-note"><p class="bagpicker-product-image-disclosure">Illustrationsbild. Produktens utseende kan avvika.</p>';
 	if ($source_page && $license_url) {
-		echo '<p>Bild: ';
+		echo '<p class="bagpicker-product-image-credit">Bild: ';
 		if ($author) {
 			echo esc_html($author) . ' · ';
 		}

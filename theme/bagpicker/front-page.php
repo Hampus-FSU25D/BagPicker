@@ -32,43 +32,16 @@ if (empty($products) && function_exists('wc_get_products')) {
 		<div class="hero__copy">
 			<p class="eyebrow">Golfutrustning för din bag</p>
 			<h1>Hitta rätt golfutrustning</h1>
-			<p class="hero__lead">Utforska golfmodeller med källstödda specifikationer. Priser och lagersaldo är simulerade.</p>
+			<p class="hero__lead">Välj bland golfklubbor och golfbagar från välkända märken.</p>
 			<a class="button button--primary" href="<?php echo esc_url($shop_url); ?>">Besök butiken</a>
 		</div>
 		<div class="hero__note">
 			<span class="hero__mark" aria-hidden="true">BP</span>
-			<p>En butik för golfutrustning. Verktyg för att bygga din bag kommer senare.</p>
+			<p>Hitta utrustning för nästa runda.</p>
 		</div>
 	</section>
 
-	<section class="section build-section" id="build-options" aria-labelledby="build-heading">
-		<div class="section-heading">
-			<p class="eyebrow">Välj hur du vill börja</p>
-			<h2 id="build-heading">Tre sätt att komma igång</h2>
-		</div>
-		<div class="path-grid">
-			<article class="path-card path-card--upcoming">
-				<p class="path-card__label">Kommer senare</p>
-				<h3>Quick Build</h3>
-				<p>En snabbare väg till en sammansatt golfbag. Funktionen är inte tillgänglig ännu.</p>
-				<span class="path-card__status">Under utveckling</span>
-			</article>
-			<article class="path-card path-card--dark">
-				<p class="path-card__label">Kommer senare</p>
-				<h3>Custom Build</h3>
-				<p>Bygg din bag klubb för klubb när verktyget är klart.</p>
-				<span class="path-card__status">Under utveckling</span>
-			</article>
-			<article class="path-card path-card--shop">
-				<p class="path-card__label">Handla direkt</p>
-				<h3>Butik &amp; utrustning</h3>
-				<p>Utforska golfutrustning från välkända tillverkare.</p>
-				<a class="text-link" href="<?php echo esc_url($shop_url); ?>">Utforska butiken</a>
-			</article>
-		</div>
-	</section>
-
-	<section class="section category-section" aria-labelledby="category-heading">
+	<section class="section category-section" id="categories" aria-labelledby="category-heading">
 		<div class="section-heading section-heading--row">
 			<div>
 				<p class="eyebrow">Hitta rätt avdelning</p>
@@ -91,7 +64,7 @@ if (empty($products) && function_exists('wc_get_products')) {
 				<?php endforeach; ?>
 			</ul>
 		<?php else : ?>
-			<p class="empty-note">Kategorier visas här när produkter har publicerats i butiken.</p>
+			<p class="empty-note">Inga kategorier finns tillgängliga just nu.</p>
 		<?php endif; ?>
 	</section>
 
@@ -119,16 +92,8 @@ if (empty($products) && function_exists('wc_get_products')) {
 				<?php endforeach; ?>
 			</div>
 		<?php else : ?>
-			<p class="empty-note">Inga produkter är publicerade ännu. De visas här när sortimentet är redo.</p>
+			<p class="empty-note">Inga produkter finns tillgängliga just nu.</p>
 		<?php endif; ?>
-	</section>
-
-	<section class="shop-note" aria-labelledby="shop-note-heading">
-		<div>
-			<p class="eyebrow">Börja med butiken</p>
-			<h2 id="shop-note-heading">Hitta utrustning för nästa runda.</h2>
-		</div>
-		<a class="button button--light" href="<?php echo esc_url($shop_url); ?>">Till butiken</a>
 	</section>
 </main>
 
