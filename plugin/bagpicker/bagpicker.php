@@ -37,9 +37,9 @@ function bagpicker_render_product_image_note() {
 	$author = get_post_meta($attachment_id, '_bagpicker_image_author', true);
 	$license = get_post_meta($attachment_id, '_bagpicker_image_license', true);
 	$license_url = get_post_meta($attachment_id, '_bagpicker_image_license_url', true);
-	echo '<div class="bagpicker-product-image-note"><p>Illustrationsbild – produktens utseende kan avvika.</p>';
+	echo '<div class="bagpicker-product-image-note">';
 	if ($source_page && $license_url) {
-		echo '<p class="bagpicker-product-image-credit">Bild: ';
+		echo '<p>Bild: ';
 		if ($author) {
 			echo esc_html($author) . ' · ';
 		}

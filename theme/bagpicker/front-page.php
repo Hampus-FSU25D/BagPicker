@@ -32,7 +32,7 @@ if (empty($products) && function_exists('wc_get_products')) {
 		<div class="hero__copy">
 			<p class="eyebrow">Golfutrustning för din bag</p>
 			<h1>Hitta rätt golfutrustning</h1>
-			<p class="hero__lead">Utforska verkliga golfmodeller med källstödda specifikationer. Priser och lagersaldo är simulerade för den här utbildningsbutiken.</p>
+			<p class="hero__lead">Utforska golfmodeller med källstödda specifikationer. Priser och lagersaldo är simulerade.</p>
 			<a class="button button--primary" href="<?php echo esc_url($shop_url); ?>">Besök butiken</a>
 		</div>
 		<div class="hero__note">
@@ -62,7 +62,7 @@ if (empty($products) && function_exists('wc_get_products')) {
 			<article class="path-card path-card--shop">
 				<p class="path-card__label">Handla direkt</p>
 				<h3>Butik &amp; utrustning</h3>
-				<p>Se publicerade produkter med simulerade demo-priser och lagersaldon.</p>
+				<p>Utforska golfutrustning från välkända tillverkare.</p>
 				<a class="text-link" href="<?php echo esc_url($shop_url); ?>">Utforska butiken</a>
 			</article>
 		</div>
@@ -126,7 +126,7 @@ if (empty($products) && function_exists('wc_get_products')) {
 	<section class="shop-note" aria-labelledby="shop-note-heading">
 		<div>
 			<p class="eyebrow">Börja med butiken</p>
-			<h2 id="shop-note-heading">Se demo-pris och simulerat lager på varje produkt.</h2>
+			<h2 id="shop-note-heading">Hitta utrustning för nästa runda.</h2>
 		</div>
 		<a class="button button--light" href="<?php echo esc_url($shop_url); ?>">Till butiken</a>
 	</section>
