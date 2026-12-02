@@ -43,7 +43,3 @@ Ingen produktionsserver, tunnel, DNS, TLS eller extern betalning är konfigurera
 ## Ansvar
 
 Temat ansvarar för presentationen. Pluginet innehåller BagPicker-produktmetadata för framtida byggarfunktionalitet. WooCommerce hanterar produkter, simulerade priser och lager, varukorg och kassa.
-
-## AI-stöd
-
-AI användes som stöd för katalogmappning, importkod, textbearbetning och verifiering. Källmaterial och licenser anges i katalogfilerna. Simulerade kommersiella värden är projektdata, inte marknadsresearch. Studenten ansvarar för granskning och slutliga produktval.
