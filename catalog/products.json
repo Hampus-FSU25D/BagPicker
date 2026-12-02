@@ -126,8 +126,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -135,7 +135,7 @@
       "variations": [
         {
           "sku": "BP-TAYLORMADE-QI4D-DRV-LOFT-9",
-          "label": "9\u00b0",
+          "label": "9°",
           "attributes": {
             "loft": "9"
           },
@@ -144,7 +144,7 @@
         },
         {
           "sku": "BP-TAYLORMADE-QI4D-DRV-LOFT-12",
-          "label": "12\u00b0",
+          "label": "12°",
           "attributes": {
             "loft": "12"
           },
@@ -240,8 +240,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -249,7 +249,7 @@
       "variations": [
         {
           "sku": "BP-TAYLORMADE-QI4D-LS-DRV-LOFT-8",
-          "label": "8\u00b0",
+          "label": "8°",
           "attributes": {
             "loft": "8"
           },
@@ -258,7 +258,7 @@
         },
         {
           "sku": "BP-TAYLORMADE-QI4D-LS-DRV-LOFT-10-5",
-          "label": "10.5\u00b0",
+          "label": "10.5°",
           "attributes": {
             "loft": "10.5"
           },
@@ -354,8 +354,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -363,7 +363,7 @@
       "variations": [
         {
           "sku": "BP-TAYLORMADE-QI4D-MAX-DRV-LOFT-9",
-          "label": "9\u00b0",
+          "label": "9°",
           "attributes": {
             "loft": "9"
           },
@@ -372,7 +372,7 @@
         },
         {
           "sku": "BP-TAYLORMADE-QI4D-MAX-DRV-LOFT-12",
-          "label": "12\u00b0",
+          "label": "12°",
           "attributes": {
             "loft": "12"
           },
@@ -468,8 +468,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -477,7 +477,7 @@
       "variations": [
         {
           "sku": "BP-TAYLORMADE-QI4D-MAX-LITE-DRV-LOFT-10-5",
-          "label": "10.5\u00b0",
+          "label": "10.5°",
           "attributes": {
             "loft": "10.5"
           },
@@ -486,7 +486,7 @@
         },
         {
           "sku": "BP-TAYLORMADE-QI4D-MAX-LITE-DRV-LOFT-12",
-          "label": "12\u00b0",
+          "label": "12°",
           "attributes": {
             "loft": "12"
           },
@@ -581,8 +581,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -590,7 +590,7 @@
       "variations": [
         {
           "sku": "BP-CALLAWAY-QUANTUM-MAX-DRV-LOFT-9",
-          "label": "9\u00b0",
+          "label": "9°",
           "attributes": {
             "loft": "9"
           },
@@ -599,7 +599,7 @@
         },
         {
           "sku": "BP-CALLAWAY-QUANTUM-MAX-DRV-LOFT-12",
-          "label": "12\u00b0",
+          "label": "12°",
           "attributes": {
             "loft": "12"
           },
@@ -695,8 +695,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -704,7 +704,7 @@
       "variations": [
         {
           "sku": "BP-CALLAWAY-QUANTUM-MAX-D-DRV-LOFT-9",
-          "label": "9\u00b0",
+          "label": "9°",
           "attributes": {
             "loft": "9"
           },
@@ -713,7 +713,7 @@
         },
         {
           "sku": "BP-CALLAWAY-QUANTUM-MAX-D-DRV-LOFT-12",
-          "label": "12\u00b0",
+          "label": "12°",
           "attributes": {
             "loft": "12"
           },
@@ -809,8 +809,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -818,7 +818,7 @@
       "variations": [
         {
           "sku": "BP-CALLAWAY-QUANTUM-MAX-FAST-DRV-LOFT-10-5",
-          "label": "10.5\u00b0",
+          "label": "10.5°",
           "attributes": {
             "loft": "10.5"
           },
@@ -827,7 +827,7 @@
         },
         {
           "sku": "BP-CALLAWAY-QUANTUM-MAX-FAST-DRV-LOFT-12",
-          "label": "12\u00b0",
+          "label": "12°",
           "attributes": {
             "loft": "12"
           },
@@ -922,8 +922,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -931,7 +931,7 @@
       "variations": [
         {
           "sku": "BP-CALLAWAY-QUANTUM-TRIPLE-DIAMOND-DRV-LOFT-8",
-          "label": "8\u00b0",
+          "label": "8°",
           "attributes": {
             "loft": "8"
           },
@@ -940,7 +940,7 @@
         },
         {
           "sku": "BP-CALLAWAY-QUANTUM-TRIPLE-DIAMOND-DRV-LOFT-10-5",
-          "label": "10.5\u00b0",
+          "label": "10.5°",
           "attributes": {
             "loft": "10.5"
           },
@@ -1036,8 +1036,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -1045,7 +1045,7 @@
       "variations": [
         {
           "sku": "BP-CALLAWAY-QUANTUM-TRIPLE-DIAMOND-MAX-DRV-LOFT-9",
-          "label": "9\u00b0",
+          "label": "9°",
           "attributes": {
             "loft": "9"
           },
@@ -1054,7 +1054,7 @@
         },
         {
           "sku": "BP-CALLAWAY-QUANTUM-TRIPLE-DIAMOND-MAX-DRV-LOFT-10-5",
-          "label": "10.5\u00b0",
+          "label": "10.5°",
           "attributes": {
             "loft": "10.5"
           },
@@ -1149,8 +1149,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -1158,7 +1158,7 @@
       "variations": [
         {
           "sku": "BP-PING-G440-K-DRV-LOFT-7-5",
-          "label": "7.5\u00b0",
+          "label": "7.5°",
           "attributes": {
             "loft": "7.5"
           },
@@ -1167,7 +1167,7 @@
         },
         {
           "sku": "BP-PING-G440-K-DRV-LOFT-12",
-          "label": "12\u00b0",
+          "label": "12°",
           "attributes": {
             "loft": "12"
           },
@@ -1264,8 +1264,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -1273,7 +1273,7 @@
       "variations": [
         {
           "sku": "BP-PING-G440-MAX-DRV-LOFT-9",
-          "label": "9\u00b0",
+          "label": "9°",
           "attributes": {
             "loft": "9"
           },
@@ -1282,7 +1282,7 @@
         },
         {
           "sku": "BP-PING-G440-MAX-DRV-LOFT-12",
-          "label": "12\u00b0",
+          "label": "12°",
           "attributes": {
             "loft": "12"
           },
@@ -1378,8 +1378,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -1387,7 +1387,7 @@
       "variations": [
         {
           "sku": "BP-PING-G440-SFT-DRV-LOFT-9",
-          "label": "9\u00b0",
+          "label": "9°",
           "attributes": {
             "loft": "9"
           },
@@ -1396,7 +1396,7 @@
         },
         {
           "sku": "BP-PING-G440-SFT-DRV-LOFT-12",
-          "label": "12\u00b0",
+          "label": "12°",
           "attributes": {
             "loft": "12"
           },
@@ -1492,8 +1492,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -1501,7 +1501,7 @@
       "variations": [
         {
           "sku": "BP-PING-G440-LST-DRV-LOFT-9",
-          "label": "9\u00b0",
+          "label": "9°",
           "attributes": {
             "loft": "9"
           },
@@ -1510,7 +1510,7 @@
         },
         {
           "sku": "BP-PING-G440-LST-DRV-LOFT-10-5",
-          "label": "10.5\u00b0",
+          "label": "10.5°",
           "attributes": {
             "loft": "10.5"
           },
@@ -1605,8 +1605,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -1614,7 +1614,7 @@
       "variations": [
         {
           "sku": "BP-COBRA-OPTM-X-DRV-LOFT-9",
-          "label": "9\u00b0",
+          "label": "9°",
           "attributes": {
             "loft": "9"
           },
@@ -1623,7 +1623,7 @@
         },
         {
           "sku": "BP-COBRA-OPTM-X-DRV-LOFT-10-5",
-          "label": "10.5\u00b0",
+          "label": "10.5°",
           "attributes": {
             "loft": "10.5"
           },
@@ -1718,8 +1718,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -1727,7 +1727,7 @@
       "variations": [
         {
           "sku": "BP-COBRA-OPTM-LS-DRV-LOFT-8",
-          "label": "8\u00b0",
+          "label": "8°",
           "attributes": {
             "loft": "8"
           },
@@ -1736,7 +1736,7 @@
         },
         {
           "sku": "BP-COBRA-OPTM-LS-DRV-LOFT-10-5",
-          "label": "10.5\u00b0",
+          "label": "10.5°",
           "attributes": {
             "loft": "10.5"
           },
@@ -1832,8 +1832,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -1841,7 +1841,7 @@
       "variations": [
         {
           "sku": "BP-COBRA-OPTM-MAX-K-DRV-LOFT-9",
-          "label": "9\u00b0",
+          "label": "9°",
           "attributes": {
             "loft": "9"
           },
@@ -1850,7 +1850,7 @@
         },
         {
           "sku": "BP-COBRA-OPTM-MAX-K-DRV-LOFT-12",
-          "label": "12\u00b0",
+          "label": "12°",
           "attributes": {
             "loft": "12"
           },
@@ -1946,8 +1946,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -1955,7 +1955,7 @@
       "variations": [
         {
           "sku": "BP-COBRA-OPTM-MAX-D-DRV-LOFT-9",
-          "label": "9\u00b0",
+          "label": "9°",
           "attributes": {
             "loft": "9"
           },
@@ -1964,7 +1964,7 @@
         },
         {
           "sku": "BP-COBRA-OPTM-MAX-D-DRV-LOFT-12",
-          "label": "12\u00b0",
+          "label": "12°",
           "attributes": {
             "loft": "12"
           },
@@ -2060,8 +2060,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -2069,7 +2069,7 @@
       "variations": [
         {
           "sku": "BP-TITLEIST-GT1-DRV-LOFT-9",
-          "label": "9\u00b0",
+          "label": "9°",
           "attributes": {
             "loft": "9"
           },
@@ -2078,7 +2078,7 @@
         },
         {
           "sku": "BP-TITLEIST-GT1-DRV-LOFT-12",
-          "label": "12\u00b0",
+          "label": "12°",
           "attributes": {
             "loft": "12"
           },
@@ -2174,8 +2174,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -2183,7 +2183,7 @@
       "variations": [
         {
           "sku": "BP-TITLEIST-GTS2-DRV-LOFT-8",
-          "label": "8\u00b0",
+          "label": "8°",
           "attributes": {
             "loft": "8"
           },
@@ -2192,7 +2192,7 @@
         },
         {
           "sku": "BP-TITLEIST-GTS2-DRV-LOFT-11",
-          "label": "11\u00b0",
+          "label": "11°",
           "attributes": {
             "loft": "11"
           },
@@ -2293,8 +2293,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -2302,7 +2302,7 @@
       "variations": [
         {
           "sku": "BP-TITLEIST-GTS3-DRV-LOFT-8",
-          "label": "8\u00b0",
+          "label": "8°",
           "attributes": {
             "loft": "8"
           },
@@ -2311,7 +2311,7 @@
         },
         {
           "sku": "BP-TITLEIST-GTS3-DRV-LOFT-11",
-          "label": "11\u00b0",
+          "label": "11°",
           "attributes": {
             "loft": "11"
           },
@@ -2408,8 +2408,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -2417,7 +2417,7 @@
       "variations": [
         {
           "sku": "BP-TITLEIST-GTS4-DRV-LOFT-8",
-          "label": "8\u00b0",
+          "label": "8°",
           "attributes": {
             "loft": "8"
           },
@@ -2426,7 +2426,7 @@
         },
         {
           "sku": "BP-TITLEIST-GTS4-DRV-LOFT-10",
-          "label": "10\u00b0",
+          "label": "10°",
           "attributes": {
             "loft": "10"
           },
@@ -2520,8 +2520,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -2529,7 +2529,7 @@
       "variations": [
         {
           "sku": "BP-TAYLORMADE-QI10-MAX-DRV-LOFT-9",
-          "label": "9\u00b0",
+          "label": "9°",
           "attributes": {
             "loft": "9"
           },
@@ -2538,7 +2538,7 @@
         },
         {
           "sku": "BP-TAYLORMADE-QI10-MAX-DRV-LOFT-12",
-          "label": "12\u00b0",
+          "label": "12°",
           "attributes": {
             "loft": "12"
           },
@@ -2633,8 +2633,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -2642,7 +2642,7 @@
       "variations": [
         {
           "sku": "BP-TAYLORMADE-QI10-DRV-LOFT-9",
-          "label": "9\u00b0",
+          "label": "9°",
           "attributes": {
             "loft": "9"
           },
@@ -2651,7 +2651,7 @@
         },
         {
           "sku": "BP-TAYLORMADE-QI10-DRV-LOFT-12",
-          "label": "12\u00b0",
+          "label": "12°",
           "attributes": {
             "loft": "12"
           },
@@ -2746,8 +2746,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -2755,7 +2755,7 @@
       "variations": [
         {
           "sku": "BP-TAYLORMADE-QI10-LS-DRV-LOFT-8",
-          "label": "8\u00b0",
+          "label": "8°",
           "attributes": {
             "loft": "8"
           },
@@ -2764,7 +2764,7 @@
         },
         {
           "sku": "BP-TAYLORMADE-QI10-LS-DRV-LOFT-10-5",
-          "label": "10.5\u00b0",
+          "label": "10.5°",
           "attributes": {
             "loft": "10.5"
           },
@@ -2859,8 +2859,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -2868,7 +2868,7 @@
       "variations": [
         {
           "sku": "BP-CALLAWAY-PARADYM-AI-SMOKE-MAX-DRV-LOFT-9",
-          "label": "9\u00b0",
+          "label": "9°",
           "attributes": {
             "loft": "9"
           },
@@ -2877,7 +2877,7 @@
         },
         {
           "sku": "BP-CALLAWAY-PARADYM-AI-SMOKE-MAX-DRV-LOFT-12",
-          "label": "12\u00b0",
+          "label": "12°",
           "attributes": {
             "loft": "12"
           },
@@ -2972,8 +2972,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -2981,7 +2981,7 @@
       "variations": [
         {
           "sku": "BP-CALLAWAY-PARADYM-AI-SMOKE-TRIPLE-DIAMOND-DRV-LOFT-8",
-          "label": "8\u00b0",
+          "label": "8°",
           "attributes": {
             "loft": "8"
           },
@@ -2990,7 +2990,7 @@
         },
         {
           "sku": "BP-CALLAWAY-PARADYM-AI-SMOKE-TRIPLE-DIAMOND-DRV-LOFT-10-5",
-          "label": "10.5\u00b0",
+          "label": "10.5°",
           "attributes": {
             "loft": "10.5"
           },
@@ -3085,8 +3085,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -3094,7 +3094,7 @@
       "variations": [
         {
           "sku": "BP-CALLAWAY-PARADYM-AI-SMOKE-MAX-D-DRV-LOFT-9",
-          "label": "9\u00b0",
+          "label": "9°",
           "attributes": {
             "loft": "9"
           },
@@ -3103,7 +3103,7 @@
         },
         {
           "sku": "BP-CALLAWAY-PARADYM-AI-SMOKE-MAX-D-DRV-LOFT-12",
-          "label": "12\u00b0",
+          "label": "12°",
           "attributes": {
             "loft": "12"
           },
@@ -3199,8 +3199,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -3208,7 +3208,7 @@
       "variations": [
         {
           "sku": "BP-PING-G430-MAX-DRV-LOFT-9",
-          "label": "9\u00b0",
+          "label": "9°",
           "attributes": {
             "loft": "9"
           },
@@ -3217,7 +3217,7 @@
         },
         {
           "sku": "BP-PING-G430-MAX-DRV-LOFT-12",
-          "label": "12\u00b0",
+          "label": "12°",
           "attributes": {
             "loft": "12"
           },
@@ -3312,8 +3312,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -3321,7 +3321,7 @@
       "variations": [
         {
           "sku": "BP-PING-G430-LST-DRV-LOFT-9",
-          "label": "9\u00b0",
+          "label": "9°",
           "attributes": {
             "loft": "9"
           },
@@ -3330,7 +3330,7 @@
         },
         {
           "sku": "BP-PING-G430-LST-DRV-LOFT-10-5",
-          "label": "10.5\u00b0",
+          "label": "10.5°",
           "attributes": {
             "loft": "10.5"
           },
@@ -3423,8 +3423,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -3516,8 +3516,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -3525,7 +3525,7 @@
       "variations": [
         {
           "sku": "BP-PING-G430-MAX-10K-DRV-LOFT-9",
-          "label": "9\u00b0",
+          "label": "9°",
           "attributes": {
             "loft": "9"
           },
@@ -3534,7 +3534,7 @@
         },
         {
           "sku": "BP-PING-G430-MAX-10K-DRV-LOFT-12",
-          "label": "12\u00b0",
+          "label": "12°",
           "attributes": {
             "loft": "12"
           },
@@ -3629,8 +3629,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -3638,7 +3638,7 @@
       "variations": [
         {
           "sku": "BP-TITLEIST-TSR2-DRV-LOFT-8",
-          "label": "8\u00b0",
+          "label": "8°",
           "attributes": {
             "loft": "8"
           },
@@ -3647,7 +3647,7 @@
         },
         {
           "sku": "BP-TITLEIST-TSR2-DRV-LOFT-11",
-          "label": "11\u00b0",
+          "label": "11°",
           "attributes": {
             "loft": "11"
           },
@@ -3743,8 +3743,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -3752,7 +3752,7 @@
       "variations": [
         {
           "sku": "BP-TITLEIST-TSR3-DRV-LOFT-8",
-          "label": "8\u00b0",
+          "label": "8°",
           "attributes": {
             "loft": "8"
           },
@@ -3761,7 +3761,7 @@
         },
         {
           "sku": "BP-TITLEIST-TSR3-DRV-LOFT-10",
-          "label": "10\u00b0",
+          "label": "10°",
           "attributes": {
             "loft": "10"
           },
@@ -3854,8 +3854,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -3863,7 +3863,7 @@
       "variations": [
         {
           "sku": "BP-COBRA-DARKSPEED-X-DRV-LOFT-9",
-          "label": "9\u00b0",
+          "label": "9°",
           "attributes": {
             "loft": "9"
           },
@@ -3872,7 +3872,7 @@
         },
         {
           "sku": "BP-COBRA-DARKSPEED-X-DRV-LOFT-12",
-          "label": "12\u00b0",
+          "label": "12°",
           "attributes": {
             "loft": "12"
           },
@@ -3967,8 +3967,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -3976,7 +3976,7 @@
       "variations": [
         {
           "sku": "BP-COBRA-DARKSPEED-LS-DRV-LOFT-8",
-          "label": "8\u00b0",
+          "label": "8°",
           "attributes": {
             "loft": "8"
           },
@@ -3985,7 +3985,7 @@
         },
         {
           "sku": "BP-COBRA-DARKSPEED-LS-DRV-LOFT-10-5",
-          "label": "10.5\u00b0",
+          "label": "10.5°",
           "attributes": {
             "loft": "10.5"
           },
@@ -4080,8 +4080,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -4089,7 +4089,7 @@
       "variations": [
         {
           "sku": "BP-COBRA-DARKSPEED-MAX-DRV-LOFT-9",
-          "label": "9\u00b0",
+          "label": "9°",
           "attributes": {
             "loft": "9"
           },
@@ -4098,7 +4098,7 @@
         },
         {
           "sku": "BP-COBRA-DARKSPEED-MAX-DRV-LOFT-12",
-          "label": "12\u00b0",
+          "label": "12°",
           "attributes": {
             "loft": "12"
           },
@@ -4194,8 +4194,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -4203,7 +4203,7 @@
       "variations": [
         {
           "sku": "BP-SRIXON-ZX5-MK-II-DRV-LOFT-9-5",
-          "label": "9.5\u00b0",
+          "label": "9.5°",
           "attributes": {
             "loft": "9.5"
           },
@@ -4212,7 +4212,7 @@
         },
         {
           "sku": "BP-SRIXON-ZX5-MK-II-DRV-LOFT-10-5",
-          "label": "10.5\u00b0",
+          "label": "10.5°",
           "attributes": {
             "loft": "10.5"
           },
@@ -4305,8 +4305,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -4314,7 +4314,7 @@
       "variations": [
         {
           "sku": "BP-SRIXON-ZX7-MK-II-DRV-LOFT-8-5",
-          "label": "8.5\u00b0",
+          "label": "8.5°",
           "attributes": {
             "loft": "8.5"
           },
@@ -4323,7 +4323,7 @@
         },
         {
           "sku": "BP-SRIXON-ZX7-MK-II-DRV-LOFT-10-5",
-          "label": "10.5\u00b0",
+          "label": "10.5°",
           "attributes": {
             "loft": "10.5"
           },
@@ -4417,8 +4417,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -4426,7 +4426,7 @@
       "variations": [
         {
           "sku": "BP-MIZUNO-ST-MAX-230-DRV-LOFT-9-5",
-          "label": "9.5\u00b0",
+          "label": "9.5°",
           "attributes": {
             "loft": "9.5"
           },
@@ -4435,7 +4435,7 @@
         },
         {
           "sku": "BP-MIZUNO-ST-MAX-230-DRV-LOFT-12",
-          "label": "12\u00b0",
+          "label": "12°",
           "attributes": {
             "loft": "12"
           },
@@ -4529,8 +4529,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -4538,7 +4538,7 @@
       "variations": [
         {
           "sku": "BP-MIZUNO-ST-G-230-DRV-LOFT-9",
-          "label": "9\u00b0",
+          "label": "9°",
           "attributes": {
             "loft": "9"
           },
@@ -4547,7 +4547,7 @@
         },
         {
           "sku": "BP-MIZUNO-ST-G-230-DRV-LOFT-10-5",
-          "label": "10.5\u00b0",
+          "label": "10.5°",
           "attributes": {
             "loft": "10.5"
           },
@@ -4640,8 +4640,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -4649,7 +4649,7 @@
       "variations": [
         {
           "sku": "BP-PXG-0311-BLACK-OPS-DRV-LOFT-9",
-          "label": "9\u00b0",
+          "label": "9°",
           "attributes": {
             "loft": "9"
           },
@@ -4658,7 +4658,7 @@
         },
         {
           "sku": "BP-PXG-0311-BLACK-OPS-DRV-LOFT-12",
-          "label": "12\u00b0",
+          "label": "12°",
           "attributes": {
             "loft": "12"
           },
@@ -4753,8 +4753,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -4762,7 +4762,7 @@
       "variations": [
         {
           "sku": "BP-TAYLORMADE-R7-QUAD-MINI-FW-LOFT-11-5",
-          "label": "11.5\u00b0",
+          "label": "11.5°",
           "attributes": {
             "loft": "11.5"
           },
@@ -4771,7 +4771,7 @@
         },
         {
           "sku": "BP-TAYLORMADE-R7-QUAD-MINI-FW-LOFT-13-5",
-          "label": "13.5\u00b0",
+          "label": "13.5°",
           "attributes": {
             "loft": "13.5"
           },
@@ -4865,8 +4865,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -4874,7 +4874,7 @@
       "variations": [
         {
           "sku": "BP-CALLAWAY-QUANTUM-MINI-FW-LOFT-12",
-          "label": "12\u00b0",
+          "label": "12°",
           "attributes": {
             "loft": "12"
           },
@@ -4883,7 +4883,7 @@
         },
         {
           "sku": "BP-CALLAWAY-QUANTUM-MINI-FW-LOFT-13-5",
-          "label": "13.5\u00b0",
+          "label": "13.5°",
           "attributes": {
             "loft": "13.5"
           },
@@ -4977,8 +4977,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -4986,7 +4986,7 @@
       "variations": [
         {
           "sku": "BP-TITLEIST-GT280-MINI-FW-LOFT-11",
-          "label": "11\u00b0",
+          "label": "11°",
           "attributes": {
             "loft": "11"
           },
@@ -4995,7 +4995,7 @@
         },
         {
           "sku": "BP-TITLEIST-GT280-MINI-FW-LOFT-13",
-          "label": "13\u00b0",
+          "label": "13°",
           "attributes": {
             "loft": "13"
           },
@@ -5089,8 +5089,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -5098,7 +5098,7 @@
       "variations": [
         {
           "sku": "BP-TAYLORMADE-QI4D-FAIRWAY-FW-LOFT-15",
-          "label": "15\u00b0",
+          "label": "15°",
           "attributes": {
             "loft": "15"
           },
@@ -5107,7 +5107,7 @@
         },
         {
           "sku": "BP-TAYLORMADE-QI4D-FAIRWAY-FW-LOFT-21",
-          "label": "21\u00b0",
+          "label": "21°",
           "attributes": {
             "loft": "21"
           },
@@ -5203,8 +5203,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -5212,7 +5212,7 @@
       "variations": [
         {
           "sku": "BP-TAYLORMADE-QI4D-MAX-FAIRWAY-FW-LOFT-16-5",
-          "label": "16.5\u00b0",
+          "label": "16.5°",
           "attributes": {
             "loft": "16.5"
           },
@@ -5221,7 +5221,7 @@
         },
         {
           "sku": "BP-TAYLORMADE-QI4D-MAX-FAIRWAY-FW-LOFT-24",
-          "label": "24\u00b0",
+          "label": "24°",
           "attributes": {
             "loft": "24"
           },
@@ -5318,8 +5318,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -5327,7 +5327,7 @@
       "variations": [
         {
           "sku": "BP-TAYLORMADE-QI4D-LS-FAIRWAY-FW-LOFT-15",
-          "label": "15\u00b0",
+          "label": "15°",
           "attributes": {
             "loft": "15"
           },
@@ -5336,7 +5336,7 @@
         },
         {
           "sku": "BP-TAYLORMADE-QI4D-LS-FAIRWAY-FW-LOFT-18",
-          "label": "18\u00b0",
+          "label": "18°",
           "attributes": {
             "loft": "18"
           },
@@ -5429,8 +5429,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -5438,7 +5438,7 @@
       "variations": [
         {
           "sku": "BP-CALLAWAY-QUANTUM-FAIRWAY-FW-LOFT-15",
-          "label": "15\u00b0",
+          "label": "15°",
           "attributes": {
             "loft": "15"
           },
@@ -5447,7 +5447,7 @@
         },
         {
           "sku": "BP-CALLAWAY-QUANTUM-FAIRWAY-FW-LOFT-21",
-          "label": "21\u00b0",
+          "label": "21°",
           "attributes": {
             "loft": "21"
           },
@@ -5543,8 +5543,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -5552,7 +5552,7 @@
       "variations": [
         {
           "sku": "BP-CALLAWAY-QUANTUM-MAX-FAIRWAY-FW-LOFT-16",
-          "label": "16\u00b0",
+          "label": "16°",
           "attributes": {
             "loft": "16"
           },
@@ -5561,7 +5561,7 @@
         },
         {
           "sku": "BP-CALLAWAY-QUANTUM-MAX-FAIRWAY-FW-LOFT-24",
-          "label": "24\u00b0",
+          "label": "24°",
           "attributes": {
             "loft": "24"
           },
@@ -5657,8 +5657,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -5666,7 +5666,7 @@
       "variations": [
         {
           "sku": "BP-CALLAWAY-QUANTUM-TRIPLE-DIAMOND-FAIRWAY-FW-LOFT-13-5",
-          "label": "13.5\u00b0",
+          "label": "13.5°",
           "attributes": {
             "loft": "13.5"
           },
@@ -5675,7 +5675,7 @@
         },
         {
           "sku": "BP-CALLAWAY-QUANTUM-TRIPLE-DIAMOND-FAIRWAY-FW-LOFT-16-5",
-          "label": "16.5\u00b0",
+          "label": "16.5°",
           "attributes": {
             "loft": "16.5"
           },
@@ -5769,8 +5769,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -5778,7 +5778,7 @@
       "variations": [
         {
           "sku": "BP-PING-G440-MAX-FAIRWAY-FW-LOFT-15",
-          "label": "15\u00b0",
+          "label": "15°",
           "attributes": {
             "loft": "15"
           },
@@ -5787,7 +5787,7 @@
         },
         {
           "sku": "BP-PING-G440-MAX-FAIRWAY-FW-LOFT-26",
-          "label": "26\u00b0",
+          "label": "26°",
           "attributes": {
             "loft": "26"
           },
@@ -5883,8 +5883,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -5892,7 +5892,7 @@
       "variations": [
         {
           "sku": "BP-PING-G440-SFT-FAIRWAY-FW-LOFT-16",
-          "label": "16\u00b0",
+          "label": "16°",
           "attributes": {
             "loft": "16"
           },
@@ -5901,7 +5901,7 @@
         },
         {
           "sku": "BP-PING-G440-SFT-FAIRWAY-FW-LOFT-22",
-          "label": "22\u00b0",
+          "label": "22°",
           "attributes": {
             "loft": "22"
           },
@@ -5996,8 +5996,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -6005,7 +6005,7 @@
       "variations": [
         {
           "sku": "BP-PING-G440-LST-FAIRWAY-FW-LOFT-15",
-          "label": "15\u00b0",
+          "label": "15°",
           "attributes": {
             "loft": "15"
           },
@@ -6014,7 +6014,7 @@
         },
         {
           "sku": "BP-PING-G440-LST-FAIRWAY-FW-LOFT-18",
-          "label": "18\u00b0",
+          "label": "18°",
           "attributes": {
             "loft": "18"
           },
@@ -6107,8 +6107,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -6116,7 +6116,7 @@
       "variations": [
         {
           "sku": "BP-COBRA-OPTM-FAIRWAY-FW-LOFT-13-5",
-          "label": "13.5\u00b0",
+          "label": "13.5°",
           "attributes": {
             "loft": "13.5"
           },
@@ -6125,7 +6125,7 @@
         },
         {
           "sku": "BP-COBRA-OPTM-FAIRWAY-FW-LOFT-21",
-          "label": "21\u00b0",
+          "label": "21°",
           "attributes": {
             "loft": "21"
           },
@@ -6221,8 +6221,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -6230,7 +6230,7 @@
       "variations": [
         {
           "sku": "BP-COBRA-OPTM-MAX-FAIRWAY-FW-LOFT-16",
-          "label": "16\u00b0",
+          "label": "16°",
           "attributes": {
             "loft": "16"
           },
@@ -6239,7 +6239,7 @@
         },
         {
           "sku": "BP-COBRA-OPTM-MAX-FAIRWAY-FW-LOFT-24",
-          "label": "24\u00b0",
+          "label": "24°",
           "attributes": {
             "loft": "24"
           },
@@ -6335,8 +6335,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -6344,7 +6344,7 @@
       "variations": [
         {
           "sku": "BP-TITLEIST-GT2-FAIRWAY-FW-LOFT-15",
-          "label": "15\u00b0",
+          "label": "15°",
           "attributes": {
             "loft": "15"
           },
@@ -6353,7 +6353,7 @@
         },
         {
           "sku": "BP-TITLEIST-GT2-FAIRWAY-FW-LOFT-21",
-          "label": "21\u00b0",
+          "label": "21°",
           "attributes": {
             "loft": "21"
           },
@@ -6448,8 +6448,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -6457,7 +6457,7 @@
       "variations": [
         {
           "sku": "BP-TITLEIST-GT3-FAIRWAY-FW-LOFT-13-5",
-          "label": "13.5\u00b0",
+          "label": "13.5°",
           "attributes": {
             "loft": "13.5"
           },
@@ -6466,7 +6466,7 @@
         },
         {
           "sku": "BP-TITLEIST-GT3-FAIRWAY-FW-LOFT-18",
-          "label": "18\u00b0",
+          "label": "18°",
           "attributes": {
             "loft": "18"
           },
@@ -6561,8 +6561,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -6570,7 +6570,7 @@
       "variations": [
         {
           "sku": "BP-TITLEIST-GT4-FAIRWAY-FW-LOFT-13-5",
-          "label": "13.5\u00b0",
+          "label": "13.5°",
           "attributes": {
             "loft": "13.5"
           },
@@ -6579,7 +6579,7 @@
         },
         {
           "sku": "BP-TITLEIST-GT4-FAIRWAY-FW-LOFT-15",
-          "label": "15\u00b0",
+          "label": "15°",
           "attributes": {
             "loft": "15"
           },
@@ -6672,8 +6672,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -6681,7 +6681,7 @@
       "variations": [
         {
           "sku": "BP-TAYLORMADE-QI10-FAIRWAY-FW-LOFT-15",
-          "label": "15\u00b0",
+          "label": "15°",
           "attributes": {
             "loft": "15"
           },
@@ -6690,7 +6690,7 @@
         },
         {
           "sku": "BP-TAYLORMADE-QI10-FAIRWAY-FW-LOFT-24",
-          "label": "24\u00b0",
+          "label": "24°",
           "attributes": {
             "loft": "24"
           },
@@ -6786,8 +6786,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -6795,7 +6795,7 @@
       "variations": [
         {
           "sku": "BP-TAYLORMADE-QI10-MAX-FAIRWAY-FW-LOFT-16",
-          "label": "16\u00b0",
+          "label": "16°",
           "attributes": {
             "loft": "16"
           },
@@ -6804,7 +6804,7 @@
         },
         {
           "sku": "BP-TAYLORMADE-QI10-MAX-FAIRWAY-FW-LOFT-27",
-          "label": "27\u00b0",
+          "label": "27°",
           "attributes": {
             "loft": "27"
           },
@@ -6901,8 +6901,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -6910,7 +6910,7 @@
       "variations": [
         {
           "sku": "BP-CALLAWAY-PARADYM-AI-SMOKE-FAIRWAY-FW-LOFT-15",
-          "label": "15\u00b0",
+          "label": "15°",
           "attributes": {
             "loft": "15"
           },
@@ -6919,7 +6919,7 @@
         },
         {
           "sku": "BP-CALLAWAY-PARADYM-AI-SMOKE-FAIRWAY-FW-LOFT-24",
-          "label": "24\u00b0",
+          "label": "24°",
           "attributes": {
             "loft": "24"
           },
@@ -7016,8 +7016,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -7025,7 +7025,7 @@
       "variations": [
         {
           "sku": "BP-CALLAWAY-PARADYM-AI-SMOKE-TRIPLE-DIAMOND-FAIRWAY-FW-LOFT-13-5",
-          "label": "13.5\u00b0",
+          "label": "13.5°",
           "attributes": {
             "loft": "13.5"
           },
@@ -7034,7 +7034,7 @@
         },
         {
           "sku": "BP-CALLAWAY-PARADYM-AI-SMOKE-TRIPLE-DIAMOND-FAIRWAY-FW-LOFT-18",
-          "label": "18\u00b0",
+          "label": "18°",
           "attributes": {
             "loft": "18"
           },
@@ -7129,8 +7129,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -7138,7 +7138,7 @@
       "variations": [
         {
           "sku": "BP-PING-G430-MAX-FAIRWAY-FW-LOFT-15",
-          "label": "15\u00b0",
+          "label": "15°",
           "attributes": {
             "loft": "15"
           },
@@ -7147,7 +7147,7 @@
         },
         {
           "sku": "BP-PING-G430-MAX-FAIRWAY-FW-LOFT-24",
-          "label": "24\u00b0",
+          "label": "24°",
           "attributes": {
             "loft": "24"
           },
@@ -7242,8 +7242,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -7334,8 +7334,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -7343,7 +7343,7 @@
       "variations": [
         {
           "sku": "BP-TITLEIST-TSR2-FAIRWAY-FW-LOFT-15",
-          "label": "15\u00b0",
+          "label": "15°",
           "attributes": {
             "loft": "15"
           },
@@ -7352,7 +7352,7 @@
         },
         {
           "sku": "BP-TITLEIST-TSR2-FAIRWAY-FW-LOFT-21",
-          "label": "21\u00b0",
+          "label": "21°",
           "attributes": {
             "loft": "21"
           },
@@ -7448,8 +7448,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -7457,7 +7457,7 @@
       "variations": [
         {
           "sku": "BP-TITLEIST-TSR3-FAIRWAY-FW-LOFT-13-5",
-          "label": "13.5\u00b0",
+          "label": "13.5°",
           "attributes": {
             "loft": "13.5"
           },
@@ -7466,7 +7466,7 @@
         },
         {
           "sku": "BP-TITLEIST-TSR3-FAIRWAY-FW-LOFT-18",
-          "label": "18\u00b0",
+          "label": "18°",
           "attributes": {
             "loft": "18"
           },
@@ -7562,8 +7562,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -7571,7 +7571,7 @@
       "variations": [
         {
           "sku": "BP-COBRA-DARKSPEED-FAIRWAY-FW-LOFT-15",
-          "label": "15\u00b0",
+          "label": "15°",
           "attributes": {
             "loft": "15"
           },
@@ -7580,7 +7580,7 @@
         },
         {
           "sku": "BP-COBRA-DARKSPEED-FAIRWAY-FW-LOFT-21",
-          "label": "21\u00b0",
+          "label": "21°",
           "attributes": {
             "loft": "21"
           },
@@ -7675,8 +7675,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -7684,7 +7684,7 @@
       "variations": [
         {
           "sku": "BP-SRIXON-ZX-MK-II-FAIRWAY-FW-LOFT-15",
-          "label": "15\u00b0",
+          "label": "15°",
           "attributes": {
             "loft": "15"
           },
@@ -7693,7 +7693,7 @@
         },
         {
           "sku": "BP-SRIXON-ZX-MK-II-FAIRWAY-FW-LOFT-21",
-          "label": "21\u00b0",
+          "label": "21°",
           "attributes": {
             "loft": "21"
           },
@@ -7787,8 +7787,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -7796,7 +7796,7 @@
       "variations": [
         {
           "sku": "BP-MIZUNO-ST-MAX-230-FAIRWAY-FW-LOFT-15",
-          "label": "15\u00b0",
+          "label": "15°",
           "attributes": {
             "loft": "15"
           },
@@ -7805,7 +7805,7 @@
         },
         {
           "sku": "BP-MIZUNO-ST-MAX-230-FAIRWAY-FW-LOFT-22",
-          "label": "22\u00b0",
+          "label": "22°",
           "attributes": {
             "loft": "22"
           },
@@ -7899,8 +7899,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -7908,7 +7908,7 @@
       "variations": [
         {
           "sku": "BP-PXG-0311-BLACK-OPS-FAIRWAY-FW-LOFT-15",
-          "label": "15\u00b0",
+          "label": "15°",
           "attributes": {
             "loft": "15"
           },
@@ -7917,7 +7917,7 @@
         },
         {
           "sku": "BP-PXG-0311-BLACK-OPS-FAIRWAY-FW-LOFT-22",
-          "label": "22\u00b0",
+          "label": "22°",
           "attributes": {
             "loft": "22"
           },
@@ -8011,8 +8011,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -8020,7 +8020,7 @@
       "variations": [
         {
           "sku": "BP-TAYLORMADE-QI4D-RESCUE-HYB-LOFT-19",
-          "label": "19\u00b0",
+          "label": "19°",
           "attributes": {
             "loft": "19"
           },
@@ -8029,7 +8029,7 @@
         },
         {
           "sku": "BP-TAYLORMADE-QI4D-RESCUE-HYB-LOFT-25",
-          "label": "25\u00b0",
+          "label": "25°",
           "attributes": {
             "loft": "25"
           },
@@ -8123,8 +8123,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -8132,7 +8132,7 @@
       "variations": [
         {
           "sku": "BP-CALLAWAY-QUANTUM-HYBRID-HYB-LOFT-18",
-          "label": "18\u00b0",
+          "label": "18°",
           "attributes": {
             "loft": "18"
           },
@@ -8141,7 +8141,7 @@
         },
         {
           "sku": "BP-CALLAWAY-QUANTUM-HYBRID-HYB-LOFT-27",
-          "label": "27\u00b0",
+          "label": "27°",
           "attributes": {
             "loft": "27"
           },
@@ -8237,8 +8237,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -8246,7 +8246,7 @@
       "variations": [
         {
           "sku": "BP-PING-G440-HYBRID-HYB-LOFT-17",
-          "label": "17\u00b0",
+          "label": "17°",
           "attributes": {
             "loft": "17"
           },
@@ -8255,7 +8255,7 @@
         },
         {
           "sku": "BP-PING-G440-HYBRID-HYB-LOFT-30",
-          "label": "30\u00b0",
+          "label": "30°",
           "attributes": {
             "loft": "30"
           },
@@ -8351,8 +8351,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -8360,7 +8360,7 @@
       "variations": [
         {
           "sku": "BP-COBRA-OPTM-HYBRID-HYB-LOFT-17",
-          "label": "17\u00b0",
+          "label": "17°",
           "attributes": {
             "loft": "17"
           },
@@ -8369,7 +8369,7 @@
         },
         {
           "sku": "BP-COBRA-OPTM-HYBRID-HYB-LOFT-24",
-          "label": "24\u00b0",
+          "label": "24°",
           "attributes": {
             "loft": "24"
           },
@@ -8464,8 +8464,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -8473,7 +8473,7 @@
       "variations": [
         {
           "sku": "BP-TITLEIST-GT2-HYBRID-HYB-LOFT-18",
-          "label": "18\u00b0",
+          "label": "18°",
           "attributes": {
             "loft": "18"
           },
@@ -8482,7 +8482,7 @@
         },
         {
           "sku": "BP-TITLEIST-GT2-HYBRID-HYB-LOFT-24",
-          "label": "24\u00b0",
+          "label": "24°",
           "attributes": {
             "loft": "24"
           },
@@ -8576,8 +8576,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -8585,7 +8585,7 @@
       "variations": [
         {
           "sku": "BP-TITLEIST-GT3-HYBRID-HYB-LOFT-18",
-          "label": "18\u00b0",
+          "label": "18°",
           "attributes": {
             "loft": "18"
           },
@@ -8594,7 +8594,7 @@
         },
         {
           "sku": "BP-TITLEIST-GT3-HYBRID-HYB-LOFT-21",
-          "label": "21\u00b0",
+          "label": "21°",
           "attributes": {
             "loft": "21"
           },
@@ -8687,8 +8687,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -8696,7 +8696,7 @@
       "variations": [
         {
           "sku": "BP-CALLAWAY-APEX-HYBRID-HYB-LOFT-18",
-          "label": "18\u00b0",
+          "label": "18°",
           "attributes": {
             "loft": "18"
           },
@@ -8705,7 +8705,7 @@
         },
         {
           "sku": "BP-CALLAWAY-APEX-HYBRID-HYB-LOFT-23",
-          "label": "23\u00b0",
+          "label": "23°",
           "attributes": {
             "loft": "23"
           },
@@ -8797,8 +8797,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -8806,7 +8806,7 @@
       "variations": [
         {
           "sku": "BP-CALLAWAY-APEX-UW-HYB-LOFT-17",
-          "label": "17\u00b0",
+          "label": "17°",
           "attributes": {
             "loft": "17"
           },
@@ -8815,7 +8815,7 @@
         },
         {
           "sku": "BP-CALLAWAY-APEX-UW-HYB-LOFT-23",
-          "label": "23\u00b0",
+          "label": "23°",
           "attributes": {
             "loft": "23"
           },
@@ -8909,8 +8909,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -8918,7 +8918,7 @@
       "variations": [
         {
           "sku": "BP-PING-G440-SFT-HYBRID-HYB-LOFT-19",
-          "label": "19\u00b0",
+          "label": "19°",
           "attributes": {
             "loft": "19"
           },
@@ -8927,7 +8927,7 @@
         },
         {
           "sku": "BP-PING-G440-SFT-HYBRID-HYB-LOFT-26",
-          "label": "26\u00b0",
+          "label": "26°",
           "attributes": {
             "loft": "26"
           },
@@ -9022,8 +9022,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -9031,7 +9031,7 @@
       "variations": [
         {
           "sku": "BP-COBRA-OPTM-MAX-HYBRID-HYB-LOFT-19",
-          "label": "19\u00b0",
+          "label": "19°",
           "attributes": {
             "loft": "19"
           },
@@ -9040,7 +9040,7 @@
         },
         {
           "sku": "BP-COBRA-OPTM-MAX-HYBRID-HYB-LOFT-28",
-          "label": "28\u00b0",
+          "label": "28°",
           "attributes": {
             "loft": "28"
           },
@@ -9136,8 +9136,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -9145,7 +9145,7 @@
       "variations": [
         {
           "sku": "BP-TAYLORMADE-QI10-RESCUE-HYB-LOFT-19",
-          "label": "19\u00b0",
+          "label": "19°",
           "attributes": {
             "loft": "19"
           },
@@ -9154,7 +9154,7 @@
         },
         {
           "sku": "BP-TAYLORMADE-QI10-RESCUE-HYB-LOFT-31",
-          "label": "31\u00b0",
+          "label": "31°",
           "attributes": {
             "loft": "31"
           },
@@ -9251,8 +9251,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -9260,7 +9260,7 @@
       "variations": [
         {
           "sku": "BP-TAYLORMADE-QI10-MAX-RESCUE-HYB-LOFT-20",
-          "label": "20\u00b0",
+          "label": "20°",
           "attributes": {
             "loft": "20"
           },
@@ -9269,7 +9269,7 @@
         },
         {
           "sku": "BP-TAYLORMADE-QI10-MAX-RESCUE-HYB-LOFT-35",
-          "label": "35\u00b0",
+          "label": "35°",
           "attributes": {
             "loft": "35"
           },
@@ -9366,8 +9366,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -9375,7 +9375,7 @@
       "variations": [
         {
           "sku": "BP-CALLAWAY-PARADYM-AI-SMOKE-HYBRID-HYB-LOFT-18",
-          "label": "18\u00b0",
+          "label": "18°",
           "attributes": {
             "loft": "18"
           },
@@ -9384,7 +9384,7 @@
         },
         {
           "sku": "BP-CALLAWAY-PARADYM-AI-SMOKE-HYBRID-HYB-LOFT-27",
-          "label": "27\u00b0",
+          "label": "27°",
           "attributes": {
             "loft": "27"
           },
@@ -9480,8 +9480,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -9489,7 +9489,7 @@
       "variations": [
         {
           "sku": "BP-CALLAWAY-PARADYM-AI-SMOKE-MAX-FAST-HYBRID-HYB-LOFT-20",
-          "label": "20\u00b0",
+          "label": "20°",
           "attributes": {
             "loft": "20"
           },
@@ -9498,7 +9498,7 @@
         },
         {
           "sku": "BP-CALLAWAY-PARADYM-AI-SMOKE-MAX-FAST-HYBRID-HYB-LOFT-29",
-          "label": "29\u00b0",
+          "label": "29°",
           "attributes": {
             "loft": "29"
           },
@@ -9594,8 +9594,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -9603,7 +9603,7 @@
       "variations": [
         {
           "sku": "BP-PING-G430-HYBRID-HYB-LOFT-17",
-          "label": "17\u00b0",
+          "label": "17°",
           "attributes": {
             "loft": "17"
           },
@@ -9612,7 +9612,7 @@
         },
         {
           "sku": "BP-PING-G430-HYBRID-HYB-LOFT-34",
-          "label": "34\u00b0",
+          "label": "34°",
           "attributes": {
             "loft": "34"
           },
@@ -9710,8 +9710,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -9719,7 +9719,7 @@
       "variations": [
         {
           "sku": "BP-TITLEIST-TSR2-HYBRID-HYB-LOFT-18",
-          "label": "18\u00b0",
+          "label": "18°",
           "attributes": {
             "loft": "18"
           },
@@ -9728,7 +9728,7 @@
         },
         {
           "sku": "BP-TITLEIST-TSR2-HYBRID-HYB-LOFT-24",
-          "label": "24\u00b0",
+          "label": "24°",
           "attributes": {
             "loft": "24"
           },
@@ -9823,8 +9823,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -9832,7 +9832,7 @@
       "variations": [
         {
           "sku": "BP-TITLEIST-TSR3-HYBRID-HYB-LOFT-18",
-          "label": "18\u00b0",
+          "label": "18°",
           "attributes": {
             "loft": "18"
           },
@@ -9841,7 +9841,7 @@
         },
         {
           "sku": "BP-TITLEIST-TSR3-HYBRID-HYB-LOFT-24",
-          "label": "24\u00b0",
+          "label": "24°",
           "attributes": {
             "loft": "24"
           },
@@ -9937,8 +9937,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -9946,7 +9946,7 @@
       "variations": [
         {
           "sku": "BP-COBRA-DARKSPEED-HYBRID-HYB-LOFT-17",
-          "label": "17\u00b0",
+          "label": "17°",
           "attributes": {
             "loft": "17"
           },
@@ -9955,7 +9955,7 @@
         },
         {
           "sku": "BP-COBRA-DARKSPEED-HYBRID-HYB-LOFT-28",
-          "label": "28\u00b0",
+          "label": "28°",
           "attributes": {
             "loft": "28"
           },
@@ -10052,8 +10052,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -10061,7 +10061,7 @@
       "variations": [
         {
           "sku": "BP-SRIXON-ZX-MK-II-HYBRID-HYB-LOFT-19",
-          "label": "19\u00b0",
+          "label": "19°",
           "attributes": {
             "loft": "19"
           },
@@ -10070,7 +10070,7 @@
         },
         {
           "sku": "BP-SRIXON-ZX-MK-II-HYBRID-HYB-LOFT-28",
-          "label": "28\u00b0",
+          "label": "28°",
           "attributes": {
             "loft": "28"
           },
@@ -10165,8 +10165,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -10174,7 +10174,7 @@
       "variations": [
         {
           "sku": "BP-PXG-0311-BLACK-OPS-HYBRID-HYB-LOFT-19",
-          "label": "19\u00b0",
+          "label": "19°",
           "attributes": {
             "loft": "19"
           },
@@ -10183,7 +10183,7 @@
         },
         {
           "sku": "BP-PXG-0311-BLACK-OPS-HYBRID-HYB-LOFT-28",
-          "label": "28\u00b0",
+          "label": "28°",
           "attributes": {
             "loft": "28"
           },
@@ -10278,8 +10278,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -10287,7 +10287,7 @@
       "variations": [
         {
           "sku": "BP-TAYLORMADE-P790-IRN-SET-5-PW",
-          "label": "5\u2013PW (6 klubbor)",
+          "label": "5–PW (6 klubbor)",
           "attributes": {
             "club-number": "5-PW"
           },
@@ -10322,7 +10322,7 @@
         },
         {
           "sku": "BP-TAYLORMADE-P790-IRN-SET-4-PW",
-          "label": "4\u2013PW (7 klubbor)",
+          "label": "4–PW (7 klubbor)",
           "attributes": {
             "club-number": "4-PW"
           },
@@ -10545,8 +10545,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -10554,7 +10554,7 @@
       "variations": [
         {
           "sku": "BP-TAYLORMADE-P770-IRN-SET-5-PW",
-          "label": "5\u2013PW (6 klubbor)",
+          "label": "5–PW (6 klubbor)",
           "attributes": {
             "club-number": "5-PW"
           },
@@ -10589,7 +10589,7 @@
         },
         {
           "sku": "BP-TAYLORMADE-P770-IRN-SET-4-PW",
-          "label": "4\u2013PW (7 klubbor)",
+          "label": "4–PW (7 klubbor)",
           "attributes": {
             "club-number": "4-PW"
           },
@@ -10786,8 +10786,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -10795,7 +10795,7 @@
       "variations": [
         {
           "sku": "BP-TAYLORMADE-P7MC-IRN-SET-5-PW",
-          "label": "5\u2013PW (6 klubbor)",
+          "label": "5–PW (6 klubbor)",
           "attributes": {
             "club-number": "5-PW"
           },
@@ -10830,7 +10830,7 @@
         },
         {
           "sku": "BP-TAYLORMADE-P7MC-IRN-SET-4-PW",
-          "label": "4\u2013PW (7 klubbor)",
+          "label": "4–PW (7 klubbor)",
           "attributes": {
             "club-number": "4-PW"
           },
@@ -11032,8 +11032,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -11041,7 +11041,7 @@
       "variations": [
         {
           "sku": "BP-TITLEIST-T150-IRN-SET-5-PW",
-          "label": "5\u2013PW (6 klubbor)",
+          "label": "5–PW (6 klubbor)",
           "attributes": {
             "club-number": "5-PW"
           },
@@ -11076,7 +11076,7 @@
         },
         {
           "sku": "BP-TITLEIST-T150-IRN-SET-4-PW",
-          "label": "4\u2013PW (7 klubbor)",
+          "label": "4–PW (7 klubbor)",
           "attributes": {
             "club-number": "4-PW"
           },
@@ -11282,8 +11282,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -11291,7 +11291,7 @@
       "variations": [
         {
           "sku": "BP-TITLEIST-T200-IRN-SET-5-PW",
-          "label": "5\u2013PW (6 klubbor)",
+          "label": "5–PW (6 klubbor)",
           "attributes": {
             "club-number": "5-PW"
           },
@@ -11326,7 +11326,7 @@
         },
         {
           "sku": "BP-TITLEIST-T200-IRN-SET-4-PW",
-          "label": "4\u2013PW (7 klubbor)",
+          "label": "4–PW (7 klubbor)",
           "attributes": {
             "club-number": "4-PW"
           },
@@ -11523,8 +11523,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -11532,7 +11532,7 @@
       "variations": [
         {
           "sku": "BP-PING-I230-IRN-SET-5-PW",
-          "label": "5\u2013PW (6 klubbor)",
+          "label": "5–PW (6 klubbor)",
           "attributes": {
             "club-number": "5-PW"
           },
@@ -11567,7 +11567,7 @@
         },
         {
           "sku": "BP-PING-I230-IRN-SET-4-PW",
-          "label": "4\u2013PW (7 klubbor)",
+          "label": "4–PW (7 klubbor)",
           "attributes": {
             "club-number": "4-PW"
           },
@@ -11795,8 +11795,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -11804,7 +11804,7 @@
       "variations": [
         {
           "sku": "BP-PING-G440-IRONS-IRN-SET-5-PW",
-          "label": "5\u2013PW (6 klubbor)",
+          "label": "5–PW (6 klubbor)",
           "attributes": {
             "club-number": "5-PW"
           },
@@ -11839,7 +11839,7 @@
         },
         {
           "sku": "BP-PING-G440-IRONS-IRN-SET-4-PW",
-          "label": "4\u2013PW (7 klubbor)",
+          "label": "4–PW (7 klubbor)",
           "attributes": {
             "club-number": "4-PW"
           },
@@ -12059,8 +12059,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -12068,7 +12068,7 @@
       "variations": [
         {
           "sku": "BP-CALLAWAY-APEX-PRO-IRN-SET-5-PW",
-          "label": "5\u2013PW (6 klubbor)",
+          "label": "5–PW (6 klubbor)",
           "attributes": {
             "club-number": "5-PW"
           },
@@ -12103,7 +12103,7 @@
         },
         {
           "sku": "BP-CALLAWAY-APEX-PRO-IRN-SET-4-PW",
-          "label": "4\u2013PW (7 klubbor)",
+          "label": "4–PW (7 klubbor)",
           "attributes": {
             "club-number": "4-PW"
           },
@@ -12313,8 +12313,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -12322,7 +12322,7 @@
       "variations": [
         {
           "sku": "BP-MIZUNO-JPX-925-TOUR-IRN-SET-5-PW",
-          "label": "5\u2013PW (6 klubbor)",
+          "label": "5–PW (6 klubbor)",
           "attributes": {
             "club-number": "5-PW"
           },
@@ -12357,7 +12357,7 @@
         },
         {
           "sku": "BP-MIZUNO-JPX-925-TOUR-IRN-SET-4-PW",
-          "label": "4\u2013PW (7 klubbor)",
+          "label": "4–PW (7 klubbor)",
           "attributes": {
             "club-number": "4-PW"
           },
@@ -12554,8 +12554,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -12563,7 +12563,7 @@
       "variations": [
         {
           "sku": "BP-MIZUNO-JPX-925-HOT-METAL-IRN-SET-5-PW",
-          "label": "5\u2013PW (6 klubbor)",
+          "label": "5–PW (6 klubbor)",
           "attributes": {
             "club-number": "5-PW"
           },
@@ -12598,7 +12598,7 @@
         },
         {
           "sku": "BP-MIZUNO-JPX-925-HOT-METAL-IRN-SET-4-PW",
-          "label": "4\u2013PW (7 klubbor)",
+          "label": "4–PW (7 klubbor)",
           "attributes": {
             "club-number": "4-PW"
           },
@@ -12805,8 +12805,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -12814,7 +12814,7 @@
       "variations": [
         {
           "sku": "BP-TITLEIST-T100-IRN-SET-5-PW",
-          "label": "5\u2013PW (6 klubbor)",
+          "label": "5–PW (6 klubbor)",
           "attributes": {
             "club-number": "5-PW"
           },
@@ -12849,7 +12849,7 @@
         },
         {
           "sku": "BP-TITLEIST-T100-IRN-SET-4-PW",
-          "label": "4\u2013PW (7 klubbor)",
+          "label": "4–PW (7 klubbor)",
           "attributes": {
             "club-number": "4-PW"
           },
@@ -13065,8 +13065,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -13074,7 +13074,7 @@
       "variations": [
         {
           "sku": "BP-TITLEIST-T350-IRN-SET-5-PW",
-          "label": "5\u2013PW (6 klubbor)",
+          "label": "5–PW (6 klubbor)",
           "attributes": {
             "club-number": "5-PW"
           },
@@ -13109,7 +13109,7 @@
         },
         {
           "sku": "BP-TITLEIST-T350-IRN-SET-6-PW",
-          "label": "6\u2013PW (5 klubbor)",
+          "label": "6–PW (5 klubbor)",
           "attributes": {
             "club-number": "6-PW"
           },
@@ -13302,8 +13302,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -13311,7 +13311,7 @@
       "variations": [
         {
           "sku": "BP-TITLEIST-T400-IRN-SET-5-PW",
-          "label": "5\u2013PW (6 klubbor)",
+          "label": "5–PW (6 klubbor)",
           "attributes": {
             "club-number": "5-PW"
           },
@@ -13346,7 +13346,7 @@
         },
         {
           "sku": "BP-TITLEIST-T400-IRN-SET-6-PW",
-          "label": "6\u2013PW (5 klubbor)",
+          "label": "6–PW (5 klubbor)",
           "attributes": {
             "club-number": "6-PW"
           },
@@ -13534,8 +13534,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -13543,7 +13543,7 @@
       "variations": [
         {
           "sku": "BP-TAYLORMADE-P7MB-IRN-SET-5-PW",
-          "label": "5\u2013PW (6 klubbor)",
+          "label": "5–PW (6 klubbor)",
           "attributes": {
             "club-number": "5-PW"
           },
@@ -13578,7 +13578,7 @@
         },
         {
           "sku": "BP-TAYLORMADE-P7MB-IRN-SET-4-PW",
-          "label": "4\u2013PW (7 klubbor)",
+          "label": "4–PW (7 klubbor)",
           "attributes": {
             "club-number": "4-PW"
           },
@@ -13785,8 +13785,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -13794,7 +13794,7 @@
       "variations": [
         {
           "sku": "BP-TAYLORMADE-QI-IRONS-IRN-SET-5-PW",
-          "label": "5\u2013PW (6 klubbor)",
+          "label": "5–PW (6 klubbor)",
           "attributes": {
             "club-number": "5-PW"
           },
@@ -13829,7 +13829,7 @@
         },
         {
           "sku": "BP-TAYLORMADE-QI-IRONS-IRN-SET-4-PW",
-          "label": "4\u2013PW (7 klubbor)",
+          "label": "4–PW (7 klubbor)",
           "attributes": {
             "club-number": "4-PW"
           },
@@ -14033,8 +14033,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -14042,7 +14042,7 @@
       "variations": [
         {
           "sku": "BP-PING-BLUEPRINT-S-IRN-SET-5-PW",
-          "label": "5\u2013PW (6 klubbor)",
+          "label": "5–PW (6 klubbor)",
           "attributes": {
             "club-number": "5-PW"
           },
@@ -14077,7 +14077,7 @@
         },
         {
           "sku": "BP-PING-BLUEPRINT-S-IRN-SET-4-PW",
-          "label": "4\u2013PW (7 klubbor)",
+          "label": "4–PW (7 klubbor)",
           "attributes": {
             "club-number": "4-PW"
           },
@@ -14300,8 +14300,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -14309,7 +14309,7 @@
       "variations": [
         {
           "sku": "BP-PING-BLUEPRINT-T-IRN-SET-5-PW",
-          "label": "5\u2013PW (6 klubbor)",
+          "label": "5–PW (6 klubbor)",
           "attributes": {
             "club-number": "5-PW"
           },
@@ -14344,7 +14344,7 @@
         },
         {
           "sku": "BP-PING-BLUEPRINT-T-IRN-SET-4-PW",
-          "label": "4\u2013PW (7 klubbor)",
+          "label": "4–PW (7 klubbor)",
           "attributes": {
             "club-number": "4-PW"
           },
@@ -14542,8 +14542,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -14551,7 +14551,7 @@
       "variations": [
         {
           "sku": "BP-PING-I530-IRN-SET-5-PW",
-          "label": "5\u2013PW (6 klubbor)",
+          "label": "5–PW (6 klubbor)",
           "attributes": {
             "club-number": "5-PW"
           },
@@ -14586,7 +14586,7 @@
         },
         {
           "sku": "BP-PING-I530-IRN-SET-4-PW",
-          "label": "4\u2013PW (7 klubbor)",
+          "label": "4–PW (7 klubbor)",
           "attributes": {
             "club-number": "4-PW"
           },
@@ -14808,8 +14808,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -14817,7 +14817,7 @@
       "variations": [
         {
           "sku": "BP-CALLAWAY-APEX-CB-2024-IRN-SET-5-PW",
-          "label": "5\u2013PW (6 klubbor)",
+          "label": "5–PW (6 klubbor)",
           "attributes": {
             "club-number": "5-PW"
           },
@@ -14852,7 +14852,7 @@
         },
         {
           "sku": "BP-CALLAWAY-APEX-CB-2024-IRN-SET-4-PW",
-          "label": "4\u2013PW (7 klubbor)",
+          "label": "4–PW (7 klubbor)",
           "attributes": {
             "club-number": "4-PW"
           },
@@ -15063,8 +15063,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -15072,7 +15072,7 @@
       "variations": [
         {
           "sku": "BP-CALLAWAY-APEX-MB-2024-IRN-SET-5-PW",
-          "label": "5\u2013PW (6 klubbor)",
+          "label": "5–PW (6 klubbor)",
           "attributes": {
             "club-number": "5-PW"
           },
@@ -15107,7 +15107,7 @@
         },
         {
           "sku": "BP-CALLAWAY-APEX-MB-2024-IRN-SET-4-PW",
-          "label": "4\u2013PW (7 klubbor)",
+          "label": "4–PW (7 klubbor)",
           "attributes": {
             "club-number": "4-PW"
           },
@@ -15321,8 +15321,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -15330,7 +15330,7 @@
       "variations": [
         {
           "sku": "BP-CALLAWAY-APEX-AI300-IRN-SET-5-PW",
-          "label": "5\u2013PW (6 klubbor)",
+          "label": "5–PW (6 klubbor)",
           "attributes": {
             "club-number": "5-PW"
           },
@@ -15365,7 +15365,7 @@
         },
         {
           "sku": "BP-CALLAWAY-APEX-AI300-IRN-SET-4-PW",
-          "label": "4\u2013PW (7 klubbor)",
+          "label": "4–PW (7 klubbor)",
           "attributes": {
             "club-number": "4-PW"
           },
@@ -15571,8 +15571,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -15580,7 +15580,7 @@
       "variations": [
         {
           "sku": "BP-CALLAWAY-PARADYM-AI-SMOKE-HL-IRN-SET-5-PW",
-          "label": "5\u2013PW (6 klubbor)",
+          "label": "5–PW (6 klubbor)",
           "attributes": {
             "club-number": "5-PW"
           },
@@ -15615,7 +15615,7 @@
         },
         {
           "sku": "BP-CALLAWAY-PARADYM-AI-SMOKE-HL-IRN-SET-6-PW",
-          "label": "6\u2013PW (5 klubbor)",
+          "label": "6–PW (5 klubbor)",
           "attributes": {
             "club-number": "6-PW"
           },
@@ -15803,8 +15803,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -15812,7 +15812,7 @@
       "variations": [
         {
           "sku": "BP-MIZUNO-MIZUNO-PRO-241-IRN-SET-5-PW",
-          "label": "5\u2013PW (6 klubbor)",
+          "label": "5–PW (6 klubbor)",
           "attributes": {
             "club-number": "5-PW"
           },
@@ -15847,7 +15847,7 @@
         },
         {
           "sku": "BP-MIZUNO-MIZUNO-PRO-241-IRN-SET-4-PW",
-          "label": "4\u2013PW (7 klubbor)",
+          "label": "4–PW (7 klubbor)",
           "attributes": {
             "club-number": "4-PW"
           },
@@ -16054,8 +16054,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -16063,7 +16063,7 @@
       "variations": [
         {
           "sku": "BP-MIZUNO-MIZUNO-PRO-243-IRN-SET-5-PW",
-          "label": "5\u2013PW (6 klubbor)",
+          "label": "5–PW (6 klubbor)",
           "attributes": {
             "club-number": "5-PW"
           },
@@ -16098,7 +16098,7 @@
         },
         {
           "sku": "BP-MIZUNO-MIZUNO-PRO-243-IRN-SET-4-PW",
-          "label": "4\u2013PW (7 klubbor)",
+          "label": "4–PW (7 klubbor)",
           "attributes": {
             "club-number": "4-PW"
           },
@@ -16306,8 +16306,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -16315,7 +16315,7 @@
       "variations": [
         {
           "sku": "BP-MIZUNO-MIZUNO-PRO-245-IRN-SET-5-PW",
-          "label": "5\u2013PW (6 klubbor)",
+          "label": "5–PW (6 klubbor)",
           "attributes": {
             "club-number": "5-PW"
           },
@@ -16350,7 +16350,7 @@
         },
         {
           "sku": "BP-MIZUNO-MIZUNO-PRO-245-IRN-SET-4-PW",
-          "label": "4\u2013PW (7 klubbor)",
+          "label": "4–PW (7 klubbor)",
           "attributes": {
             "club-number": "4-PW"
           },
@@ -16582,8 +16582,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -16591,7 +16591,7 @@
       "variations": [
         {
           "sku": "BP-SRIXON-ZX5-MK-II-IRN-SET-5-PW",
-          "label": "5\u2013PW (6 klubbor)",
+          "label": "5–PW (6 klubbor)",
           "attributes": {
             "club-number": "5-PW"
           },
@@ -16626,7 +16626,7 @@
         },
         {
           "sku": "BP-SRIXON-ZX5-MK-II-IRN-SET-4-PW",
-          "label": "4\u2013PW (7 klubbor)",
+          "label": "4–PW (7 klubbor)",
           "attributes": {
             "club-number": "4-PW"
           },
@@ -16824,8 +16824,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -16833,7 +16833,7 @@
       "variations": [
         {
           "sku": "BP-SRIXON-ZX7-MK-II-IRN-SET-5-PW",
-          "label": "5\u2013PW (6 klubbor)",
+          "label": "5–PW (6 klubbor)",
           "attributes": {
             "club-number": "5-PW"
           },
@@ -16868,7 +16868,7 @@
         },
         {
           "sku": "BP-SRIXON-ZX7-MK-II-IRN-SET-4-PW",
-          "label": "4\u2013PW (7 klubbor)",
+          "label": "4–PW (7 klubbor)",
           "attributes": {
             "club-number": "4-PW"
           },
@@ -17074,8 +17074,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -17083,7 +17083,7 @@
       "variations": [
         {
           "sku": "BP-SRIXON-ZX4-MK-II-IRN-SET-5-PW",
-          "label": "5\u2013PW (6 klubbor)",
+          "label": "5–PW (6 klubbor)",
           "attributes": {
             "club-number": "5-PW"
           },
@@ -17118,7 +17118,7 @@
         },
         {
           "sku": "BP-SRIXON-ZX4-MK-II-IRN-SET-6-PW",
-          "label": "6\u2013PW (5 klubbor)",
+          "label": "6–PW (5 klubbor)",
           "attributes": {
             "club-number": "6-PW"
           },
@@ -17311,8 +17311,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -17320,7 +17320,7 @@
       "variations": [
         {
           "sku": "BP-COBRA-KING-TOUR-IRN-SET-5-PW",
-          "label": "5\u2013PW (6 klubbor)",
+          "label": "5–PW (6 klubbor)",
           "attributes": {
             "club-number": "5-PW"
           },
@@ -17355,7 +17355,7 @@
         },
         {
           "sku": "BP-COBRA-KING-TOUR-IRN-SET-4-PW",
-          "label": "4\u2013PW (7 klubbor)",
+          "label": "4–PW (7 klubbor)",
           "attributes": {
             "club-number": "4-PW"
           },
@@ -17553,8 +17553,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -17562,7 +17562,7 @@
       "variations": [
         {
           "sku": "BP-COBRA-DARKSPEED-IRONS-IRN-SET-5-PW",
-          "label": "5\u2013PW (6 klubbor)",
+          "label": "5–PW (6 klubbor)",
           "attributes": {
             "club-number": "5-PW"
           },
@@ -17597,7 +17597,7 @@
         },
         {
           "sku": "BP-COBRA-DARKSPEED-IRONS-IRN-SET-6-PW",
-          "label": "6\u2013PW (5 klubbor)",
+          "label": "6–PW (5 klubbor)",
           "attributes": {
             "club-number": "6-PW"
           },
@@ -17789,8 +17789,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -17798,7 +17798,7 @@
       "variations": [
         {
           "sku": "BP-PXG-0317-T-IRN-SET-5-PW",
-          "label": "5\u2013PW (6 klubbor)",
+          "label": "5–PW (6 klubbor)",
           "attributes": {
             "club-number": "5-PW"
           },
@@ -17833,7 +17833,7 @@
         },
         {
           "sku": "BP-PXG-0317-T-IRN-SET-4-PW",
-          "label": "4\u2013PW (7 klubbor)",
+          "label": "4–PW (7 klubbor)",
           "attributes": {
             "club-number": "4-PW"
           },
@@ -18039,8 +18039,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -18048,7 +18048,7 @@
       "variations": [
         {
           "sku": "BP-PXG-0311-BLACK-OPS-GEN6-XP-IRN-SET-5-PW",
-          "label": "5\u2013PW (6 klubbor)",
+          "label": "5–PW (6 klubbor)",
           "attributes": {
             "club-number": "5-PW"
           },
@@ -18083,7 +18083,7 @@
         },
         {
           "sku": "BP-PXG-0311-BLACK-OPS-GEN6-XP-IRN-SET-4-PW",
-          "label": "4\u2013PW (7 klubbor)",
+          "label": "4–PW (7 klubbor)",
           "attributes": {
             "club-number": "4-PW"
           },
@@ -18288,8 +18288,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -18297,7 +18297,7 @@
       "variations": [
         {
           "sku": "BP-WILSON-STAFF-MODEL-CB-IRN-SET-5-PW",
-          "label": "5\u2013PW (6 klubbor)",
+          "label": "5–PW (6 klubbor)",
           "attributes": {
             "club-number": "5-PW"
           },
@@ -18332,7 +18332,7 @@
         },
         {
           "sku": "BP-WILSON-STAFF-MODEL-CB-IRN-SET-4-PW",
-          "label": "4\u2013PW (7 klubbor)",
+          "label": "4–PW (7 klubbor)",
           "attributes": {
             "club-number": "4-PW"
           },
@@ -18527,8 +18527,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -18536,7 +18536,7 @@
       "variations": [
         {
           "sku": "BP-CLEVELAND-HALO-XL-FULL-FACE-IRN-SET-5-PW",
-          "label": "5\u2013PW (6 klubbor)",
+          "label": "5–PW (6 klubbor)",
           "attributes": {
             "club-number": "5-PW"
           },
@@ -18571,7 +18571,7 @@
         },
         {
           "sku": "BP-CLEVELAND-HALO-XL-FULL-FACE-IRN-SET-6-PW",
-          "label": "6\u2013PW (5 klubbor)",
+          "label": "6–PW (5 klubbor)",
           "attributes": {
             "club-number": "6-PW"
           },
@@ -18758,8 +18758,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -18767,7 +18767,7 @@
       "variations": [
         {
           "sku": "BP-HONMA-T-WORLD-757-VX-IRN-SET-DOCUMENTED",
-          "label": "4\u201310 (7 klubbor, demo)",
+          "label": "4–10 (7 klubbor, demo)",
           "attributes": {
             "club-number": "documented"
           },
@@ -18966,8 +18966,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -18975,7 +18975,7 @@
       "variations": [
         {
           "sku": "BP-TAYLORMADE-P790-2021-IRN-SET-5-PW",
-          "label": "5\u2013PW (6 klubbor)",
+          "label": "5–PW (6 klubbor)",
           "attributes": {
             "club-number": "5-PW"
           },
@@ -19010,7 +19010,7 @@
         },
         {
           "sku": "BP-TAYLORMADE-P790-2021-IRN-SET-4-PW",
-          "label": "4\u2013PW (7 klubbor)",
+          "label": "4–PW (7 klubbor)",
           "attributes": {
             "club-number": "4-PW"
           },
@@ -19222,8 +19222,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -19231,7 +19231,7 @@
       "variations": [
         {
           "sku": "BP-TITLEIST-T100-2021-IRN-SET-5-PW",
-          "label": "5\u2013PW (6 klubbor)",
+          "label": "5–PW (6 klubbor)",
           "attributes": {
             "club-number": "5-PW"
           },
@@ -19266,7 +19266,7 @@
         },
         {
           "sku": "BP-TITLEIST-T100-2021-IRN-SET-4-PW",
-          "label": "4\u2013PW (7 klubbor)",
+          "label": "4–PW (7 klubbor)",
           "attributes": {
             "club-number": "4-PW"
           },
@@ -19477,8 +19477,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -19486,7 +19486,7 @@
       "variations": [
         {
           "sku": "BP-MIZUNO-JPX923-HOT-METAL-IRN-SET-5-PW",
-          "label": "5\u2013PW (6 klubbor)",
+          "label": "5–PW (6 klubbor)",
           "attributes": {
             "club-number": "5-PW"
           },
@@ -19521,7 +19521,7 @@
         },
         {
           "sku": "BP-MIZUNO-JPX923-HOT-METAL-IRN-SET-4-PW",
-          "label": "4\u2013PW (7 klubbor)",
+          "label": "4–PW (7 klubbor)",
           "attributes": {
             "club-number": "4-PW"
           },
@@ -19726,8 +19726,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -19735,7 +19735,7 @@
       "variations": [
         {
           "sku": "BP-CALLAWAY-APEX-21-IRN-SET-5-PW",
-          "label": "5\u2013PW (6 klubbor)",
+          "label": "5–PW (6 klubbor)",
           "attributes": {
             "club-number": "5-PW"
           },
@@ -19770,7 +19770,7 @@
         },
         {
           "sku": "BP-CALLAWAY-APEX-21-IRN-SET-4-PW",
-          "label": "4\u2013PW (7 klubbor)",
+          "label": "4–PW (7 klubbor)",
           "attributes": {
             "club-number": "4-PW"
           },
@@ -19981,8 +19981,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -19990,7 +19990,7 @@
       "variations": [
         {
           "sku": "BP-PING-I525-IRN-SET-5-PW",
-          "label": "5\u2013PW (6 klubbor)",
+          "label": "5–PW (6 klubbor)",
           "attributes": {
             "club-number": "5-PW"
           },
@@ -20025,7 +20025,7 @@
         },
         {
           "sku": "BP-PING-I525-IRN-SET-4-PW",
-          "label": "4\u2013PW (7 klubbor)",
+          "label": "4–PW (7 klubbor)",
           "attributes": {
             "club-number": "4-PW"
           },
@@ -20236,8 +20236,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -20245,7 +20245,7 @@
       "variations": [
         {
           "sku": "BP-TITLEIST-VOKEY-SM10-WED-LOFT-46",
-          "label": "46\u00b0",
+          "label": "46°",
           "attributes": {
             "loft": "46"
           },
@@ -20254,7 +20254,7 @@
         },
         {
           "sku": "BP-TITLEIST-VOKEY-SM10-WED-LOFT-62",
-          "label": "62\u00b0",
+          "label": "62°",
           "attributes": {
             "loft": "62"
           },
@@ -20395,7 +20395,7 @@
           {
             "grindCode": "F",
             "oemName": "F Grind",
-            "description": "Full sole \u2014 wide, generous bounce for full swings with a square face.",
+            "description": "Full sole — wide, generous bounce for full swings with a square face.",
             "soleWidth": "wide",
             "heelRelief": "none",
             "toeRelief": "none",
@@ -20426,7 +20426,7 @@
           {
             "grindCode": "M",
             "oemName": "M Grind",
-            "description": "Mid-sole with heel and toe relief. Versatile \u2014 square or open.",
+            "description": "Mid-sole with heel and toe relief. Versatile — square or open.",
             "soleWidth": "medium",
             "heelRelief": "moderate",
             "toeRelief": "moderate",
@@ -20499,7 +20499,7 @@
           {
             "grindCode": "T",
             "oemName": "T Grind",
-            "description": "Tour grind \u2014 narrow, low bounce, maximum relief.",
+            "description": "Tour grind — narrow, low bounce, maximum relief.",
             "soleWidth": "narrow",
             "heelRelief": "heavy",
             "toeRelief": "heavy",
@@ -20576,8 +20576,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -20585,7 +20585,7 @@
       "variations": [
         {
           "sku": "BP-CLEVELAND-RTX-6-ZIPCORE-WED-LOFT-46",
-          "label": "46\u00b0",
+          "label": "46°",
           "attributes": {
             "loft": "46"
           },
@@ -20594,7 +20594,7 @@
         },
         {
           "sku": "BP-CLEVELAND-RTX-6-ZIPCORE-WED-LOFT-60",
-          "label": "60\u00b0",
+          "label": "60°",
           "attributes": {
             "loft": "60"
           },
@@ -20808,8 +20808,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -20817,7 +20817,7 @@
       "variations": [
         {
           "sku": "BP-CLEVELAND-CBX-4-ZIPCORE-WED-LOFT-48",
-          "label": "48\u00b0",
+          "label": "48°",
           "attributes": {
             "loft": "48"
           },
@@ -20826,7 +20826,7 @@
         },
         {
           "sku": "BP-CLEVELAND-CBX-4-ZIPCORE-WED-LOFT-60",
-          "label": "60\u00b0",
+          "label": "60°",
           "attributes": {
             "loft": "60"
           },
@@ -20970,8 +20970,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -20979,7 +20979,7 @@
       "variations": [
         {
           "sku": "BP-TAYLORMADE-MILLED-GRIND-4-WED-LOFT-50",
-          "label": "50\u00b0",
+          "label": "50°",
           "attributes": {
             "loft": "50"
           },
@@ -20988,7 +20988,7 @@
         },
         {
           "sku": "BP-TAYLORMADE-MILLED-GRIND-4-WED-LOFT-60",
-          "label": "60\u00b0",
+          "label": "60°",
           "attributes": {
             "loft": "60"
           },
@@ -21143,7 +21143,7 @@
           {
             "grindCode": "TW",
             "oemName": "Tiger Woods Grind",
-            "description": "Tour grind \u2014 very narrow sole, minimal bounce, maximum relief.",
+            "description": "Tour grind — very narrow sole, minimal bounce, maximum relief.",
             "soleWidth": "narrow",
             "heelRelief": "heavy",
             "toeRelief": "heavy",
@@ -21223,8 +21223,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -21232,7 +21232,7 @@
       "variations": [
         {
           "sku": "BP-MIZUNO-T24-WED-LOFT-46",
-          "label": "46\u00b0",
+          "label": "46°",
           "attributes": {
             "loft": "46"
           },
@@ -21241,7 +21241,7 @@
         },
         {
           "sku": "BP-MIZUNO-T24-WED-LOFT-60",
-          "label": "60\u00b0",
+          "label": "60°",
           "attributes": {
             "loft": "60"
           },
@@ -21480,8 +21480,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -21489,7 +21489,7 @@
       "variations": [
         {
           "sku": "BP-CALLAWAY-JAWS-RAW-WED-LOFT-50",
-          "label": "50\u00b0",
+          "label": "50°",
           "attributes": {
             "loft": "50"
           },
@@ -21498,7 +21498,7 @@
         },
         {
           "sku": "BP-CALLAWAY-JAWS-RAW-WED-LOFT-60",
-          "label": "60\u00b0",
+          "label": "60°",
           "attributes": {
             "loft": "60"
           },
@@ -21736,8 +21736,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -21745,7 +21745,7 @@
       "variations": [
         {
           "sku": "BP-PING-S159-WED-LOFT-46",
-          "label": "46\u00b0",
+          "label": "46°",
           "attributes": {
             "loft": "46"
           },
@@ -21754,7 +21754,7 @@
         },
         {
           "sku": "BP-PING-S159-WED-LOFT-60",
-          "label": "60\u00b0",
+          "label": "60°",
           "attributes": {
             "loft": "60"
           },
@@ -22002,8 +22002,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -22011,7 +22011,7 @@
       "variations": [
         {
           "sku": "BP-PXG-0317-X-WED-LOFT-50",
-          "label": "50\u00b0",
+          "label": "50°",
           "attributes": {
             "loft": "50"
           },
@@ -22020,7 +22020,7 @@
         },
         {
           "sku": "BP-PXG-0317-X-WED-LOFT-60",
-          "label": "60\u00b0",
+          "label": "60°",
           "attributes": {
             "loft": "60"
           },
@@ -22190,8 +22190,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -22199,7 +22199,7 @@
       "variations": [
         {
           "sku": "BP-TITLEIST-VOKEY-SM9-WED-LOFT-46",
-          "label": "46\u00b0",
+          "label": "46°",
           "attributes": {
             "loft": "46"
           },
@@ -22208,7 +22208,7 @@
         },
         {
           "sku": "BP-TITLEIST-VOKEY-SM9-WED-LOFT-62",
-          "label": "62\u00b0",
+          "label": "62°",
           "attributes": {
             "loft": "62"
           },
@@ -22383,7 +22383,7 @@
           {
             "grindCode": "S",
             "oemName": "S Grind",
-            "description": "Standard sole with light heel relief \u2014 the all-purpose middle.",
+            "description": "Standard sole with light heel relief — the all-purpose middle.",
             "soleWidth": "medium",
             "heelRelief": "light",
             "toeRelief": "none",
@@ -22421,7 +22421,7 @@
           {
             "grindCode": "K",
             "oemName": "K Grind",
-            "description": "Widest sole in the line \u2014 the bunker club.",
+            "description": "Widest sole in the line — the bunker club.",
             "soleWidth": "wide",
             "heelRelief": "none",
             "toeRelief": "none",
@@ -22441,7 +22441,7 @@
           {
             "grindCode": "L",
             "oemName": "L Grind",
-            "description": "Narrow crescent sole, maximum greenside versatility \u2014 low bounce, demands precision.",
+            "description": "Narrow crescent sole, maximum greenside versatility — low bounce, demands precision.",
             "soleWidth": "narrow",
             "heelRelief": "heavy",
             "toeRelief": "heavy",
@@ -22460,7 +22460,7 @@
           {
             "grindCode": "D",
             "oemName": "D Grind",
-            "description": "High-bounce player grind \u2014 crescent shape with bounce kept under the strike.",
+            "description": "High-bounce player grind — crescent shape with bounce kept under the strike.",
             "soleWidth": "medium",
             "heelRelief": "moderate",
             "toeRelief": "moderate",
@@ -22540,8 +22540,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -22549,7 +22549,7 @@
       "variations": [
         {
           "sku": "BP-TAYLORMADE-MILLED-GRIND-3-WED-LOFT-46",
-          "label": "46\u00b0",
+          "label": "46°",
           "attributes": {
             "loft": "46"
           },
@@ -22558,7 +22558,7 @@
         },
         {
           "sku": "BP-TAYLORMADE-MILLED-GRIND-3-WED-LOFT-60",
-          "label": "60\u00b0",
+          "label": "60°",
           "attributes": {
             "loft": "60"
           },
@@ -22776,8 +22776,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -22785,7 +22785,7 @@
       "variations": [
         {
           "sku": "BP-TAYLORMADE-HI-TOE-3-WED-LOFT-50",
-          "label": "50\u00b0",
+          "label": "50°",
           "attributes": {
             "loft": "50"
           },
@@ -22794,7 +22794,7 @@
         },
         {
           "sku": "BP-TAYLORMADE-HI-TOE-3-WED-LOFT-64",
-          "label": "64\u00b0",
+          "label": "64°",
           "attributes": {
             "loft": "64"
           },
@@ -22888,7 +22888,7 @@
           {
             "grindCode": "ATV",
             "oemName": "ATV Grind",
-            "description": "All-Terrain-Versatility sole \u2014 heavy relief everywhere so the bounce adapts to the delivery.",
+            "description": "All-Terrain-Versatility sole — heavy relief everywhere so the bounce adapts to the delivery.",
             "soleWidth": "medium",
             "heelRelief": "heavy",
             "toeRelief": "heavy",
@@ -22986,8 +22986,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -22995,7 +22995,7 @@
       "variations": [
         {
           "sku": "BP-CLEVELAND-RTX-FULL-FACE-2-WED-LOFT-50",
-          "label": "50\u00b0",
+          "label": "50°",
           "attributes": {
             "loft": "50"
           },
@@ -23004,7 +23004,7 @@
         },
         {
           "sku": "BP-CLEVELAND-RTX-FULL-FACE-2-WED-LOFT-64",
-          "label": "64\u00b0",
+          "label": "64°",
           "attributes": {
             "loft": "64"
           },
@@ -23156,8 +23156,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -23165,7 +23165,7 @@
       "variations": [
         {
           "sku": "BP-CLEVELAND-SMART-SOLE-FULL-FACE-WED-LOFT-42",
-          "label": "42\u00b0",
+          "label": "42°",
           "attributes": {
             "loft": "42"
           },
@@ -23174,7 +23174,7 @@
         },
         {
           "sku": "BP-CLEVELAND-SMART-SOLE-FULL-FACE-WED-LOFT-58",
-          "label": "58\u00b0",
+          "label": "58°",
           "attributes": {
             "loft": "58"
           },
@@ -23222,7 +23222,7 @@
           {
             "grindCode": "C",
             "oemName": "Type C (Chipper)",
-            "description": "Putter-adjacent chipper sole \u2014 extreme width, designed for a putting stroke from off the green.",
+            "description": "Putter-adjacent chipper sole — extreme width, designed for a putting stroke from off the green.",
             "soleWidth": "wide",
             "heelRelief": "none",
             "toeRelief": "none",
@@ -23253,7 +23253,7 @@
           {
             "grindCode": "S",
             "oemName": "Type S (Sand)",
-            "description": "Maximum-width sand sole \u2014 nearly impossible to dig.",
+            "description": "Maximum-width sand sole — nearly impossible to dig.",
             "soleWidth": "wide",
             "heelRelief": "none",
             "toeRelief": "none",
@@ -23335,8 +23335,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -23344,7 +23344,7 @@
       "variations": [
         {
           "sku": "BP-PING-GLIDE-4-0-WED-LOFT-46",
-          "label": "46\u00b0",
+          "label": "46°",
           "attributes": {
             "loft": "46"
           },
@@ -23353,7 +23353,7 @@
         },
         {
           "sku": "BP-PING-GLIDE-4-0-WED-LOFT-60",
-          "label": "60\u00b0",
+          "label": "60°",
           "attributes": {
             "loft": "60"
           },
@@ -23515,7 +23515,7 @@
           {
             "grindCode": "ES",
             "oemName": "Eye2 Sole",
-            "description": "The classic Eye2 high-toe shape with dish sole \u2014 the bunker specialist.",
+            "description": "The classic Eye2 high-toe shape with dish sole — the bunker specialist.",
             "soleWidth": "medium",
             "heelRelief": "moderate",
             "toeRelief": "light",
@@ -23593,8 +23593,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -23630,7 +23630,7 @@
           {
             "grindCode": "CHP",
             "oemName": "ChipR Sole",
-            "description": "Putter-length chipper at 38.5\u00b0 \u2014 built for a putting stroke from the fringe and light rough.",
+            "description": "Putter-length chipper at 38.5° — built for a putting stroke from the fringe and light rough.",
             "soleWidth": "wide",
             "heelRelief": "none",
             "toeRelief": "none",
@@ -23708,8 +23708,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -23717,7 +23717,7 @@
       "variations": [
         {
           "sku": "BP-COBRA-SNAKEBITE-WED-LOFT-48",
-          "label": "48\u00b0",
+          "label": "48°",
           "attributes": {
             "loft": "48"
           },
@@ -23726,7 +23726,7 @@
         },
         {
           "sku": "BP-COBRA-SNAKEBITE-WED-LOFT-60",
-          "label": "60\u00b0",
+          "label": "60°",
           "attributes": {
             "loft": "60"
           },
@@ -23820,7 +23820,7 @@
           {
             "grindCode": "V",
             "oemName": "Versatile Grind",
-            "description": "Heel/toe relief for adaptable bounce \u2014 the all-rounder.",
+            "description": "Heel/toe relief for adaptable bounce — the all-rounder.",
             "soleWidth": "medium",
             "heelRelief": "moderate",
             "toeRelief": "moderate",
@@ -23857,7 +23857,7 @@
           {
             "grindCode": "W",
             "oemName": "Wide-Low Grind",
-            "description": "Wide sole with low leading edge \u2014 bunkers and soft lies.",
+            "description": "Wide sole with low leading edge — bunkers and soft lies.",
             "soleWidth": "wide",
             "heelRelief": "none",
             "toeRelief": "none",
@@ -23937,8 +23937,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -23946,7 +23946,7 @@
       "variations": [
         {
           "sku": "BP-MIZUNO-T22-WED-LOFT-46",
-          "label": "46\u00b0",
+          "label": "46°",
           "attributes": {
             "loft": "46"
           },
@@ -23955,7 +23955,7 @@
         },
         {
           "sku": "BP-MIZUNO-T22-WED-LOFT-60",
-          "label": "60\u00b0",
+          "label": "60°",
           "attributes": {
             "loft": "60"
           },
@@ -24178,8 +24178,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -24187,7 +24187,7 @@
       "variations": [
         {
           "sku": "BP-CALLAWAY-OPUS-WED-LOFT-46",
-          "label": "46\u00b0",
+          "label": "46°",
           "attributes": {
             "loft": "46"
           },
@@ -24196,7 +24196,7 @@
         },
         {
           "sku": "BP-CALLAWAY-OPUS-WED-LOFT-60",
-          "label": "60\u00b0",
+          "label": "60°",
           "attributes": {
             "loft": "60"
           },
@@ -24329,7 +24329,7 @@
           {
             "grindCode": "W",
             "oemName": "W Grind",
-            "description": "Wide full sole \u2014 bunkers, soft turf, steep swings.",
+            "description": "Wide full sole — bunkers, soft turf, steep swings.",
             "soleWidth": "wide",
             "heelRelief": "none",
             "toeRelief": "none",
@@ -24451,8 +24451,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -24460,7 +24460,7 @@
       "variations": [
         {
           "sku": "BP-CALLAWAY-CB-WEDGE-WED-LOFT-48",
-          "label": "48\u00b0",
+          "label": "48°",
           "attributes": {
             "loft": "48"
           },
@@ -24469,7 +24469,7 @@
         },
         {
           "sku": "BP-CALLAWAY-CB-WEDGE-WED-LOFT-60",
-          "label": "60\u00b0",
+          "label": "60°",
           "attributes": {
             "loft": "60"
           },
@@ -24616,8 +24616,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -24625,7 +24625,7 @@
       "variations": [
         {
           "sku": "BP-WILSON-STAFF-MODEL-WED-LOFT-48",
-          "label": "48\u00b0",
+          "label": "48°",
           "attributes": {
             "loft": "48"
           },
@@ -24634,7 +24634,7 @@
         },
         {
           "sku": "BP-WILSON-STAFF-MODEL-WED-LOFT-60",
-          "label": "60\u00b0",
+          "label": "60°",
           "attributes": {
             "loft": "60"
           },
@@ -24787,8 +24787,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -24918,8 +24918,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -25050,8 +25050,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -25182,8 +25182,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -25303,8 +25303,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -25420,8 +25420,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -25542,8 +25542,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -25660,8 +25660,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -25694,7 +25694,7 @@
         "faceMaterial": "groove-insert",
         "faceTechnology": [
           "Pure Roll Insert",
-          "45\u00b0 grooves"
+          "45° grooves"
         ],
         "headWeightG": 355,
         "adjustableWeights": true,
@@ -25793,8 +25793,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -25827,7 +25827,7 @@
         "faceMaterial": "groove-insert",
         "faceTechnology": [
           "Pure Roll Insert",
-          "45\u00b0 grooves"
+          "45° grooves"
         ],
         "headWeightG": 415,
         "adjustableWeights": true,
@@ -25924,8 +25924,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -26043,8 +26043,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -26089,7 +26089,7 @@
             8,
             10
           ],
-          "positions": "sole \u2014 heel + toe"
+          "positions": "sole — heel + toe"
         },
         "lengthsOffered": [
           33,
@@ -26179,8 +26179,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -26312,8 +26312,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -26441,8 +26441,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -26563,8 +26563,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -26683,8 +26683,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -26804,8 +26804,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -26837,7 +26837,7 @@
         "faceMaterial": "groove-insert",
         "faceTechnology": [
           "Pure Roll Insert",
-          "45\u00b0 grooves"
+          "45° grooves"
         ],
         "headWeightG": 360,
         "adjustableWeights": true,
@@ -26935,8 +26935,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -27053,8 +27053,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -27175,8 +27175,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -27295,8 +27295,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -27416,8 +27416,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -27460,7 +27460,7 @@
             10,
             15
           ],
-          "positions": "sole \u2014 shaft-axis weight"
+          "positions": "sole — shaft-axis weight"
         },
         "lengthsOffered": [
           32,
@@ -27548,8 +27548,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -27669,8 +27669,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -27790,8 +27790,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -27823,7 +27823,7 @@
         ],
         "faceMaterial": "milled-steel",
         "faceTechnology": [
-          "Sweet Face groove technology \u2014 gear-effect milling normalises ball speed across the face"
+          "Sweet Face groove technology — gear-effect milling normalises ball speed across the face"
         ],
         "headWeightG": 365,
         "adjustableWeights": false,
@@ -27909,8 +27909,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -28038,8 +28038,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -28063,7 +28063,7 @@
         "construction": "multi-material",
         "lengthClass": "broomstick",
         "hoselType": "no-hosel",
-        "hoselOemName": "Lie Angle Balance (LAB) \u2014 broomstick build",
+        "hoselOemName": "Lie Angle Balance (LAB) — broomstick build",
         "toeHang": "face-balanced",
         "toeHangDeg": 0,
         "strokeArcFit": [
@@ -28082,7 +28082,7 @@
             5,
             8
           ],
-          "positions": "sole \u2014 heel + toe"
+          "positions": "sole — heel + toe"
         },
         "lengthsOffered": [
           46,
@@ -28170,8 +28170,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -28229,7 +28229,7 @@
         "hasRH": true,
         "hasLH": true,
         "alignmentAid": "sightline-single",
-        "alignmentNote": "The original LAB head \u2014 wide-body round profile",
+        "alignmentNote": "The original LAB head — wide-body round profile",
         "finishOptions": [
           "silver",
           "black"
@@ -28307,8 +28307,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -28353,7 +28353,7 @@
             5,
             8
           ],
-          "positions": "sole \u2014 heel + toe"
+          "positions": "sole — heel + toe"
         },
         "lengthsOffered": [
           33,
@@ -28442,8 +28442,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -28487,7 +28487,7 @@
             5,
             8
           ],
-          "positions": "sole \u2014 heel + toe"
+          "positions": "sole — heel + toe"
         },
         "lengthsOffered": [
           33,
@@ -28577,8 +28577,8 @@
           "slug": "handedness",
           "name": "Fattning",
           "values": [
-            "H\u00f6ger",
-            "V\u00e4nster"
+            "Höger",
+            "Vänster"
           ],
           "variation": false
         }
@@ -28611,7 +28611,7 @@
         ],
         "faceMaterial": "milled-steel",
         "faceTechnology": [
-          "Fully milled stainless head \u2014 firmer feel than the insert OZ.1"
+          "Fully milled stainless head — firmer feel than the insert OZ.1"
         ],
         "headWeightG": 375,
         "adjustableWeights": true,
@@ -28622,7 +28622,7 @@
             5,
             8
           ],
-          "positions": "sole \u2014 heel + toe"
+          "positions": "sole — heel + toe"
         },
         "lengthsOffered": [
           33,
@@ -28706,7 +28706,7 @@
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
         "_bagpicker_source_url": "https://www.titleist.com/players-s-stand-bags",
-        "_bagpicker_classification_source": "Titleist officiell produkt\u00f6versikt; modellens bagtyp."
+        "_bagpicker_classification_source": "Titleist officiell produktöversikt; modellens bagtyp."
       },
       "technical_specifications": {
         "bag_type": "stand",
@@ -28765,11 +28765,11 @@
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
         "_bagpicker_source_url": "https://www.titleist.com/players-s-stand-bags",
-        "_bagpicker_classification_source": "Titleist officiell produkt\u00f6versikt; modellens bagtyp."
+        "_bagpicker_classification_source": "Titleist officiell produktöversikt; modellens bagtyp."
       },
       "technical_specifications": {
         "bag_type": "stand",
-        "documented_characteristics": "Vattent\u00e4t StaDry-konstruktion; 4-delad topp."
+        "documented_characteristics": "Vattentät StaDry-konstruktion; 4-delad topp."
       },
       "specification_source": "https://www.titleist.com/players-s-stand-bags",
       "image": {
@@ -28824,7 +28824,7 @@
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
         "_bagpicker_source_url": "https://www.titleist.com/players-s-stand-bags",
-        "_bagpicker_classification_source": "Titleist officiell produkt\u00f6versikt; modellens bagtyp."
+        "_bagpicker_classification_source": "Titleist officiell produktöversikt; modellens bagtyp."
       },
       "technical_specifications": {
         "bag_type": "stand",
@@ -28883,11 +28883,11 @@
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
         "_bagpicker_source_url": "https://www.titleist.com/golf-bag-selector/en/app.html?sendResult=true",
-        "_bagpicker_classification_source": "Titleist officiell produkt\u00f6versikt; modellens bagtyp."
+        "_bagpicker_classification_source": "Titleist officiell produktöversikt; modellens bagtyp."
       },
       "technical_specifications": {
         "bag_type": "stand",
-        "documented_characteristics": "Kolfiberben och ultral\u00e4tt konstruktion; 3,1 lb enligt Titleist."
+        "documented_characteristics": "Kolfiberben och ultralätt konstruktion; 3,1 lb enligt Titleist."
       },
       "specification_source": "https://www.titleist.com/golf-bag-selector/en/app.html?sendResult=true",
       "image": {
@@ -28942,7 +28942,7 @@
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
         "_bagpicker_source_url": "https://www.titleist.com/golf-bag-selector/en/app.html?sendResult=true",
-        "_bagpicker_classification_source": "Titleist officiell produkt\u00f6versikt; modellens bagtyp."
+        "_bagpicker_classification_source": "Titleist officiell produktöversikt; modellens bagtyp."
       },
       "technical_specifications": {
         "bag_type": "stand",
@@ -29001,7 +29001,7 @@
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
         "_bagpicker_source_url": "https://www.titleist.com/golf-bag-selector/en/app.html?sendResult=true",
-        "_bagpicker_classification_source": "Titleist officiell produkt\u00f6versikt; modellens bagtyp."
+        "_bagpicker_classification_source": "Titleist officiell produktöversikt; modellens bagtyp."
       },
       "technical_specifications": {
         "bag_type": "stand",
@@ -29060,11 +29060,11 @@
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
         "_bagpicker_source_url": "https://www.titleist.com/golf-bag-selector/en/app.html?sendResult=true",
-        "_bagpicker_classification_source": "Titleist officiell produkt\u00f6versikt; modellens bagtyp."
+        "_bagpicker_classification_source": "Titleist officiell produktöversikt; modellens bagtyp."
       },
       "technical_specifications": {
         "bag_type": "carry",
-        "documented_characteristics": "B\u00e4rmodell med singel- och dubbelrem enligt Titleist."
+        "documented_characteristics": "Bärmodell med singel- och dubbelrem enligt Titleist."
       },
       "specification_source": "https://www.titleist.com/golf-bag-selector/en/app.html?sendResult=true",
       "image": {
@@ -29119,11 +29119,11 @@
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
         "_bagpicker_source_url": "https://www.titleist.com/golf-bag-selector/en/app.html?sendResult=true",
-        "_bagpicker_classification_source": "Titleist officiell produkt\u00f6versikt; modellens bagtyp."
+        "_bagpicker_classification_source": "Titleist officiell produktöversikt; modellens bagtyp."
       },
       "technical_specifications": {
         "bag_type": "cart",
-        "documented_characteristics": "Vagnv\u00e4ska med 14-delad topp."
+        "documented_characteristics": "Vagnväska med 14-delad topp."
       },
       "specification_source": "https://www.titleist.com/golf-bag-selector/en/app.html?sendResult=true",
       "image": {
@@ -29178,11 +29178,11 @@
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
         "_bagpicker_source_url": "https://ping.com/en-us/shop/bags?page=1",
-        "_bagpicker_classification_source": "PING officiell produkt\u00f6versikt; modellens bagtyp."
+        "_bagpicker_classification_source": "PING officiell produktöversikt; modellens bagtyp."
       },
       "technical_specifications": {
         "bag_type": "stand",
-        "documented_characteristics": "B\u00e4rmodell i PINGs officiella bag-katalog."
+        "documented_characteristics": "Bärmodell i PINGs officiella bag-katalog."
       },
       "specification_source": "https://ping.com/en-us/shop/bags?page=1",
       "image": {
@@ -29237,11 +29237,11 @@
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
         "_bagpicker_source_url": "https://ping.com/en-us/shop/bags?page=1",
-        "_bagpicker_classification_source": "PING officiell produkt\u00f6versikt; modellens bagtyp."
+        "_bagpicker_classification_source": "PING officiell produktöversikt; modellens bagtyp."
       },
       "technical_specifications": {
         "bag_type": "stand",
-        "documented_characteristics": "B\u00e4rmodell i PINGs officiella bag-katalog."
+        "documented_characteristics": "Bärmodell i PINGs officiella bag-katalog."
       },
       "specification_source": "https://ping.com/en-us/shop/bags?page=1",
       "image": {
@@ -29296,11 +29296,11 @@
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
         "_bagpicker_source_url": "https://ping.com/en-us/shop/bags?page=1",
-        "_bagpicker_classification_source": "PING officiell produkt\u00f6versikt; modellens bagtyp."
+        "_bagpicker_classification_source": "PING officiell produktöversikt; modellens bagtyp."
       },
       "technical_specifications": {
         "bag_type": "stand",
-        "documented_characteristics": "B\u00e4rmodell i PINGs officiella bag-katalog."
+        "documented_characteristics": "Bärmodell i PINGs officiella bag-katalog."
       },
       "specification_source": "https://ping.com/en-us/shop/bags?page=1",
       "image": {
@@ -29355,11 +29355,11 @@
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
         "_bagpicker_source_url": "https://ping.com/en-us/shop/bags?page=1",
-        "_bagpicker_classification_source": "PING officiell produkt\u00f6versikt; modellens bagtyp."
+        "_bagpicker_classification_source": "PING officiell produktöversikt; modellens bagtyp."
       },
       "technical_specifications": {
         "bag_type": "carry",
-        "documented_characteristics": "B\u00e4rmodell i PINGs officiella bag-katalog."
+        "documented_characteristics": "Bärmodell i PINGs officiella bag-katalog."
       },
       "specification_source": "https://ping.com/en-us/shop/bags?page=1",
       "image": {
@@ -29414,11 +29414,11 @@
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
         "_bagpicker_source_url": "https://ping.com/en-us/shop/bags?page=1",
-        "_bagpicker_classification_source": "PING officiell produkt\u00f6versikt; modellens bagtyp."
+        "_bagpicker_classification_source": "PING officiell produktöversikt; modellens bagtyp."
       },
       "technical_specifications": {
         "bag_type": "carry",
-        "documented_characteristics": "B\u00e4rmodell i PINGs officiella bag-katalog."
+        "documented_characteristics": "Bärmodell i PINGs officiella bag-katalog."
       },
       "specification_source": "https://ping.com/en-us/shop/bags?page=1",
       "image": {
@@ -29473,11 +29473,11 @@
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
         "_bagpicker_source_url": "https://ping.com/en-us/shop/bags?page=1",
-        "_bagpicker_classification_source": "PING officiell produkt\u00f6versikt; modellens bagtyp."
+        "_bagpicker_classification_source": "PING officiell produktöversikt; modellens bagtyp."
       },
       "technical_specifications": {
         "bag_type": "cart",
-        "documented_characteristics": "Vagnv\u00e4ska i PINGs officiella bag-katalog."
+        "documented_characteristics": "Vagnväska i PINGs officiella bag-katalog."
       },
       "specification_source": "https://ping.com/en-us/shop/bags?page=1",
       "image": {
@@ -29532,11 +29532,11 @@
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
         "_bagpicker_source_url": "https://ping.com/en-us/shop/bags?page=1",
-        "_bagpicker_classification_source": "PING officiell produkt\u00f6versikt; modellens bagtyp."
+        "_bagpicker_classification_source": "PING officiell produktöversikt; modellens bagtyp."
       },
       "technical_specifications": {
         "bag_type": "cart",
-        "documented_characteristics": "Vagnv\u00e4ska i PINGs officiella bag-katalog."
+        "documented_characteristics": "Vagnväska i PINGs officiella bag-katalog."
       },
       "specification_source": "https://ping.com/en-us/shop/bags?page=1",
       "image": {
