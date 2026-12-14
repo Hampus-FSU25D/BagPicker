@@ -13,6 +13,33 @@ function bagpicker_setup() {
 }
 add_action('after_setup_theme', 'bagpicker_setup');
 
+function bagpicker_asset_url($path) {
+	$file_path = get_theme_file_path($path);
+	$url = get_theme_file_uri($path);
+	return file_exists($file_path) ? add_query_arg('ver', (string) filemtime($file_path), $url) : '';
+}
+
+function bagpicker_brand_icons() {
+	$icons = array(
+		array('favicon.svg', 'image/svg+xml', ''),
+		array('favicon-32.png', 'image/png', ' sizes="32x32"'),
+		array('favicon.ico', 'image/x-icon', ' sizes="any"'),
+	);
+
+	foreach ($icons as $icon) {
+		$url = bagpicker_asset_url('assets/images/brand/' . $icon[0]);
+		if ($url) {
+			printf('<link rel="icon" href="%s" type="%s"%s>' . "\n", esc_url($url), esc_attr($icon[1]), $icon[2]);
+		}
+	}
+
+	$touch_icon = bagpicker_asset_url('assets/images/brand/apple-touch-icon.png');
+	if ($touch_icon) {
+		printf('<link rel="apple-touch-icon" href="%s">' . "\n", esc_url($touch_icon));
+	}
+}
+add_action('wp_head', 'bagpicker_brand_icons', 1);
+
 function bagpicker_store_page_url($page) {
 	if (!function_exists('wc_get_page_id')) {
 		return '';

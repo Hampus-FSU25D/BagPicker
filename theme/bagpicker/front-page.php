@@ -35,9 +35,8 @@ if (empty($products) && function_exists('wc_get_products')) {
 			<p class="hero__lead">Välj bland golfklubbor och golfbagar från välkända märken.</p>
 			<a class="button button--primary" href="<?php echo esc_url($shop_url); ?>">Besök butiken</a>
 		</div>
-		<div class="hero__note">
-			<span class="hero__mark" aria-hidden="true">BP</span>
-			<p>Hitta utrustning för nästa runda.</p>
+		<div class="hero__art">
+			<img src="<?php echo esc_url(bagpicker_asset_url('assets/images/brand/hero.svg')); ?>" alt="" width="1448" height="1086" fetchpriority="high">
 		</div>
 	</section>
 

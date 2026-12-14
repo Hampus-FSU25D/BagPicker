@@ -6,7 +6,9 @@ $cart_url = bagpicker_store_page_url('cart');
 <footer class="site-footer">
 	<div class="site-footer__main">
 		<div class="site-footer__brand">
-			<a class="site-wordmark" href="<?php echo esc_url(home_url('/')); ?>">BagPicker</a>
+			<a class="site-wordmark" href="<?php echo esc_url(home_url('/')); ?>" rel="home">
+				<img src="<?php echo esc_url(bagpicker_asset_url('assets/images/brand/logo.svg')); ?>" alt="BagPicker" width="2172" height="724">
+			</a>
 			<p>Golfutrustning för din nästa runda.</p>
 			<p>Utbildningsbutik med simulerade priser, lagersaldon och köp.</p>
 		</div>

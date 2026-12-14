@@ -15,7 +15,9 @@ $cart_url = bagpicker_store_page_url('cart');
 <a class="skip-link" href="#main">Hoppa till innehåll</a>
 <header class="site-header">
 	<div class="site-header__inner">
-		<a class="site-wordmark" href="<?php echo esc_url(home_url('/')); ?>" rel="home">BagPicker</a>
+		<a class="site-wordmark" href="<?php echo esc_url(home_url('/')); ?>" rel="home" aria-label="BagPicker – startsida">
+			<img src="<?php echo esc_url(bagpicker_asset_url('assets/images/brand/logo.svg')); ?>" alt="BagPicker" width="2172" height="724">
+		</a>
 		<?php if (post_type_exists('product')) : ?>
 			<form class="site-search" role="search" aria-label="Produktsökning" method="get" action="<?php echo esc_url(home_url('/')); ?>">
 				<label class="screen-reader-text" for="site-product-search">Sök produkter</label>
