@@ -8,7 +8,7 @@ if (!defined('ABSPATH') || !function_exists('wc_get_product')) {
 	return new WP_Error('bagpicker_import_not_bootstrapped', 'Load WordPress and WooCommerce before importing the catalog.');
 }
 
-function bagpicker_import_demo_catalog($category_filter = '') {
+function bagpicker_import_demo_catalog($category_filter = '', $existing_configurations_only = false) {
 	$catalog_path = __DIR__ . '/products.json';
 	$catalog = is_readable($catalog_path) ? json_decode(file_get_contents($catalog_path), true) : null;
 	if (!is_array($catalog) || empty($catalog['products']) || (int) ($catalog['schema_version'] ?? 0) !== 1) {
@@ -32,14 +32,47 @@ function bagpicker_import_demo_catalog($category_filter = '') {
 	$report = array('models' => 0, 'created' => 0, 'updated' => 0, 'variations' => 0, 'images_assigned' => 0, 'image_warnings' => array(), 'errors' => array());
 	foreach ($products as $data) {
 		try {
-			$image_id = bagpicker_catalog_image_id($data['sku'], $data['name'], $report);
 			$product_id = wc_get_product_id_by_sku($data['sku']);
 			$product = $product_id ? wc_get_product($product_id) : false;
 			$was_existing = $product instanceof WC_Product;
 			$must_be_variable = !empty($data['variations']);
+			$verified = !empty($data['configuration_source']);
+			if ($existing_configurations_only && (!$was_existing || $data['category']['slug'] === 'golfbagar')) {
+				continue;
+			}
+			if ($verified) {
+				bagpicker_import_check_existing_variations($product, $data);
+			}
+			if ($product && $verified && $must_be_variable && $product->is_type('simple')) {
+				// Changing the WooCommerce type keeps the parent post, SKU, media and URL.
+				$product = new WC_Product_Variable($product_id);
+			}
 			if ($product && (($must_be_variable && !$product->is_type('variable')) || (!$must_be_variable && !$product->is_type('simple')))) {
 				throw new RuntimeException('SKU finns redan på en produkt av en annan typ. Ingen dubblett skapades.');
 			}
+			if ($existing_configurations_only) {
+				$product->update_meta_data('_bagpicker_enabled', $data['bagpicker_metadata']['_bagpicker_enabled']);
+				if ($verified) {
+					$product->set_attributes(bagpicker_import_attributes($data['attributes']) + $product->get_attributes());
+					if (isset($data['bagpicker_metadata']['_bagpicker_set_clubs']) && $data['bagpicker_metadata']['_bagpicker_set_clubs']) {
+						$product->update_meta_data('_bagpicker_set_clubs', $data['bagpicker_metadata']['_bagpicker_set_clubs']);
+					}
+					$product->set_manage_stock(false);
+					$product->save();
+					foreach ($data['variations'] as $variation_data) {
+						bagpicker_import_variation($product_id, $variation_data, $data['configuration_source'], true);
+						$report['variations']++;
+					}
+					WC_Product_Variable::sync($product_id);
+					wc_delete_product_transients($product_id);
+				} else {
+					$product->save_meta_data();
+				}
+				$report['updated']++;
+				$report['models']++;
+				continue;
+			}
+			$image_id = bagpicker_catalog_image_id($data['sku'], $data['name'], $report);
 			if (!$product) {
 				$product = $must_be_variable ? new WC_Product_Variable() : new WC_Product_Simple();
 			}
@@ -84,7 +117,7 @@ function bagpicker_import_demo_catalog($category_filter = '') {
 			}
 
 			foreach ($data['variations'] as $variation_data) {
-				bagpicker_import_variation($product_id, $data, $variation_data);
+				bagpicker_import_variation($product_id, $variation_data, $data['configuration_source'] ?? '');
 				$report['variations']++;
 			}
 			if ($must_be_variable) {
@@ -353,12 +386,33 @@ function bagpicker_import_validate_products($products) {
 				return new WP_Error('bagpicker_import_set_invalid', 'Järnsetet kunde inte godkännas av BagPickers metadata-validering: ' . $sku);
 			}
 		}
+		$axes = array_column(array_filter($data['attributes'], static fn($attribute) => !empty($attribute['variation'])), 'values', 'slug');
+		$verified = !empty($data['configuration_source']);
+		if ($verified && (!isset($axes['handedness']) || !$data['variations'] || !bagpicker_valid_source_url($data['configuration_source']))) {
+			return new WP_Error('bagpicker_import_configuration_invalid', 'Verifierad fattning och en konfigurationskälla krävs för ' . $sku . '.');
+		}
+		$seen_combinations = array();
 		foreach ($data['variations'] as $variation) {
 			$variation_sku = (string) ($variation['sku'] ?? '');
 			if ($variation_sku === '' || isset($seen_skus[$variation_sku])) {
 				return new WP_Error('bagpicker_import_variation_sku_invalid', 'Variations-SKU saknas eller är duplicerad för ' . $sku . '.');
 			}
 			$seen_skus[$variation_sku] = true;
+			$attributes = $variation['attributes'];
+			foreach ($axes as $slug => $values) {
+				if (!in_array($attributes[$slug] ?? null, $values, true)) {
+					return new WP_Error('bagpicker_import_attribute_invalid', 'Variationen saknar ett tillåtet värde för ' . $slug . ': ' . $variation_sku);
+				}
+			}
+			ksort($attributes);
+			$combination = wp_json_encode($attributes);
+			if (array_diff_key($attributes, $axes) || isset($seen_combinations[$combination])) {
+				return new WP_Error('bagpicker_import_combination_invalid', 'Variationen har oväntade attribut eller duplicerar en kombination: ' . $variation_sku);
+			}
+			$seen_combinations[$combination] = true;
+			if (!empty($variation['bagpicker_set_clubs']) && is_wp_error(bagpicker_validate_set_clubs($variation['bagpicker_set_clubs']))) {
+				return new WP_Error('bagpicker_import_set_invalid', 'Ogiltigt setinnehåll i ' . $variation_sku . '.');
+			}
 		}
 	}
 	return true;
@@ -432,19 +486,43 @@ function bagpicker_import_product_metadata($product, $metadata) {
 	}
 }
 
-function bagpicker_import_variation($parent_id, $parent_data, $data) {
+function bagpicker_import_check_existing_variations($product, $data) {
+	$skus = array_column($data['variations'], 'sku');
+	if ($product instanceof WC_Product_Variable) {
+		foreach ($product->get_children() as $id) {
+			$child = wc_get_product($id);
+			if ($child && !in_array($child->get_sku(), $skus, true)) {
+				throw new RuntimeException('Produkten har en variant utanför importen. Granska den före ändring av variantattribut.');
+			}
+		}
+	}
+	foreach ($skus as $sku) {
+		$id = wc_get_product_id_by_sku($sku);
+		$child = $id ? wc_get_product($id) : false;
+		if ($child && (!$child->is_type('variation') || !$product || $child->get_parent_id() !== $product->get_id())) {
+			throw new RuntimeException('Variantens SKU används av en annan produkt: ' . $sku);
+		}
+	}
+}
+
+function bagpicker_import_variation($parent_id, $data, $configuration_source = '', $preserve_inventory = false) {
 	$existing_id = wc_get_product_id_by_sku($data['sku']);
 	$variation = $existing_id ? wc_get_product($existing_id) : false;
-	if (!$variation instanceof WC_Product_Variation) {
+	if ($variation && (!$variation->is_type('variation') || $variation->get_parent_id() !== $parent_id)) {
+		throw new RuntimeException('Variantens SKU används av en annan produkt: ' . $data['sku']);
+	}
+	if (!$variation) {
 		$variation = new WC_Product_Variation();
 	}
 	$variation->set_parent_id($parent_id);
-	$variation->set_status('publish');
 	$variation->set_sku($data['sku']);
-	$variation->set_regular_price(number_format((int) $data['regular_price'], 2, '.', ''));
-	$variation->set_manage_stock(true);
-	$variation->set_stock_quantity((int) $data['stock_quantity']);
-	$variation->set_stock_status((int) $data['stock_quantity'] > 0 ? 'instock' : 'outofstock');
+	if (!$existing_id || !$preserve_inventory) {
+		$variation->set_status('publish');
+		$variation->set_regular_price(number_format((int) $data['regular_price'], 2, '.', ''));
+		$variation->set_manage_stock(true);
+		$variation->set_stock_quantity((int) $data['stock_quantity']);
+		$variation->set_stock_status((int) $data['stock_quantity'] > 0 ? 'instock' : 'outofstock');
+	}
 	$attributes = array();
 	foreach ($data['attributes'] as $attribute_slug => $value) {
 		$taxonomy = wc_attribute_taxonomy_name($attribute_slug);
@@ -455,6 +533,12 @@ function bagpicker_import_variation($parent_id, $parent_data, $data) {
 		$attributes[$taxonomy] = $term->slug;
 	}
 	$variation->set_attributes($attributes);
+	if ($configuration_source) {
+		$variation->update_meta_data('_bagpicker_source_url', $configuration_source);
+	}
+	if (!empty($data['club_number'])) {
+		$variation->update_meta_data('_bagpicker_club_number', sanitize_text_field($data['club_number']));
+	}
 	if (!empty($data['bagpicker_set_clubs'])) {
 		$clubs = bagpicker_validate_set_clubs($data['bagpicker_set_clubs']);
 		if (is_wp_error($clubs)) {

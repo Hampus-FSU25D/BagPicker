@@ -5,7 +5,8 @@
   "product_count": 196,
   "source_candidate_count": 181,
   "supplemental_bag_count": 15,
-  "currency": "SEK",  "pricing_policy": {
+  "currency": "SEK",
+  "pricing_policy": {
     "kind": "simulated",
     "basis": "Category-specific multipliers applied to source MSRP positioning where present; no source MSRP is presented as a Swedish retail price.",
     "age_adjustment": "13 percent per model year before 2026, with a 40 percent floor.",
@@ -153,7 +154,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "neutral"
@@ -267,7 +268,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "low_spin"
@@ -381,7 +382,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "allround_forgiving"
@@ -495,7 +496,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "neutral"
@@ -608,7 +609,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "neutral"
@@ -722,7 +723,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "draw_bias"
@@ -836,7 +837,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "neutral"
@@ -949,7 +950,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "low_spin"
@@ -1063,7 +1064,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "low_spin"
@@ -1176,7 +1177,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "allround_forgiving"
@@ -1291,7 +1292,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "neutral"
@@ -1405,7 +1406,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "draw_bias"
@@ -1519,7 +1520,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "low_spin"
@@ -1632,7 +1633,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "neutral"
@@ -1745,7 +1746,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "low_spin"
@@ -1859,7 +1860,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "allround_forgiving"
@@ -1973,7 +1974,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "draw_bias"
@@ -2087,7 +2088,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "neutral"
@@ -2201,7 +2202,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "allround_forgiving"
@@ -2320,7 +2321,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "low_spin"
@@ -2435,7 +2436,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
@@ -2547,7 +2548,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "allround_forgiving"
@@ -2660,7 +2661,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "neutral"
@@ -2773,7 +2774,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "low_spin"
@@ -2886,7 +2887,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "allround_forgiving"
@@ -2999,7 +3000,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "low_spin"
@@ -3112,7 +3113,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "draw_bias"
@@ -3202,27 +3203,49 @@
             "Höger",
             "Vänster"
           ],
-          "variation": false
+          "variation": true
         }
       ],
       "variations": [
         {
           "sku": "BP-PING-G430-MAX-DRV-LOFT-9",
-          "label": "9°",
+          "label": "9° / Höger",
           "attributes": {
-            "loft": "9"
+            "loft": "9",
+            "handedness": "Höger"
           },
           "regular_price": 3499,
           "stock_quantity": 21
         },
         {
-          "sku": "BP-PING-G430-MAX-DRV-LOFT-12",
-          "label": "12°",
+          "sku": "BP-PING-G430-MAX-DRV-LOFT-9-LH",
+          "label": "9° / Vänster",
           "attributes": {
-            "loft": "12"
+            "loft": "9",
+            "handedness": "Vänster"
+          },
+          "regular_price": 3499,
+          "stock_quantity": 10
+        },
+        {
+          "sku": "BP-PING-G430-MAX-DRV-LOFT-12",
+          "label": "12° / Höger",
+          "attributes": {
+            "loft": "12",
+            "handedness": "Höger"
           },
           "regular_price": 3499,
           "stock_quantity": 15
+        },
+        {
+          "sku": "BP-PING-G430-MAX-DRV-LOFT-12-LH",
+          "label": "12° / Vänster",
+          "attributes": {
+            "loft": "12",
+            "handedness": "Vänster"
+          },
+          "regular_price": 3499,
+          "stock_quantity": 7
         }
       ],
       "bagpicker_metadata": {
@@ -3278,7 +3301,8 @@
         "source_license": "CC BY-SA 4.0",
         "field_level_citations_in_snapshot": false
       },
-      "demo_only": true
+      "demo_only": true,
+      "configuration_source": "https://eu.ping.com/en-gb/golf-clubs/drivers/g430-max-driver"
     },
     {
       "candidate_id": "ping-g430-lst",
@@ -3339,7 +3363,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "low_spin"
@@ -3431,7 +3455,7 @@
       ],
       "variations": [],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "draw_bias"
@@ -3543,7 +3567,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "allround_forgiving"
@@ -3656,7 +3680,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "neutral"
@@ -3770,7 +3794,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
@@ -3881,7 +3905,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "neutral"
@@ -3994,7 +4018,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "low_spin"
@@ -4107,7 +4131,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "allround_forgiving"
@@ -4221,7 +4245,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "neutral"
@@ -4332,7 +4356,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "low_spin"
@@ -4444,7 +4468,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "allround_forgiving"
@@ -4556,7 +4580,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "low_spin"
@@ -4667,7 +4691,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "neutral"
@@ -4780,7 +4804,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "neutral"
@@ -4892,7 +4916,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "neutral"
@@ -5004,7 +5028,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "neutral"
@@ -5116,7 +5140,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "neutral"
@@ -5230,7 +5254,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "allround_forgiving"
@@ -5345,7 +5369,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "low_spin"
@@ -5456,7 +5480,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "neutral"
@@ -5570,7 +5594,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "allround_forgiving"
@@ -5684,7 +5708,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "low_spin"
@@ -5796,7 +5820,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "allround_forgiving"
@@ -5910,7 +5934,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "draw_bias"
@@ -6023,7 +6047,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "low_spin"
@@ -6134,7 +6158,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "neutral"
@@ -6248,7 +6272,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "allround_forgiving"
@@ -6362,7 +6386,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "neutral"
@@ -6475,7 +6499,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "neutral"
@@ -6588,7 +6612,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "low_spin"
@@ -6699,7 +6723,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "neutral"
@@ -6813,7 +6837,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "allround_forgiving"
@@ -6928,7 +6952,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "neutral"
@@ -7043,7 +7067,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "low_spin"
@@ -7132,27 +7156,62 @@
             "Höger",
             "Vänster"
           ],
+          "variation": true
+        },
+        {
+          "slug": "club-number",
+          "name": "Klubbnummer",
+          "values": [
+            "3W",
+            "9W"
+          ],
           "variation": false
         }
       ],
       "variations": [
         {
           "sku": "BP-PING-G430-MAX-FAIRWAY-FW-LOFT-15",
-          "label": "15°",
+          "label": "15° / Höger",
           "attributes": {
-            "loft": "15"
+            "loft": "15",
+            "handedness": "Höger"
           },
           "regular_price": 1999,
-          "stock_quantity": 12
+          "stock_quantity": 12,
+          "club_number": "3W"
+        },
+        {
+          "sku": "BP-PING-G430-MAX-FAIRWAY-FW-LOFT-15-LH",
+          "label": "15° / Vänster",
+          "attributes": {
+            "loft": "15",
+            "handedness": "Vänster"
+          },
+          "regular_price": 1999,
+          "stock_quantity": 6,
+          "club_number": "3W"
         },
         {
           "sku": "BP-PING-G430-MAX-FAIRWAY-FW-LOFT-24",
-          "label": "24°",
+          "label": "24° / Höger",
           "attributes": {
-            "loft": "24"
+            "loft": "24",
+            "handedness": "Höger"
           },
           "regular_price": 1999,
-          "stock_quantity": 18
+          "stock_quantity": 18,
+          "club_number": "9W"
+        },
+        {
+          "sku": "BP-PING-G430-MAX-FAIRWAY-FW-LOFT-24-LH",
+          "label": "24° / Vänster",
+          "attributes": {
+            "loft": "24",
+            "handedness": "Vänster"
+          },
+          "regular_price": 1999,
+          "stock_quantity": 9,
+          "club_number": "9W"
         }
       ],
       "bagpicker_metadata": {
@@ -7209,7 +7268,8 @@
         "source_license": "CC BY-SA 4.0",
         "field_level_citations_in_snapshot": false
       },
-      "demo_only": true
+      "demo_only": true,
+      "configuration_source": "https://ping.com/en-us/golf-clubs/fairways/g430-max-fairway"
     },
     {
       "candidate_id": "ping-g430-lst-fairway",
@@ -7250,7 +7310,7 @@
       ],
       "variations": [],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "low_spin"
@@ -7361,7 +7421,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "neutral"
@@ -7475,7 +7535,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "low_spin"
@@ -7589,7 +7649,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "neutral"
@@ -7702,7 +7762,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "neutral"
@@ -7814,7 +7874,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "allround_forgiving"
@@ -7926,7 +7986,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "neutral"
@@ -8038,7 +8098,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "neutral"
@@ -8150,7 +8210,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "allround_forgiving"
@@ -8264,7 +8324,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "neutral"
@@ -8378,7 +8438,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "neutral"
@@ -8491,7 +8551,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "neutral"
@@ -8603,7 +8663,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "low_spin"
@@ -8714,7 +8774,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
@@ -8824,7 +8884,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
@@ -8936,7 +8996,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "draw_bias"
@@ -9049,7 +9109,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "allround_forgiving"
@@ -9163,7 +9223,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "neutral"
@@ -9278,7 +9338,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "allround_forgiving"
@@ -9393,7 +9453,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "neutral"
@@ -9507,7 +9567,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "neutral"
@@ -9586,6 +9646,7 @@
           "name": "Loft",
           "values": [
             "17",
+            "22",
             "34"
           ],
           "variation": true
@@ -9597,27 +9658,85 @@
             "Höger",
             "Vänster"
           ],
+          "variation": true
+        },
+        {
+          "slug": "club-number",
+          "name": "Klubbnummer",
+          "values": [
+            "2H",
+            "4H",
+            "7H"
+          ],
           "variation": false
         }
       ],
       "variations": [
         {
           "sku": "BP-PING-G430-HYBRID-HYB-LOFT-17",
-          "label": "17°",
+          "label": "17° / Höger",
           "attributes": {
-            "loft": "17"
+            "loft": "17",
+            "handedness": "Höger"
           },
           "regular_price": 1499,
-          "stock_quantity": 9
+          "stock_quantity": 9,
+          "club_number": "2H"
+        },
+        {
+          "sku": "BP-PING-G430-HYBRID-HYB-LOFT-17-LH",
+          "label": "17° / Vänster",
+          "attributes": {
+            "loft": "17",
+            "handedness": "Vänster"
+          },
+          "regular_price": 1499,
+          "stock_quantity": 4,
+          "club_number": "2H"
+        },
+        {
+          "sku": "BP-PING-G430-HYBRID-HYB-LOFT-22",
+          "label": "22° / Höger",
+          "attributes": {
+            "loft": "22",
+            "handedness": "Höger"
+          },
+          "regular_price": 1499,
+          "stock_quantity": 12,
+          "club_number": "4H"
+        },
+        {
+          "sku": "BP-PING-G430-HYBRID-HYB-LOFT-22-LH",
+          "label": "22° / Vänster",
+          "attributes": {
+            "loft": "22",
+            "handedness": "Vänster"
+          },
+          "regular_price": 1499,
+          "stock_quantity": 6,
+          "club_number": "4H"
         },
         {
           "sku": "BP-PING-G430-HYBRID-HYB-LOFT-34",
-          "label": "34°",
+          "label": "34° / Höger",
           "attributes": {
-            "loft": "34"
+            "loft": "34",
+            "handedness": "Höger"
           },
           "regular_price": 1499,
-          "stock_quantity": 22
+          "stock_quantity": 22,
+          "club_number": "7H"
+        },
+        {
+          "sku": "BP-PING-G430-HYBRID-HYB-LOFT-34-LH",
+          "label": "34° / Vänster",
+          "attributes": {
+            "loft": "34",
+            "handedness": "Vänster"
+          },
+          "regular_price": 1499,
+          "stock_quantity": 11,
+          "club_number": "7H"
         }
       ],
       "bagpicker_metadata": {
@@ -9676,7 +9795,8 @@
         "source_license": "CC BY-SA 4.0",
         "field_level_citations_in_snapshot": false
       },
-      "demo_only": true
+      "demo_only": true,
+      "configuration_source": "https://ping.com/en-us/golf-clubs/hybrids/g430-hybrid"
     },
     {
       "candidate_id": "titleist-tsr2-hybrid",
@@ -9737,7 +9857,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "neutral"
@@ -9850,7 +9970,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "low_spin"
@@ -9964,7 +10084,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "neutral"
@@ -10079,7 +10199,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "neutral"
@@ -10192,7 +10312,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "neutral"
@@ -10361,7 +10481,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": "players_distance",
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [
@@ -10628,7 +10748,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": "players",
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [
@@ -10869,7 +10989,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": "players",
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [
@@ -11115,7 +11235,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": "players",
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [
@@ -11365,7 +11485,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": "players_distance",
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [
@@ -11606,7 +11726,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": "players",
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [
@@ -11878,7 +11998,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": "gi",
         "_bagpicker_head_profile": [
           "allround_forgiving"
@@ -12142,7 +12262,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": "players",
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [
@@ -12396,7 +12516,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": "players",
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [
@@ -12637,7 +12757,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": "gi",
         "_bagpicker_head_profile": [
           "allround_forgiving"
@@ -12888,7 +13008,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": "players",
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [
@@ -13140,7 +13260,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": "gi",
         "_bagpicker_head_profile": [
           "allround_forgiving"
@@ -13377,7 +13497,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": "sgi",
         "_bagpicker_head_profile": [
           "allround_forgiving"
@@ -13617,7 +13737,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": "players",
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [
@@ -13868,7 +13988,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": "gi",
         "_bagpicker_head_profile": [
           "allround_forgiving"
@@ -14116,7 +14236,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": "players",
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [
@@ -14383,7 +14503,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": "players",
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [
@@ -14625,7 +14745,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": "players_distance",
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [
@@ -14891,7 +15011,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": "players",
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [
@@ -15146,7 +15266,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": "players",
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [
@@ -15404,7 +15524,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": "gi",
         "_bagpicker_head_profile": [
           "allround_forgiving"
@@ -15646,7 +15766,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": "sgi",
         "_bagpicker_head_profile": [
           "allround_forgiving"
@@ -15886,7 +16006,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": "players",
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [
@@ -16137,7 +16257,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": "players",
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [
@@ -16389,7 +16509,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": "players_distance",
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [
@@ -16665,7 +16785,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": "players_distance",
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [
@@ -16907,7 +17027,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": "players",
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [
@@ -17077,30 +17197,67 @@
             "Höger",
             "Vänster"
           ],
-          "variation": false
+          "variation": true
         }
       ],
       "variations": [
         {
           "sku": "BP-SRIXON-ZX4-MK-II-IRN-SET-5-PW",
-          "label": "5–PW (6 klubbor)",
+          "label": "5–PW (6 klubbor) / Höger",
           "attributes": {
-            "club-number": "5-PW"
+            "club-number": "5-PW",
+            "handedness": "Höger"
           },
           "regular_price": 3999,
           "stock_quantity": 10,
           "bagpicker_set_clubs": [
             {
               "club": "5",
-              "loft": 22
+              "loft": 23
             },
             {
               "club": "6",
-              "loft": 25
+              "loft": 25.5
             },
             {
               "club": "7",
-              "loft": 28
+              "loft": 28.5
+            },
+            {
+              "club": "8",
+              "loft": 33
+            },
+            {
+              "club": "9",
+              "loft": 38
+            },
+            {
+              "club": "PW",
+              "loft": 43
+            }
+          ]
+        },
+        {
+          "sku": "BP-SRIXON-ZX4-MK-II-IRN-SET-5-PW-LH",
+          "label": "5–PW (6 klubbor) / Vänster",
+          "attributes": {
+            "club-number": "5-PW",
+            "handedness": "Vänster"
+          },
+          "regular_price": 3999,
+          "stock_quantity": 5,
+          "bagpicker_set_clubs": [
+            {
+              "club": "5",
+              "loft": 23
+            },
+            {
+              "club": "6",
+              "loft": 25.5
+            },
+            {
+              "club": "7",
+              "loft": 28.5
             },
             {
               "club": "8",
@@ -17118,20 +17275,53 @@
         },
         {
           "sku": "BP-SRIXON-ZX4-MK-II-IRN-SET-6-PW",
-          "label": "6–PW (5 klubbor)",
+          "label": "6–PW (5 klubbor) / Höger",
           "attributes": {
-            "club-number": "6-PW"
+            "club-number": "6-PW",
+            "handedness": "Höger"
           },
           "regular_price": 3499,
           "stock_quantity": 17,
           "bagpicker_set_clubs": [
             {
               "club": "6",
-              "loft": 25
+              "loft": 25.5
             },
             {
               "club": "7",
-              "loft": 28
+              "loft": 28.5
+            },
+            {
+              "club": "8",
+              "loft": 33
+            },
+            {
+              "club": "9",
+              "loft": 38
+            },
+            {
+              "club": "PW",
+              "loft": 43
+            }
+          ]
+        },
+        {
+          "sku": "BP-SRIXON-ZX4-MK-II-IRN-SET-6-PW-LH",
+          "label": "6–PW (5 klubbor) / Vänster",
+          "attributes": {
+            "club-number": "6-PW",
+            "handedness": "Vänster"
+          },
+          "regular_price": 3499,
+          "stock_quantity": 8,
+          "bagpicker_set_clubs": [
+            {
+              "club": "6",
+              "loft": 25.5
+            },
+            {
+              "club": "7",
+              "loft": 28.5
             },
             {
               "club": "8",
@@ -17157,15 +17347,15 @@
         "_bagpicker_set_clubs": [
           {
             "club": "5",
-            "loft": 22
+            "loft": 23
           },
           {
             "club": "6",
-            "loft": 25
+            "loft": 25.5
           },
           {
             "club": "7",
-            "loft": 28
+            "loft": 28.5
           },
           {
             "club": "8",
@@ -17277,7 +17467,8 @@
         "source_license": "CC BY-SA 4.0",
         "field_level_citations_in_snapshot": false
       },
-      "demo_only": true
+      "demo_only": true,
+      "configuration_source": "https://us.dunlopsports.com/srixon/clubs/irons/zx4-mk-ii-irons/ZX4MKIIIRN.html"
     },
     {
       "candidate_id": "cobra-king-tour-2024",
@@ -17394,7 +17585,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": "players",
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [
@@ -17628,7 +17819,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": "gi",
         "_bagpicker_head_profile": [
           "allround_forgiving"
@@ -17872,7 +18063,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": "players",
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [
@@ -18122,7 +18313,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": "players_distance",
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [
@@ -18371,7 +18562,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": "players",
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [
@@ -18530,73 +18721,143 @@
             "Höger",
             "Vänster"
           ],
-          "variation": false
+          "variation": true
         }
       ],
       "variations": [
         {
           "sku": "BP-CLEVELAND-HALO-XL-FULL-FACE-IRN-SET-5-PW",
-          "label": "5–PW (6 klubbor)",
+          "label": "5–PW (6 klubbor) / Höger",
           "attributes": {
-            "club-number": "5-PW"
+            "club-number": "5-PW",
+            "handedness": "Höger"
           },
           "regular_price": 3999,
           "stock_quantity": 5,
           "bagpicker_set_clubs": [
             {
               "club": "5",
-              "loft": 21
+              "loft": 23
             },
             {
               "club": "6",
-              "loft": 24
+              "loft": 26
             },
             {
               "club": "7",
-              "loft": 27
+              "loft": 29
             },
             {
               "club": "8",
-              "loft": 32
+              "loft": 33
             },
             {
               "club": "9",
-              "loft": 37
+              "loft": 38
             },
             {
               "club": "PW",
-              "loft": 42
+              "loft": 43
+            }
+          ]
+        },
+        {
+          "sku": "BP-CLEVELAND-HALO-XL-FULL-FACE-IRN-SET-5-PW-LH",
+          "label": "5–PW (6 klubbor) / Vänster",
+          "attributes": {
+            "club-number": "5-PW",
+            "handedness": "Vänster"
+          },
+          "regular_price": 3999,
+          "stock_quantity": 2,
+          "bagpicker_set_clubs": [
+            {
+              "club": "5",
+              "loft": 23
+            },
+            {
+              "club": "6",
+              "loft": 26
+            },
+            {
+              "club": "7",
+              "loft": 29
+            },
+            {
+              "club": "8",
+              "loft": 33
+            },
+            {
+              "club": "9",
+              "loft": 38
+            },
+            {
+              "club": "PW",
+              "loft": 43
             }
           ]
         },
         {
           "sku": "BP-CLEVELAND-HALO-XL-FULL-FACE-IRN-SET-6-PW",
-          "label": "6–PW (5 klubbor)",
+          "label": "6–PW (5 klubbor) / Höger",
           "attributes": {
-            "club-number": "6-PW"
+            "club-number": "6-PW",
+            "handedness": "Höger"
           },
           "regular_price": 3499,
           "stock_quantity": 7,
           "bagpicker_set_clubs": [
             {
               "club": "6",
-              "loft": 24
+              "loft": 26
             },
             {
               "club": "7",
-              "loft": 27
+              "loft": 29
             },
             {
               "club": "8",
-              "loft": 32
+              "loft": 33
             },
             {
               "club": "9",
-              "loft": 37
+              "loft": 38
             },
             {
               "club": "PW",
-              "loft": 42
+              "loft": 43
+            }
+          ]
+        },
+        {
+          "sku": "BP-CLEVELAND-HALO-XL-FULL-FACE-IRN-SET-6-PW-LH",
+          "label": "6–PW (5 klubbor) / Vänster",
+          "attributes": {
+            "club-number": "6-PW",
+            "handedness": "Vänster"
+          },
+          "regular_price": 3499,
+          "stock_quantity": 3,
+          "bagpicker_set_clubs": [
+            {
+              "club": "6",
+              "loft": 26
+            },
+            {
+              "club": "7",
+              "loft": 29
+            },
+            {
+              "club": "8",
+              "loft": 33
+            },
+            {
+              "club": "9",
+              "loft": 38
+            },
+            {
+              "club": "PW",
+              "loft": 43
             }
           ]
         }
@@ -18610,27 +18871,27 @@
         "_bagpicker_set_clubs": [
           {
             "club": "5",
-            "loft": 21
+            "loft": 23
           },
           {
             "club": "6",
-            "loft": 24
+            "loft": 26
           },
           {
             "club": "7",
-            "loft": 27
+            "loft": 29
           },
           {
             "club": "8",
-            "loft": 32
+            "loft": 33
           },
           {
             "club": "9",
-            "loft": 37
+            "loft": 38
           },
           {
             "club": "PW",
-            "loft": 42
+            "loft": 43
           }
         ],
         "_bagpicker_source_url": "https://github.com/golferx/golf-equipment-database/blob/aa29809272b02ba7688153960347fd0e5d744a38/data/iron-sets.json",
@@ -18725,7 +18986,8 @@
         "source_license": "CC BY-SA 4.0",
         "field_level_citations_in_snapshot": false
       },
-      "demo_only": true
+      "demo_only": true,
+      "configuration_source": "https://us.dunlopsports.com/halo-xl-full-face-irons/HXLFF.html"
     },
     {
       "candidate_id": "honma-tw757-vx-2023",
@@ -18806,7 +19068,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": "players_distance",
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [
@@ -18969,15 +19231,16 @@
             "Höger",
             "Vänster"
           ],
-          "variation": false
+          "variation": true
         }
       ],
       "variations": [
         {
           "sku": "BP-TAYLORMADE-P790-2021-IRN-SET-5-PW",
-          "label": "5–PW (6 klubbor)",
+          "label": "5–PW (6 klubbor) / Höger",
           "attributes": {
-            "club-number": "5-PW"
+            "club-number": "5-PW",
+            "handedness": "Höger"
           },
           "regular_price": 3499,
           "stock_quantity": 17,
@@ -19009,13 +19272,90 @@
           ]
         },
         {
-          "sku": "BP-TAYLORMADE-P790-2021-IRN-SET-4-PW",
-          "label": "4–PW (7 klubbor)",
+          "sku": "BP-TAYLORMADE-P790-2021-IRN-SET-5-PW-LH",
+          "label": "5–PW (6 klubbor) / Vänster",
           "attributes": {
-            "club-number": "4-PW"
+            "club-number": "5-PW",
+            "handedness": "Vänster"
+          },
+          "regular_price": 3499,
+          "stock_quantity": 8,
+          "bagpicker_set_clubs": [
+            {
+              "club": "5",
+              "loft": 23.5
+            },
+            {
+              "club": "6",
+              "loft": 26.5
+            },
+            {
+              "club": "7",
+              "loft": 30.5
+            },
+            {
+              "club": "8",
+              "loft": 35
+            },
+            {
+              "club": "9",
+              "loft": 40
+            },
+            {
+              "club": "PW",
+              "loft": 45
+            }
+          ]
+        },
+        {
+          "sku": "BP-TAYLORMADE-P790-2021-IRN-SET-4-PW",
+          "label": "4–PW (7 klubbor) / Höger",
+          "attributes": {
+            "club-number": "4-PW",
+            "handedness": "Höger"
           },
           "regular_price": 3999,
           "stock_quantity": 20,
+          "bagpicker_set_clubs": [
+            {
+              "club": "4",
+              "loft": 21
+            },
+            {
+              "club": "5",
+              "loft": 23.5
+            },
+            {
+              "club": "6",
+              "loft": 26.5
+            },
+            {
+              "club": "7",
+              "loft": 30.5
+            },
+            {
+              "club": "8",
+              "loft": 35
+            },
+            {
+              "club": "9",
+              "loft": 40
+            },
+            {
+              "club": "PW",
+              "loft": 45
+            }
+          ]
+        },
+        {
+          "sku": "BP-TAYLORMADE-P790-2021-IRN-SET-4-PW-LH",
+          "label": "4–PW (7 klubbor) / Vänster",
+          "attributes": {
+            "club-number": "4-PW",
+            "handedness": "Vänster"
+          },
+          "regular_price": 3999,
+          "stock_quantity": 10,
           "bagpicker_set_clubs": [
             {
               "club": "4",
@@ -19188,7 +19528,8 @@
         "source_license": "CC BY-SA 4.0",
         "field_level_citations_in_snapshot": false
       },
-      "demo_only": true
+      "demo_only": true,
+      "configuration_source": "https://www.taylormadegolf.com/2021-P790-Irons/DW-TA228.html?lang=en_US"
     },
     {
       "candidate_id": "titleist-t100-2021",
@@ -19305,7 +19646,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": "players",
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [
@@ -19560,7 +19901,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": "gi",
         "_bagpicker_head_profile": [
           "allround_forgiving"
@@ -19809,7 +20150,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": "players_distance",
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [
@@ -20064,7 +20405,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": "players_distance",
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [
@@ -20263,7 +20604,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
@@ -20603,7 +20944,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
@@ -20835,7 +21176,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
@@ -20997,7 +21338,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
@@ -21250,7 +21591,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
@@ -21507,7 +21848,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
@@ -21763,7 +22104,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
@@ -22029,7 +22370,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
@@ -22182,6 +22523,13 @@
           "name": "Loft",
           "values": [
             "46",
+            "48",
+            "50",
+            "52",
+            "54",
+            "56",
+            "58",
+            "60",
             "62"
           ],
           "variation": true
@@ -22193,27 +22541,189 @@
             "Höger",
             "Vänster"
           ],
-          "variation": false
+          "variation": true
         }
       ],
       "variations": [
         {
           "sku": "BP-TITLEIST-VOKEY-SM9-WED-LOFT-46",
-          "label": "46°",
+          "label": "46° / Höger",
           "attributes": {
-            "loft": "46"
+            "loft": "46",
+            "handedness": "Höger"
           },
           "regular_price": 699,
           "stock_quantity": 17
         },
         {
-          "sku": "BP-TITLEIST-VOKEY-SM9-WED-LOFT-62",
-          "label": "62°",
+          "sku": "BP-TITLEIST-VOKEY-SM9-WED-LOFT-46-LH",
+          "label": "46° / Vänster",
           "attributes": {
-            "loft": "62"
+            "loft": "46",
+            "handedness": "Vänster"
+          },
+          "regular_price": 699,
+          "stock_quantity": 8
+        },
+        {
+          "sku": "BP-TITLEIST-VOKEY-SM9-WED-LOFT-48",
+          "label": "48° / Höger",
+          "attributes": {
+            "loft": "48",
+            "handedness": "Höger"
+          },
+          "regular_price": 699,
+          "stock_quantity": 12
+        },
+        {
+          "sku": "BP-TITLEIST-VOKEY-SM9-WED-LOFT-48-LH",
+          "label": "48° / Vänster",
+          "attributes": {
+            "loft": "48",
+            "handedness": "Vänster"
+          },
+          "regular_price": 699,
+          "stock_quantity": 6
+        },
+        {
+          "sku": "BP-TITLEIST-VOKEY-SM9-WED-LOFT-50",
+          "label": "50° / Höger",
+          "attributes": {
+            "loft": "50",
+            "handedness": "Höger"
+          },
+          "regular_price": 699,
+          "stock_quantity": 12
+        },
+        {
+          "sku": "BP-TITLEIST-VOKEY-SM9-WED-LOFT-50-LH",
+          "label": "50° / Vänster",
+          "attributes": {
+            "loft": "50",
+            "handedness": "Vänster"
+          },
+          "regular_price": 699,
+          "stock_quantity": 6
+        },
+        {
+          "sku": "BP-TITLEIST-VOKEY-SM9-WED-LOFT-52",
+          "label": "52° / Höger",
+          "attributes": {
+            "loft": "52",
+            "handedness": "Höger"
+          },
+          "regular_price": 699,
+          "stock_quantity": 12
+        },
+        {
+          "sku": "BP-TITLEIST-VOKEY-SM9-WED-LOFT-52-LH",
+          "label": "52° / Vänster",
+          "attributes": {
+            "loft": "52",
+            "handedness": "Vänster"
+          },
+          "regular_price": 699,
+          "stock_quantity": 6
+        },
+        {
+          "sku": "BP-TITLEIST-VOKEY-SM9-WED-LOFT-54",
+          "label": "54° / Höger",
+          "attributes": {
+            "loft": "54",
+            "handedness": "Höger"
+          },
+          "regular_price": 699,
+          "stock_quantity": 12
+        },
+        {
+          "sku": "BP-TITLEIST-VOKEY-SM9-WED-LOFT-54-LH",
+          "label": "54° / Vänster",
+          "attributes": {
+            "loft": "54",
+            "handedness": "Vänster"
+          },
+          "regular_price": 699,
+          "stock_quantity": 6
+        },
+        {
+          "sku": "BP-TITLEIST-VOKEY-SM9-WED-LOFT-56",
+          "label": "56° / Höger",
+          "attributes": {
+            "loft": "56",
+            "handedness": "Höger"
+          },
+          "regular_price": 699,
+          "stock_quantity": 12
+        },
+        {
+          "sku": "BP-TITLEIST-VOKEY-SM9-WED-LOFT-56-LH",
+          "label": "56° / Vänster",
+          "attributes": {
+            "loft": "56",
+            "handedness": "Vänster"
+          },
+          "regular_price": 699,
+          "stock_quantity": 6
+        },
+        {
+          "sku": "BP-TITLEIST-VOKEY-SM9-WED-LOFT-58",
+          "label": "58° / Höger",
+          "attributes": {
+            "loft": "58",
+            "handedness": "Höger"
+          },
+          "regular_price": 699,
+          "stock_quantity": 12
+        },
+        {
+          "sku": "BP-TITLEIST-VOKEY-SM9-WED-LOFT-58-LH",
+          "label": "58° / Vänster",
+          "attributes": {
+            "loft": "58",
+            "handedness": "Vänster"
+          },
+          "regular_price": 699,
+          "stock_quantity": 6
+        },
+        {
+          "sku": "BP-TITLEIST-VOKEY-SM9-WED-LOFT-60",
+          "label": "60° / Höger",
+          "attributes": {
+            "loft": "60",
+            "handedness": "Höger"
+          },
+          "regular_price": 699,
+          "stock_quantity": 12
+        },
+        {
+          "sku": "BP-TITLEIST-VOKEY-SM9-WED-LOFT-60-LH",
+          "label": "60° / Vänster",
+          "attributes": {
+            "loft": "60",
+            "handedness": "Vänster"
+          },
+          "regular_price": 699,
+          "stock_quantity": 6
+        },
+        {
+          "sku": "BP-TITLEIST-VOKEY-SM9-WED-LOFT-62",
+          "label": "62° / Höger",
+          "attributes": {
+            "loft": "62",
+            "handedness": "Höger"
           },
           "regular_price": 699,
           "stock_quantity": 18
+        },
+        {
+          "sku": "BP-TITLEIST-VOKEY-SM9-WED-LOFT-62-LH",
+          "label": "62° / Vänster",
+          "attributes": {
+            "loft": "62",
+            "handedness": "Vänster"
+          },
+          "regular_price": 699,
+          "stock_quantity": 9
         }
       ],
       "bagpicker_metadata": {
@@ -22506,7 +23016,8 @@
         "source_license": "CC BY-SA 4.0",
         "field_level_citations_in_snapshot": false
       },
-      "demo_only": true
+      "demo_only": true,
+      "configuration_source": "https://www.titleist.com/golf-clubs/wedges/sm9"
     },
     {
       "candidate_id": "taylormade-mg3",
@@ -22567,7 +23078,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
@@ -22803,7 +23314,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
@@ -23013,7 +23524,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
@@ -23183,7 +23694,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
@@ -23362,7 +23873,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
@@ -23601,7 +24112,7 @@
       ],
       "variations": [],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
@@ -23735,7 +24246,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
@@ -23964,7 +24475,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
@@ -24205,7 +24716,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
@@ -24478,7 +24989,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
@@ -24643,7 +25154,7 @@
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
@@ -24795,7 +25306,7 @@
       ],
       "variations": [],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
@@ -24926,7 +25437,7 @@
       ],
       "variations": [],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
@@ -25058,7 +25569,7 @@
       ],
       "variations": [],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
@@ -25190,7 +25701,7 @@
       ],
       "variations": [],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
@@ -25311,7 +25822,7 @@
       ],
       "variations": [],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
@@ -25428,7 +25939,7 @@
       ],
       "variations": [],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
@@ -25550,7 +26061,7 @@
       ],
       "variations": [],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
@@ -25668,7 +26179,7 @@
       ],
       "variations": [],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
@@ -25801,7 +26312,7 @@
       ],
       "variations": [],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
@@ -25932,7 +26443,7 @@
       ],
       "variations": [],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
@@ -26051,7 +26562,7 @@
       ],
       "variations": [],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
@@ -26187,7 +26698,7 @@
       ],
       "variations": [],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
@@ -26320,7 +26831,7 @@
       ],
       "variations": [],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
@@ -26404,7 +26915,7 @@
     },
     {
       "candidate_id": "odyssey-white-hot-og-7-2023",
-      "type": "simple",
+      "type": "variable",
       "name": "Odyssey White Hot OG #7 (2023) (2023)",
       "brand": "Odyssey",
       "model": "White Hot OG #7 (2023)",
@@ -26416,7 +26927,7 @@
       "sku": "BP-ODYSSEY-WHITE-HOT-OG-7-2023-PUT",
       "regular_price": 1499,
       "currency": "SEK",
-      "stock_quantity": 3,
+      "stock_quantity": null,
       "stock_status": "instock",
       "description_sv": "<p>Odyssey White Hot OG #7 (2023) är en putter för spel på greenen.</p><h3>Produktinformation</h3><ul><li><strong>Huvudform:</strong> mallet</li><li><strong>Konstruktion:</strong> cast-stainless</li><li><strong>Loft:</strong> 3°</li><li><strong>Lie-vinkel:</strong> 70°</li><li><strong>Längder:</strong> 33, 34, 35 tum tum</li><li><strong>Fattning:</strong> Höger, Vänster</li></ul>",
       "short_description_sv": "Putter från Odyssey med mallet-huvud.",
@@ -26444,10 +26955,29 @@
             "Höger",
             "Vänster"
           ],
-          "variation": false
+          "variation": true
         }
       ],
-      "variations": [],
+      "variations": [
+        {
+          "sku": "BP-ODYSSEY-WHITE-HOT-OG-7-2023-PUT-RH",
+          "label": "Höger",
+          "attributes": {
+            "handedness": "Höger"
+          },
+          "regular_price": 1499,
+          "stock_quantity": 3
+        },
+        {
+          "sku": "BP-ODYSSEY-WHITE-HOT-OG-7-2023-PUT-LH",
+          "label": "Vänster",
+          "attributes": {
+            "handedness": "Vänster"
+          },
+          "regular_price": 1499,
+          "stock_quantity": 1
+        }
+      ],
       "bagpicker_metadata": {
         "_bagpicker_enabled": "yes",
         "_bagpicker_iron_type": null,
@@ -26522,7 +27052,8 @@
         "source_license": "CC BY-SA 4.0",
         "field_level_citations_in_snapshot": false
       },
-      "demo_only": true
+      "demo_only": true,
+      "configuration_source": "https://www.callawaygolfpreowned.com/putters/putters-2023-wh-og-seven-db.html"
     },
     {
       "candidate_id": "odyssey-ai-one-jailbird-cruiser-2024",
@@ -26571,7 +27102,7 @@
       ],
       "variations": [],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
@@ -26691,7 +27222,7 @@
       ],
       "variations": [],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
@@ -26812,7 +27343,7 @@
       ],
       "variations": [],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
@@ -26943,7 +27474,7 @@
       ],
       "variations": [],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
@@ -27061,7 +27592,7 @@
       ],
       "variations": [],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
@@ -27183,7 +27714,7 @@
       ],
       "variations": [],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
@@ -27303,7 +27834,7 @@
       ],
       "variations": [],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
@@ -27424,7 +27955,7 @@
       ],
       "variations": [],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
@@ -27556,7 +28087,7 @@
       ],
       "variations": [],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
@@ -27677,7 +28208,7 @@
       ],
       "variations": [],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
@@ -27798,7 +28329,7 @@
       ],
       "variations": [],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
@@ -27917,7 +28448,7 @@
       ],
       "variations": [],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
@@ -28046,7 +28577,7 @@
       ],
       "variations": [],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
@@ -28178,7 +28709,7 @@
       ],
       "variations": [],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
@@ -28315,7 +28846,7 @@
       ],
       "variations": [],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
@@ -28450,7 +28981,7 @@
       ],
       "variations": [],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
@@ -28585,7 +29116,7 @@
       ],
       "variations": [],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "yes",
+        "_bagpicker_enabled": "no",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],

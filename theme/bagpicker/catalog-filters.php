@@ -95,6 +95,10 @@ function bagpicker_catalog_filter_unit($product, $unit, $fields) {
 			$value = $variation[$taxonomy] ?? '';
 			$slugs = $value !== '' && in_array($value, $slugs, true) ? array($value) : array();
 		}
+		if ($key === 'hand' && count($slugs) !== 1) {
+			// A model offered in both hands does not identify this purchase.
+			continue;
+		}
 		$values[$key] = $slugs;
 	}
 	$iron_type = $unit->get_meta('_bagpicker_iron_type') ?: $product->get_meta('_bagpicker_iron_type');

@@ -2,13 +2,15 @@
 
 ## Status
 
-`research-candidates.json` remains the unchanged source/staging dataset. `products.json` is the reusable import dataset: 181 candidate club models plus 15 documented golf bag models, with internal SKU, source-linked specifications, simulated SEK prices and stock, WooCommerce attributes, BagPicker metadata and limited demonstration variations. It contains 196 parent products and 293 variations.
+`research-candidates.json` preserves the source records. `products.json` is the reusable import dataset. It has 196 parent products and 325 variations, with source-linked specifications, WooCommerce attributes and simulated SEK prices, inventory and SKUs.
 
 The store is an educational demonstration. Retailer availability is not required. Prices, stock and purchasing are simulated and must not be presented as verified retailer information. Import products once into each WordPress environment; then use WooCommerce Admin to maintain them. No external product API is needed at runtime.
 
 Pricing uses source MSRP only as relative positioning, applies category-specific multipliers and age reductions, rounds to retail-style amounts, and clamps to the category ranges in `products.json`. Prices are generated demo values, not currency conversions or market observations. Stock is deterministic for reproducibility; most products are in stock and a small subset are out of stock.
 
 Variations use a limited selection of nominal lofts or documented iron positions. SKUs are BagPicker identifiers, not manufacturer part numbers. Iron variations are demo set compositions assembled from documented per-club specifications, not claims about authentic retail packages. Swing speed ranges, carry predictions and fitting estimates are excluded.
+
+The eight club models with a `configuration_source` have explicitly listed handedness combinations. PING provides the G430 loft/club-number tables, Dunlop Sports the Cleveland and Srixon iron tables, TaylorMade the 2021 P790 table, and Callaway the Odyssey White Hot OG Seven handedness table. The [Titleist SM9 specifications](https://www.titleist.com/golf-clubs/wedges/sm9) establish the lofts and the [SM9 handedness table](https://www.2ndswing.com/golf-clubs/wedges/titleist-vokey-sm9-tour-chrome-wedge/right-handed-wedge-flex-steel-35dot0in-d-82649298342) corroborates the combinations. The demo wedge selector uses loft and handedness only. Other club models remain in the shop with recommendation status off until their configurations are verified.
 
 ## Source and license
 
@@ -52,4 +54,6 @@ Attribution is shown below each product image and stored on its Media Library at
 ## Import
 
 `import.php` uses WordPress APIs and WooCommerce CRUD. In Docker, the `catalog/` directory is mounted read-only inside the plugin; run the PHP command in the project README to invoke `bagpicker_import_demo_catalog()` with WordPress bootstrapped. The full importer matches parents and variations by stable SKU, reuses the seven product categories and six global attributes, creates missing attribute/tag terms and applies the image manifest. The image-only function, `bagpicker_update_catalog_images()`, lets the already imported catalog receive image assignments without updating other product fields. Both are idempotent and use WooCommerce CRUD; neither resets nor writes directly to the database.
+
+For an existing demo store, `bagpicker_import_demo_catalog('', true)` applies the verified configurations and recommendation flags without reimporting images, names, descriptions or prices and stock on existing variants. Back up the target database first. Existing matching variant SKUs are reused for the right-handed demo configurations. Left-handed and newly offered configurations have separate SKUs.
 `research-candidates.json` is preserved for attribution and provenance. The source snapshot lacks field-level citations; product descriptions disclose this limitation. Classifications are only populated from source fields that map clearly to approved BagPicker values; optional fields otherwise remain unset. Normal catalog editing remains in WooCommerce Admin.
