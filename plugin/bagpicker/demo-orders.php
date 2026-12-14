@@ -75,8 +75,10 @@ add_filter('woocommerce_order_needs_payment', function ($needs_payment, $order) 
 	return $needs_payment || ($order->get_meta('_bagpicker_demo_order') === 'yes' && $order->has_status(array('pending', 'failed')));
 }, 10, 2);
 
-// Demo orders must leave inventory available; WooCommerce still validates cart stock.
-add_filter('woocommerce_hold_stock_for_checkout', '__return_false');
+// Skip creating holds for demo orders while keeping existing holds visible to stock validation.
+add_filter('woocommerce_order_hold_stock_minutes', function ($minutes, $order) {
+	return $order->get_meta('_bagpicker_demo_order') === 'yes' ? 0 : $minutes;
+}, 10, 2);
 add_filter('woocommerce_can_reduce_order_stock', function ($can_reduce, $order) {
 	return $can_reduce && $order->get_meta('_bagpicker_demo_order') !== 'yes';
 }, 10, 2);
