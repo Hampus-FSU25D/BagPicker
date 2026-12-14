@@ -179,15 +179,21 @@ a {
 	cursor: pointer;
 }
 
-.site-search button:hover,
-.site-header__actions a:hover {
+.site-search button:hover {
 	background: var(--color-white);
 	color: var(--color-forest);
 	text-decoration: underline;
 	text-underline-offset: 0.2em;
 }
 
+.site-header__actions a:hover {
+	background: var(--color-mint);
+	color: var(--color-forest);
+	text-decoration: none;
+}
+
 .site-header__actions {
+	--color-focus: var(--color-mint);
 	display: flex;
 	grid-column: 3;
 	align-items: center;
@@ -203,6 +209,16 @@ a {
 	font-size: var(--font-size-small);
 	font-weight: 650;
 	text-decoration: none;
+}
+
+.site-header__actions .account-link {
+	padding-inline: var(--space-sm);
+	border: 1px solid var(--color-line-on-forest);
+}
+
+.site-header__actions a:active {
+	background: var(--color-forest-deep);
+	color: var(--color-mint);
 }
 
 .cart-link {

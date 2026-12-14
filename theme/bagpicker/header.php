@@ -28,7 +28,7 @@ $cart_url = bagpicker_store_page_url('cart');
 		<?php endif; ?>
 		<div class="site-header__actions">
 			<?php if ($account_url) : ?>
-				<a href="<?php echo esc_url($account_url); ?>">Mitt konto</a>
+				<a class="account-link" href="<?php echo esc_url($account_url); ?>">Mitt konto</a>
 			<?php endif; ?>
 			<?php if ($cart_url) : ?>
 				<?php echo wp_kses_post(bagpicker_cart_link($cart_url)); ?>
