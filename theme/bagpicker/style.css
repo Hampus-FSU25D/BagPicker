@@ -1591,11 +1591,6 @@ body:not(.home) > .site-header + :is(.content-area, .site-main) {
 	margin: 0;
 }
 
-.single-product .product-specification__source {
-	display: inline-block;
-	margin-top: var(--space-sm);
-}
-
 .single-product .product-lofts {
 	width: 100%;
 	margin: var(--space-sm) 0 var(--space-md);

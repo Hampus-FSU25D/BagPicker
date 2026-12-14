@@ -152,7 +152,6 @@ function bagpicker_single_product_details() {
 
 	// A variable iron set can have a different club list for each configuration.
 	$set_specs = $is_iron_set && !$product->is_type('variable') ? bagpicker_iron_loft_table($product) : '';
-	$source = $product->get_meta('_bagpicker_source_url');
 	if (trim($description) === '' && !$rows && !$set_specs) {
 		return;
 	}
@@ -175,9 +174,6 @@ function bagpicker_single_product_details() {
 					</dl>
 				<?php endif; ?>
 				<?php echo $set_specs; // Generated with escaped cells. ?>
-				<?php if (esc_url($source)) : ?>
-					<a class="text-link product-specification__source" href="<?php echo esc_url($source); ?>">Specifikationskälla</a>
-				<?php endif; ?>
 			</section>
 		<?php endif; ?>
 	</div>

@@ -37,8 +37,6 @@ function bagpicker_render_product_image_note() {
 	$disclosure = '';
 	if ((!$attachment_id && !$product->get_gallery_image_ids()) || $level === 'placeholder') {
 		$disclosure = 'Produktfoto saknas.';
-	} elseif ($level !== 'exact_model') {
-		$disclosure = 'Illustrationsbild. Produktens utseende kan avvika.';
 	}
 
 	$credits = array();
