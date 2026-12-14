@@ -6,6 +6,7 @@ if (!defined('ABSPATH')) {
 }
 
 require_once __DIR__ . '/catalog-filters.php';
+require_once __DIR__ . '/product-details.php';
 
 function bagpicker_setup() {
 	add_theme_support('title-tag');
@@ -164,10 +165,7 @@ function bagpicker_shop_archive_setup() {
 		return;
 	}
 
-	add_filter('body_class', function ($classes) {
-		$classes[] = 'bagpicker-catalog';
-		return $classes;
-	});
+	bagpicker_use_catalog_cards();
 
 	add_action('woocommerce_archive_description', function () {
 		echo '<p class="catalog-notice">Utbildningsbutik med simulerade priser och lagersaldon. Illustrationsbilder kan avvika från produkten.</p>';
@@ -193,12 +191,6 @@ function bagpicker_shop_archive_setup() {
 		echo '</div>';
 	}, 35);
 
-	remove_action('woocommerce_before_shop_loop_item_title', 'woocommerce_template_loop_product_thumbnail', 10);
-	add_action('woocommerce_before_shop_loop_item_title', 'bagpicker_catalog_image', 10);
-	remove_action('woocommerce_shop_loop_item_title', 'woocommerce_template_loop_product_title', 10);
-	add_action('woocommerce_shop_loop_item_title', 'bagpicker_catalog_title', 10);
-	add_action('woocommerce_after_shop_loop_item_title', 'bagpicker_catalog_stock', 9);
-
 	add_filter('woocommerce_pagination_args', function ($args) {
 		$args['prev_text'] = 'Föregående';
 		$args['next_text'] = 'Nästa';
@@ -208,6 +200,19 @@ function bagpicker_shop_archive_setup() {
 	});
 }
 add_action('wp', 'bagpicker_shop_archive_setup');
+
+function bagpicker_use_catalog_cards() {
+	add_filter('body_class', function ($classes) {
+		$classes[] = 'bagpicker-catalog';
+		return $classes;
+	});
+
+	remove_action('woocommerce_before_shop_loop_item_title', 'woocommerce_template_loop_product_thumbnail', 10);
+	add_action('woocommerce_before_shop_loop_item_title', 'bagpicker_catalog_image', 10);
+	remove_action('woocommerce_shop_loop_item_title', 'woocommerce_template_loop_product_title', 10);
+	add_action('woocommerce_shop_loop_item_title', 'bagpicker_catalog_title', 10);
+	add_action('woocommerce_after_shop_loop_item_title', 'bagpicker_catalog_stock', 9);
+}
 
 function bagpicker_catalog_image() {
 	global $product;
@@ -229,9 +234,7 @@ function bagpicker_catalog_image() {
 	echo '</div>';
 }
 
-function bagpicker_catalog_title() {
-	global $product;
-
+function bagpicker_product_identity($product) {
 	$brands = wc_get_product_terms($product->get_id(), 'product_brand', array('fields' => 'names'));
 	if (!$brands) {
 		// The catalog importer stores the brand as the product's only tag.
@@ -251,6 +254,13 @@ function bagpicker_catalog_title() {
 		$name = substr($name, strlen($brand) + 1);
 	}
 
+	return array($brand, $name, $year);
+}
+
+function bagpicker_catalog_title() {
+	global $product;
+
+	list($brand, $name, $year) = bagpicker_product_identity($product);
 	if ($brand || $year) {
 		echo '<div class="catalog-product-meta">';
 		if ($brand) {

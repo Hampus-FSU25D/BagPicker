@@ -25,25 +25,43 @@ add_filter('wp_get_attachment_image_attributes', 'bagpicker_missing_product_imag
 
 function bagpicker_render_product_image_note() {
 	global $product;
-	if (!$product instanceof WC_Product || !$product->get_image_id()) {
+	if (!$product instanceof WC_Product) {
 		return;
 	}
 	$attachment_id = $product->get_image_id();
 	$level = $product->get_meta('_bagpicker_image_match_level');
-	if ($level === 'exact_model') {
-		return;
-	}
 	$source_page = get_post_meta($attachment_id, '_bagpicker_image_source_page', true);
 	$author = get_post_meta($attachment_id, '_bagpicker_image_author', true);
 	$license = get_post_meta($attachment_id, '_bagpicker_image_license', true);
 	$license_url = get_post_meta($attachment_id, '_bagpicker_image_license_url', true);
-	echo '<div class="bagpicker-product-image-note"><p class="bagpicker-product-image-disclosure">Illustrationsbild. Produktens utseende kan avvika.</p>';
-	if ($source_page && $license_url) {
-		echo '<p class="bagpicker-product-image-credit">Bild: ';
-		if ($author) {
-			echo esc_html($author) . ' · ';
-		}
-		echo '<a href="' . esc_url($source_page) . '" rel="noopener">källa</a> · <a href="' . esc_url($license_url) . '" rel="license noopener">' . esc_html($license ?: 'Licens') . '</a></p>';
+	$disclosure = '';
+	if ((!$attachment_id && !$product->get_gallery_image_ids()) || $level === 'placeholder') {
+		$disclosure = 'Produktfoto saknas.';
+	} elseif ($level !== 'exact_model') {
+		$disclosure = 'Illustrationsbild. Produktens utseende kan avvika.';
+	}
+
+	$credits = array();
+	if ($author) {
+		$credits[] = esc_html($author);
+	}
+	if ($source_page) {
+		$credits[] = '<a href="' . esc_url($source_page) . '" rel="noopener">Bildkälla</a>';
+	}
+	if ($license_url) {
+		$credits[] = '<a href="' . esc_url($license_url) . '" rel="license noopener">' . esc_html($license ?: 'Licens') . '</a>';
+	} elseif ($license) {
+		$credits[] = esc_html($license);
+	}
+	if (!$disclosure && !$credits) {
+		return;
+	}
+	echo '<div class="bagpicker-product-image-note">';
+	if ($disclosure) {
+		echo '<p class="bagpicker-product-image-disclosure">' . esc_html($disclosure) . '</p>';
+	}
+	if ($credits) {
+		echo '<p class="bagpicker-product-image-credit">' . implode(' · ', $credits) . '</p>';
 	}
 	echo '</div>';
 }
