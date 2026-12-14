@@ -157,6 +157,117 @@ function bagpicker_enqueue_styles() {
 }
 add_action('wp_enqueue_scripts', 'bagpicker_enqueue_styles');
 
+function bagpicker_shop_archive_setup() {
+	if (!function_exists('is_shop') || (!is_shop() && !is_product_category())) {
+		return;
+	}
+
+	add_filter('body_class', function ($classes) {
+		$classes[] = 'bagpicker-catalog';
+		return $classes;
+	});
+
+	add_action('woocommerce_archive_description', function () {
+		echo '<p class="catalog-notice">Utbildningsbutik med simulerade priser och lagersaldon. Illustrationsbilder kan avvika från produkten.</p>';
+	}, 20);
+	add_action('woocommerce_before_shop_loop', function () {
+		echo '<div class="catalog-toolbar">';
+	}, 15);
+	remove_action('woocommerce_before_shop_loop', 'woocommerce_catalog_ordering', 30);
+	add_action('woocommerce_before_shop_loop', function () {
+		woocommerce_catalog_ordering(array('useLabel' => true));
+	}, 30);
+	add_action('woocommerce_before_shop_loop', function () {
+		echo '</div>';
+	}, 35);
+
+	remove_action('woocommerce_before_shop_loop_item_title', 'woocommerce_template_loop_product_thumbnail', 10);
+	add_action('woocommerce_before_shop_loop_item_title', 'bagpicker_catalog_image', 10);
+	remove_action('woocommerce_shop_loop_item_title', 'woocommerce_template_loop_product_title', 10);
+	add_action('woocommerce_shop_loop_item_title', 'bagpicker_catalog_title', 10);
+	add_action('woocommerce_after_shop_loop_item_title', 'bagpicker_catalog_stock', 9);
+
+	add_filter('woocommerce_pagination_args', function ($args) {
+		$args['prev_text'] = 'Föregående';
+		$args['next_text'] = 'Nästa';
+		$args['end_size'] = 1;
+		$args['mid_size'] = 1;
+		return $args;
+	});
+}
+add_action('wp', 'bagpicker_shop_archive_setup');
+
+function bagpicker_catalog_image() {
+	global $product;
+
+	$image = woocommerce_get_product_thumbnail('medium_large', array(
+		'sizes' => '(max-width: 23rem) 90vw, (max-width: 50rem) 44vw, (max-width: 68rem) 29vw, (max-width: 85rem) 21vw, 260px',
+	), false);
+	$match = $product->get_meta('_bagpicker_image_match_level');
+
+	echo '<div class="catalog-image">';
+	if ($image) {
+		echo $image; // WordPress generates the responsive attachment markup.
+		if ($match === 'placeholder') {
+			echo '<span class="catalog-image__label">Produktfoto saknas</span>';
+		} elseif ($match !== 'exact_model') {
+			echo '<span class="catalog-image__label">Illustrationsbild</span>';
+		}
+	} else {
+		echo '<span class="catalog-image__missing">Produktfoto saknas</span>';
+	}
+	echo '</div>';
+}
+
+function bagpicker_catalog_title() {
+	global $product;
+
+	$brands = wc_get_product_terms($product->get_id(), 'product_brand', array('fields' => 'names'));
+	if (!$brands) {
+		// The catalog importer stores the brand as the product's only tag.
+		$brands = wc_get_product_terms($product->get_id(), 'product_tag', array('fields' => 'names'));
+	}
+	$brand = count($brands) === 1 ? reset($brands) : '';
+	$name = $product->get_name();
+	$year = '';
+
+	// Imported product names carry the model year as a parenthesized suffix.
+	if (preg_match('/\s+\(((?:19|20)\d{2})\)$/', $name, $match, PREG_OFFSET_CAPTURE)) {
+		$year = $match[1][0];
+		$name = substr($name, 0, $match[0][1]);
+		$name = preg_replace('/\s+\(' . $year . '\)$/', '', $name);
+	}
+	if ($brand && str_starts_with($name, $brand . ' ')) {
+		$name = substr($name, strlen($brand) + 1);
+	}
+
+	if ($brand || $year) {
+		echo '<div class="catalog-product-meta">';
+		if ($brand) {
+			echo '<span>' . esc_html($brand) . '</span>';
+		}
+		if ($year) {
+			echo '<span>' . esc_html($year) . '</span>';
+		}
+		echo '</div>';
+	}
+	echo '<h2 class="woocommerce-loop-product__title">' . esc_html($name) . '</h2>';
+}
+
+function bagpicker_catalog_stock() {
+	global $product;
+
+	$labels = array(
+		'instock' => $product->is_type('variable') ? 'Varianter i lager' : 'I lager',
+		'outofstock' => 'Slut i lager',
+		'onbackorder' => 'Restnoterad',
+	);
+	$status = $product->get_stock_status();
+	if (isset($labels[$status])) {
+		printf('<span class="catalog-stock catalog-stock--%s">%s</span>', esc_attr($status), esc_html($labels[$status]));
+	}
+}
+
 function bagpicker_checkout_notice_markup() {
 	return '<div class="woocommerce-info bagpicker-checkout-notice" role="note">Den här kassan är en visning. Beställningar och betalningar genomförs inte.</div>';
 }
