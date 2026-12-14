@@ -864,8 +864,12 @@ body:not(.home) > .site-header + :is(.content-area, .site-main) {
 	width: 100%;
 	height: 100%;
 	margin: 0;
-	padding: 0.5rem 0.5rem 1.85rem;
+	padding: 0.5rem;
 	object-fit: contain;
+}
+
+.bagpicker-catalog ul.products li.product .catalog-image--placeholder img {
+	padding-bottom: 1.85rem;
 }
 
 .bagpicker-catalog :is(.catalog-image__label, .catalog-image__missing) {

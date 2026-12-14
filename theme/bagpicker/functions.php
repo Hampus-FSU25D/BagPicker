@@ -203,15 +203,13 @@ function bagpicker_catalog_image() {
 	$image = woocommerce_get_product_thumbnail('medium_large', array(
 		'sizes' => '(max-width: 23rem) 90vw, (max-width: 50rem) 44vw, (max-width: 68rem) 29vw, (max-width: 85rem) 21vw, 260px',
 	), false);
-	$match = $product->get_meta('_bagpicker_image_match_level');
+	$placeholder = $image && $product->get_meta('_bagpicker_image_match_level') === 'placeholder';
 
-	echo '<div class="catalog-image">';
+	echo $placeholder ? '<div class="catalog-image catalog-image--placeholder">' : '<div class="catalog-image">';
 	if ($image) {
 		echo $image; // WordPress generates the responsive attachment markup.
-		if ($match === 'placeholder') {
+		if ($placeholder) {
 			echo '<span class="catalog-image__label">Produktfoto saknas</span>';
-		} elseif ($match !== 'exact_model') {
-			echo '<span class="catalog-image__label">Illustrationsbild</span>';
 		}
 	} else {
 		echo '<span class="catalog-image__missing">Produktfoto saknas</span>';
