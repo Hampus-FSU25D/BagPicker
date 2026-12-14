@@ -328,6 +328,7 @@ body:not(.home) > .site-header + :is(.content-area, .site-main) {
 	min-width: 0;
 	align-items: center;
 	justify-content: center;
+	padding: clamp(0.75rem, 2vw, 1.5rem);
 	background: var(--color-forest);
 }
 
