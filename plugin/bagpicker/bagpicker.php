@@ -13,6 +13,7 @@ if (!defined('ABSPATH')) {
 }
 
 define('BAGPICKER_PLUGIN_FILE', __FILE__);
+require_once __DIR__ . '/demo-orders.php';
 
 function bagpicker_missing_product_image_alt($attributes, $attachment) {
 	global $product;

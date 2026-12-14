@@ -1,5 +1,5 @@
 # BagPicker
-BagPicker är en utbildningsdemo byggd med WordPress och WooCommerce. Sortimentet använder verkliga golfmodeller och källstödda specifikationer. Priser i SEK, lager och köpflöde simuleras; inga beställningar genomförs.
+BagPicker är en utbildningsdemo byggd med WordPress och WooCommerce. Sortimentet använder verkliga golfmodeller och källstödda specifikationer. Priser i SEK och lager simuleras. WooCommerce registrerar demobeställningar utan betalning eller leverans.
 
 ## Teknik
 
@@ -42,4 +42,4 @@ Ingen produktionsserver, tunnel, DNS, TLS eller extern betalning är konfigurera
 
 ## Ansvar
 
-Temat ansvarar för presentationen. Pluginet innehåller BagPicker-produktmetadata för framtida byggarfunktionalitet. WooCommerce hanterar produkter, simulerade priser och lager, varukorg och kassa.
+Temat ansvarar för presentationen. Pluginet innehåller BagPicker-produktmetadata och metoder för demoköp och demoleverans. WooCommerce hanterar produkter, simulerade priser och lager, varukorg, kassa och orderhistorik.

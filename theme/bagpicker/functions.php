@@ -289,7 +289,7 @@ function bagpicker_catalog_stock() {
 }
 
 function bagpicker_checkout_notice_markup() {
-	return '<div class="woocommerce-info bagpicker-checkout-notice" role="note">Den här kassan är en visning. Beställningar och betalningar genomförs inte.</div>';
+	return '<p class="bagpicker-checkout-notice">Utbildningsbutik. Använd fiktiva kund- och leveransuppgifter för att prova kassan.</p>';
 }
 
 function bagpicker_classic_checkout_notice() {
@@ -298,9 +298,46 @@ function bagpicker_classic_checkout_notice() {
 add_action('woocommerce_before_checkout_form', 'bagpicker_classic_checkout_notice', 5);
 
 function bagpicker_checkout_block_notice($content, $block) {
-	if (is_checkout() && ($block['blockName'] ?? '') === 'woocommerce/checkout') {
+	if (is_checkout() && !is_order_received_page() && ($block['blockName'] ?? '') === 'woocommerce/checkout') {
 		return bagpicker_checkout_notice_markup() . $content;
 	}
 	return $content;
 }
 add_filter('render_block', 'bagpicker_checkout_block_notice', 10, 2);
+
+function bagpicker_shop_link_markup($label, $class) {
+	$url = bagpicker_store_page_url('shop');
+	return $url ? sprintf('<a class="%s" href="%s">%s</a>', esc_attr($class), esc_url($url), esc_html($label)) : '';
+}
+
+function bagpicker_cart_continue_link() {
+	return '<p class="bagpicker-cart-continue">' . bagpicker_shop_link_markup('Fortsätt handla', 'text-link') . '</p>';
+}
+add_filter('render_block_woocommerce/cart', function ($content) {
+	return is_cart() ? bagpicker_cart_continue_link() . $content : $content;
+});
+add_action('woocommerce_before_cart', function () {
+	echo bagpicker_cart_continue_link();
+});
+
+add_filter('woocommerce_order_button_text', function ($label) {
+	return is_checkout() ? 'Slutför demoköp' : $label;
+});
+
+add_filter('woocommerce_thankyou_order_received_text', function ($text, $order) {
+	if ($order && $order->has_status('bagpicker-demo')) {
+		return 'Din demobeställning har registrerats. Inga pengar har dragits och ingen vara skickas.';
+	}
+	return $text;
+}, 10, 2);
+
+add_filter('woocommerce_date_format', function ($format) {
+	return is_order_received_page() ? 'j F Y' : $format;
+});
+
+add_action('woocommerce_thankyou', function ($order_id) {
+	$order = wc_get_order($order_id);
+	if ($order && $order->has_status('bagpicker-demo')) {
+		echo '<p class="bagpicker-order-return">' . bagpicker_shop_link_markup('Tillbaka till butiken', 'button button--primary') . '</p>';
+	}
+}, 30);
