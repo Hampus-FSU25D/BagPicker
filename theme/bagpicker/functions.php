@@ -218,6 +218,61 @@ function bagpicker_shop_archive_setup() {
 }
 add_action('wp', 'bagpicker_shop_archive_setup');
 
+add_action('wp', function () {
+	if (is_front_page() && function_exists('wc_get_products')) {
+		bagpicker_use_catalog_cards();
+	}
+});
+
+function bagpicker_home_product_ids($categories) {
+	$ids = array();
+	if (!function_exists('wc_get_products')) {
+		return $ids;
+	}
+
+	// Represent different parts of the assortment before filling from the other categories.
+	$priority = array_flip(array('drivers', 'jarnset', 'putters', 'golfbagar'));
+	usort($categories, function ($first, $second) use ($priority) {
+		return ($priority[$first->slug] ?? 4) <=> ($priority[$second->slug] ?? 4);
+	});
+
+	foreach ($categories as $category) {
+		$candidates = wc_get_products(array(
+			'status' => 'publish',
+			'visibility' => 'catalog',
+			'stock_status' => 'instock',
+			'category' => array($category->slug),
+			'exclude' => $ids,
+			'limit' => 8,
+			'orderby' => 'date',
+			'order' => 'DESC',
+		));
+		if (!$candidates) {
+			continue;
+		}
+
+		// Prefer images of the same brand and category, then other usable category images.
+		$selected = null;
+		foreach ($candidates as $candidate) {
+			$match = $candidate->get_meta('_bagpicker_image_match_level');
+			if ($match === 'placeholder' || !wp_attachment_is_image($candidate->get_image_id())) {
+				continue;
+			}
+			$selected ??= $candidate;
+			if ($match === 'brand_category') {
+				$selected = $candidate;
+				break;
+			}
+		}
+		$ids[] = ($selected ?? reset($candidates))->get_id();
+		if (count($ids) === 4) {
+			break;
+		}
+	}
+
+	return $ids;
+}
+
 function bagpicker_use_catalog_cards() {
 	add_filter('body_class', function ($classes) {
 		$classes[] = 'bagpicker-catalog';
@@ -288,7 +343,8 @@ function bagpicker_catalog_title() {
 		}
 		echo '</div>';
 	}
-	echo '<h2 class="woocommerce-loop-product__title">' . esc_html($name) . '</h2>';
+	$heading = is_front_page() ? 'h3' : 'h2';
+	printf('<%1$s class="woocommerce-loop-product__title">%2$s</%1$s>', $heading, esc_html($name));
 }
 
 function bagpicker_catalog_stock() {

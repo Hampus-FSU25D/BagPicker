@@ -1,99 +1,84 @@
 <?php
 get_header();
 
-$shop_url = function_exists('wc_get_page_permalink') ? wc_get_page_permalink('shop') : home_url('/shop/');
-$uncategorized = get_term_by('slug', 'uncategorized', 'product_cat');
-$excluded_category_ids = $uncategorized ? array(absint($uncategorized->term_id)) : array();
-$categories = function_exists('get_terms')
-	? get_terms(array(
-		'taxonomy' => 'product_cat',
-		'hide_empty' => true,
-		'exclude' => $excluded_category_ids,
-		'number' => 7,
-	))
-	: array();
-$products = function_exists('wc_get_products')
-	? wc_get_products(array('status' => 'publish', 'featured' => true, 'limit' => 3))
-	: array();
-$showing_featured = !empty($products);
-
-if (empty($products) && function_exists('wc_get_products')) {
-	$products = wc_get_products(array(
-		'status' => 'publish',
-		'limit' => 3,
-		'orderby' => 'date',
-		'order' => 'DESC',
-	));
-}
+$shop_url = bagpicker_store_page_url('shop');
+$categories = get_terms(array(
+	'taxonomy' => 'product_cat',
+	'hide_empty' => true,
+	'exclude' => (int) get_option('default_product_cat'),
+	'orderby' => 'term_id',
+));
+$categories = is_wp_error($categories) ? array() : $categories;
+$product_ids = bagpicker_home_product_ids($categories);
 ?>
 
-<main id="main" class="site-main">
-	<section class="hero">
-		<div class="hero__copy">
-			<p class="eyebrow">Golfutrustning för din bag</p>
-			<h1>Hitta rätt golfutrustning</h1>
-			<p class="hero__lead">Välj bland golfklubbor och golfbagar från välkända märken.</p>
+<main id="main" class="site-main home-storefront">
+	<section class="hero" aria-labelledby="home-heading">
+		<h1 id="home-heading">
+			<img src="<?php echo esc_url(bagpicker_asset_url('assets/images/brand/hero.svg')); ?>" alt="BagPicker – Hitta utrustning för nästa runda." width="982" height="724" fetchpriority="high">
+		</h1>
+		<?php if ($shop_url) : ?>
 			<a class="button button--primary" href="<?php echo esc_url($shop_url); ?>">Besök butiken</a>
-		</div>
-		<div class="hero__art">
-			<img src="<?php echo esc_url(bagpicker_asset_url('assets/images/brand/hero.svg')); ?>" alt="" width="1448" height="1086" fetchpriority="high">
-		</div>
+		<?php endif; ?>
 	</section>
 
-	<section class="section category-section" id="categories" aria-labelledby="category-heading">
-		<div class="section-heading section-heading--row">
-			<div>
-				<p class="eyebrow">Hitta rätt avdelning</p>
+	<div class="home-sections">
+		<section class="section category-section" id="categories" aria-labelledby="category-heading">
+			<div class="section-heading">
 				<h2 id="category-heading">Handla efter kategori</h2>
 			</div>
-			<a class="text-link" href="<?php echo esc_url($shop_url); ?>">Hela butiken</a>
-		</div>
-		<?php if (!is_wp_error($categories) && !empty($categories)) : ?>
-			<ul class="category-list">
-				<?php foreach ($categories as $category) : ?>
-					<?php $category_url = get_term_link($category); ?>
-					<?php if (!is_wp_error($category_url)) : ?>
+			<?php if ($categories) : ?>
+				<ul class="category-list">
+					<?php foreach ($categories as $category) : ?>
+						<?php
+						$category_url = get_term_link($category);
+						if (is_wp_error($category_url)) {
+							continue;
+						}
+						$thumbnail = (int) get_term_meta($category->term_id, 'thumbnail_id', true);
+						?>
 						<li>
 							<a class="category-link" href="<?php echo esc_url($category_url); ?>">
+								<?php
+								if ($thumbnail) {
+									echo wp_get_attachment_image($thumbnail, 'thumbnail', false, array('alt' => '', 'loading' => 'lazy'));
+								}
+								?>
 								<span><?php echo esc_html($category->name); ?></span>
-								<span class="category-count"><?php echo esc_html(number_format_i18n($category->count)); ?></span>
 							</a>
 						</li>
-					<?php endif; ?>
-				<?php endforeach; ?>
-			</ul>
-		<?php else : ?>
-			<p class="empty-note">Inga kategorier finns tillgängliga just nu.</p>
-		<?php endif; ?>
-	</section>
+					<?php endforeach; ?>
+				</ul>
+			<?php else : ?>
+				<p class="empty-note">Inga kategorier finns tillgängliga just nu.</p>
+			<?php endif; ?>
+		</section>
 
-	<section class="section product-section" aria-labelledby="product-heading">
-		<div class="section-heading section-heading--row">
+		<section class="section home-products" aria-labelledby="product-heading">
+			<div class="section-heading section-heading--row">
+				<h2 id="product-heading">Utvalt ur sortimentet</h2>
+				<?php if ($shop_url) : ?>
+					<a class="text-link" href="<?php echo esc_url($shop_url); ?>">Se hela sortimentet</a>
+				<?php endif; ?>
+			</div>
+			<?php if ($product_ids) : ?>
+				<p class="home-product-note">Bilderna är illustrativa och kan visa en annan modell.</p>
+				<?php echo do_shortcode('[products ids="' . implode(',', $product_ids) . '" orderby="post__in" columns="4"]'); ?>
+			<?php else : ?>
+				<p class="empty-note">Inga produkter finns tillgängliga just nu.</p>
+			<?php endif; ?>
+		</section>
+
+		<section class="section home-concept" aria-labelledby="concept-heading">
+			<div class="section-heading">
+				<h2 id="concept-heading">Golfutrustning för din bag</h2>
+			</div>
 			<div>
-				<p class="eyebrow"><?php echo $showing_featured ? 'Utvalt ur sortimentet' : 'Från WooCommerce-butiken'; ?></p>
-				<h2 id="product-heading"><?php echo $showing_featured ? 'Utvalda produkter' : 'I butiken just nu'; ?></h2>
+				<p>BagPicker hjälper dig att hitta golfklubbor och golfbagar som passar det du söker. Jämför modeller och se mått och egenskaper som loft, skaftflex och fattning där uppgifterna finns.</p>
+				<p class="home-disclosure">BagPicker är en utbildningsbutik. Priser, lagersaldon och köp är simulerade.</p>
 			</div>
-			<a class="text-link" href="<?php echo esc_url($shop_url); ?>">Se alla produkter</a>
-		</div>
-		<?php if (!empty($products)) : ?>
-			<div class="product-grid">
-				<?php foreach ($products as $product) : ?>
-					<article class="product-card">
-						<a class="product-card__image" href="<?php echo esc_url($product->get_permalink()); ?>">
-							<?php echo wp_kses_post($product->get_image('woocommerce_thumbnail')); ?>
-						</a>
-						<div class="product-card__body">
-							<h3><a href="<?php echo esc_url($product->get_permalink()); ?>"><?php echo esc_html($product->get_name()); ?></a></h3>
-							<p class="product-card__price"><?php echo wp_kses_post($product->get_price_html()); ?></p>
-							<a class="button button--secondary" href="<?php echo esc_url($product->get_permalink()); ?>">Visa produkt</a>
-						</div>
-					</article>
-				<?php endforeach; ?>
-			</div>
-		<?php else : ?>
-			<p class="empty-note">Inga produkter finns tillgängliga just nu.</p>
-		<?php endif; ?>
-	</section>
+		</section>
+	</div>
 </main>
 
 <?php get_footer(); ?>
