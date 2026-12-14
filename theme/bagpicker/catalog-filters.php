@@ -1,0 +1,357 @@
+<?php
+/** Filters for the WooCommerce shop, category archives and product search. */
+
+defined('ABSPATH') || exit;
+
+function bagpicker_catalog_filter_fields() {
+	$fields = array(
+		'category' => array('label' => 'Kategori', 'taxonomy' => 'product_cat'),
+		'brand' => array('label' => 'Varumärke', 'taxonomy' => 'product_brand'),
+		'stock' => array(
+			'label' => 'Lagerstatus',
+			'choices' => array('instock' => 'I lager', 'outofstock' => 'Slut i lager', 'onbackorder' => 'Restnoterad'),
+		),
+		'hand' => array('label' => 'Fattning', 'taxonomy' => 'pa_handedness'),
+		'flex' => array('label' => 'Skaftflex', 'taxonomy' => 'pa_shaft-flex'),
+		'loft' => array('label' => 'Loft', 'taxonomy' => 'pa_loft'),
+		'iron' => array('label' => 'Järntyp', 'choices' => function_exists('bagpicker_iron_types') ? bagpicker_iron_types() : array()),
+		'putter' => array('label' => 'Puttertyp', 'taxonomy' => 'pa_putter-type'),
+		'bag' => array('label' => 'Bagtyp', 'taxonomy' => 'pa_bag-type'),
+	);
+	$translations = array(
+		'bag' => array('carry' => 'Bärbag', 'cart' => 'Vagnbag', 'stand' => 'Stativbag'),
+		'putter' => array('blade' => 'Bladputter', 'mallet' => 'Malletputter', 'mid-mallet' => 'Mellanstor malletputter', 'high-moi-mallet' => 'Malletputter med högt MOI'),
+		'iron' => array('sgi' => 'Extra spelförbättrande (SGI)', 'gi' => 'Spelförbättrande (GI)', 'players_distance' => 'Spelarjärn med längd', 'players' => 'Spelarjärn'),
+	);
+
+	foreach ($fields as $key => &$field) {
+		if (isset($field['taxonomy'])) {
+			$terms = get_terms(array('taxonomy' => $field['taxonomy'], 'hide_empty' => false));
+			$field['choices'] = is_wp_error($terms) ? array() : wp_list_pluck($terms, 'name', 'slug');
+		}
+		if ($key === 'brand') {
+			$tags = get_terms(array('taxonomy' => 'product_tag', 'hide_empty' => false));
+			if (!is_wp_error($tags)) {
+				$field['choices'] += wp_list_pluck($tags, 'name', 'slug');
+			}
+		}
+		foreach ($field['choices'] as $slug => &$label) {
+			$label = $translations[$key][$slug] ?? $label;
+			if ($key === 'loft' && is_numeric(str_replace(',', '.', $label))) {
+				$label = str_replace('.', ',', $label) . '°';
+			}
+		}
+		unset($label);
+		if ($key !== 'stock') {
+			natcasesort($field['choices']);
+		}
+	}
+	unset($field);
+	return $fields;
+}
+
+function bagpicker_catalog_filter_selection($fields, $is_category) {
+	$selected = array();
+	foreach ($fields as $key => $field) {
+		$input = $_GET['bp_' . $key] ?? '';
+		$value = is_string($input) ? sanitize_title(wp_unslash($input)) : '';
+		if (isset($field['choices'][$value]) && !($key === 'category' && $is_category)) {
+			$selected[$key] = $value;
+		}
+	}
+	foreach (array('min', 'max') as $key) {
+		$input = $_GET['bp_' . $key] ?? '';
+		$value = is_string($input) ? trim(wp_unslash($input)) : '';
+		if (preg_match('/^\d{1,9}(?:[.,]\d{1,2})?$/D', $value)) {
+			$selected[$key] = str_replace(',', '.', $value);
+		}
+	}
+	return $selected;
+}
+
+function bagpicker_catalog_filter_terms($product_id, $taxonomy) {
+	$terms = get_the_terms($product_id, $taxonomy);
+	return is_array($terms) ? $terms : array();
+}
+
+function bagpicker_catalog_filter_unit($product, $unit, $fields) {
+	$stock = $unit->get_stock_status();
+	$values = array();
+	if ($stock !== 'instock' || ($unit->is_in_stock() && $unit->is_purchasable())) {
+		$values['stock'] = array($stock);
+	}
+	$attributes = $product->get_attributes();
+	$is_variation = $unit->is_type('variation');
+	$variation = $is_variation ? $unit->get_variation_attributes(false) : array();
+	foreach ($fields as $key => $field) {
+		$taxonomy = $field['taxonomy'] ?? '';
+		$attribute = $attributes[$taxonomy] ?? null;
+		if (!$attribute || !$attribute->is_taxonomy()) {
+			continue;
+		}
+		$slugs = wp_list_pluck(bagpicker_catalog_filter_terms($product->get_id(), $taxonomy), 'slug');
+		if ($is_variation && $attribute->get_variation()) {
+			// Only explicit variation values count as documented specifications.
+			$value = $variation[$taxonomy] ?? '';
+			$slugs = $value !== '' && in_array($value, $slugs, true) ? array($value) : array();
+		}
+		$values[$key] = $slugs;
+	}
+	$iron_type = $unit->get_meta('_bagpicker_iron_type') ?: $product->get_meta('_bagpicker_iron_type');
+	if (isset($fields['iron']['choices'][$iron_type])) {
+		$values['iron'] = array($iron_type);
+	}
+	return $values;
+}
+
+function bagpicker_catalog_filter_unit_matches($values, $price, $selected) {
+	if ((isset($selected['min']) && ($price === null || $price < (float) $selected['min']))
+		|| (isset($selected['max']) && ($price === null || $price > (float) $selected['max']))) {
+		return false;
+	}
+	foreach (array_diff_key($selected, array('min' => true, 'max' => true)) as $key => $value) {
+		if (!in_array($value, $values[$key] ?? array(), true)) {
+			return false;
+		}
+	}
+	return true;
+}
+
+function bagpicker_catalog_filter_query($query) {
+	$is_category = $query->is_tax('product_cat');
+	if (!$is_category && !$query->is_post_type_archive('product')) {
+		return;
+	}
+	$fields = bagpicker_catalog_filter_fields();
+	$selected = bagpicker_catalog_filter_selection($fields, $is_category);
+	$unit_filters = array_diff_key($selected, array('category' => true, 'brand' => true));
+
+	// Use the same search, archive and visibility constraints as the WooCommerce loop.
+	// Read the unpaginated candidates once to discover usable choices and match variations.
+	$args = $query->query_vars;
+	unset($args['wc_query'], $args['meta_key'], $args['offset']);
+	$candidates = new WP_Query(array_merge($args, array(
+		'posts_per_page' => -1,
+		'nopaging' => true,
+		'paged' => 1,
+		'orderby' => 'none',
+		'no_found_rows' => true,
+		'suppress_filters' => true,
+	)));
+	$parent_ids = wp_list_pluck($candidates->posts, 'ID');
+	$variations = array();
+	if ($parent_ids) {
+		$children = get_posts(array(
+			'post_type' => 'product_variation',
+			'post_status' => 'publish',
+			'post_parent__in' => $parent_ids,
+			'numberposts' => -1,
+			'orderby' => 'none',
+			'update_post_term_cache' => false,
+		));
+		foreach ($children as $child) {
+			$variations[$child->post_parent][] = $child->ID;
+		}
+	}
+
+	$available = array();
+	$matches = array();
+	$has_prices = false;
+	$has_variable_matches = false;
+	$hide_out_of_stock = get_option('woocommerce_hide_out_of_stock_items') === 'yes';
+	foreach ($parent_ids as $id) {
+		$product = wc_get_product($id);
+		if (!$product) {
+			continue;
+		}
+		$category_terms = bagpicker_catalog_filter_terms($id, 'product_cat');
+		$categories = wp_list_pluck($category_terms, 'slug');
+		foreach ($category_terms as $term) {
+			foreach (get_ancestors($term->term_id, 'product_cat', 'taxonomy') as $ancestor_id) {
+				$ancestor = get_term($ancestor_id, 'product_cat');
+				if ($ancestor instanceof WP_Term) {
+					$categories[] = $ancestor->slug;
+				}
+			}
+		}
+		$available['category'] = ($available['category'] ?? array()) + array_fill_keys($categories, true);
+		if (isset($selected['category']) && !in_array($selected['category'], $categories, true)) {
+			continue;
+		}
+
+		$brands = bagpicker_catalog_filter_terms($id, 'product_brand');
+		if (!$brands) {
+			// Imported products use a single product tag for their brand.
+			$tags = bagpicker_catalog_filter_terms($id, 'product_tag');
+			$brands = count($tags) === 1 ? $tags : array();
+		}
+		$brand_slugs = wp_list_pluck($brands, 'slug');
+		$available['brand'] = ($available['brand'] ?? array()) + array_fill_keys($brand_slugs, true);
+		$brand_matches = !isset($selected['brand']) || in_array($selected['brand'], $brand_slugs, true);
+		$unit_matches = !$unit_filters;
+		$units = $product->is_type('variable') ? ($variations[$id] ?? array()) : array($id);
+		foreach ($units as $unit_id) {
+			$unit = $unit_id === $id ? $product : wc_get_product($unit_id);
+			if (!$unit || ($unit->is_type('variation') && !$unit->variation_is_visible())
+				|| ($hide_out_of_stock && !$unit->is_in_stock())) {
+				continue;
+			}
+			$values = bagpicker_catalog_filter_unit($product, $unit, $fields);
+			$price = $unit->get_price() === '' ? null : (float) wc_get_price_to_display($unit);
+			$has_prices = $has_prices || $price !== null;
+			foreach ($values as $key => $slugs) {
+				$available[$key] = ($available[$key] ?? array()) + array_fill_keys($slugs, true);
+			}
+			// Price, stock and technical attributes must agree on one purchasable unit.
+			$unit_matches = $unit_matches || bagpicker_catalog_filter_unit_matches($values, $price, $unit_filters);
+		}
+		if ($brand_matches && $unit_matches) {
+			$matches[] = $id;
+			$has_variable_matches = $has_variable_matches || $product->is_type('variable');
+		}
+	}
+
+	if ($selected) {
+		$query->set('post__in', $matches ?: array(0));
+	}
+	$query->set('bagpicker_catalog_filters', array(
+		'fields' => $fields,
+		'selected' => $selected,
+		'available' => $available,
+		'has_prices' => $has_prices,
+		'show_variant_note' => $has_variable_matches && (bool) $unit_filters,
+	));
+}
+add_action('woocommerce_product_query', 'bagpicker_catalog_filter_query', 20);
+
+function bagpicker_catalog_filter_base_url() {
+	$url = wc_get_page_permalink('shop');
+	if (is_product_category()) {
+		$category_url = get_term_link(get_queried_object());
+		$url = is_wp_error($category_url) ? $url : $category_url;
+	}
+	if (is_search()) {
+		$url = add_query_arg(array('s' => rawurlencode(get_search_query(false)), 'post_type' => 'product'), home_url('/'));
+	}
+	$raw_order = $_GET['orderby'] ?? '';
+	$order = is_string($raw_order) ? sanitize_key(wp_unslash($raw_order)) : '';
+	if (in_array($order, array('menu_order', 'popularity', 'rating', 'date', 'price', 'price-desc', 'relevance'), true)) {
+		$url = add_query_arg('orderby', $order, $url);
+	}
+	return $url;
+}
+
+function bagpicker_catalog_filter_layout() {
+	$state = get_query_var('bagpicker_catalog_filters');
+	$selected = $state['selected'];
+	$base_url = bagpicker_catalog_filter_base_url();
+	$has_panel = $state['available'] || $state['has_prices'] || $selected;
+	?>
+	<div class="catalog-layout<?php echo $has_panel ? ' catalog-layout--filters' : ''; ?>">
+		<?php if ($has_panel) : ?>
+			<?php bagpicker_catalog_filter_panel($state, $base_url); ?>
+		<?php endif; ?>
+		<div class="catalog-results">
+			<?php if ($selected) : ?>
+				<ul class="catalog-selections" aria-label="Aktiva filter">
+					<?php foreach ($selected as $key => $value) :
+						$label = $state['fields'][$key]['label'] ?? ($key === 'min' ? 'Lägsta pris' : 'Högsta pris');
+						$choice = $state['fields'][$key]['choices'][$value] ?? wc_format_localized_price($value) . ' ' . get_woocommerce_currency_symbol();
+						$params = array();
+						foreach (array_diff_key($selected, array($key => true)) as $remaining => $selection) {
+							$params['bp_' . $remaining] = $selection;
+						}
+						?>
+						<li><a class="catalog-selection" href="<?php echo esc_url(add_query_arg($params, $base_url)); ?>" aria-label="<?php echo esc_attr('Ta bort ' . $label . ' ' . $choice); ?>">
+							<?php echo esc_html($label . ': ' . $choice); ?> <span aria-hidden="true">&times;</span>
+						</a></li>
+					<?php endforeach; ?>
+					<li><a class="text-link catalog-clear" href="<?php echo esc_url($base_url); ?>">Rensa alla</a></li>
+				</ul>
+				<?php if ($state['show_variant_note']) : ?>
+					<p class="catalog-variant-note">För produkter med varianter visar kortet hela modellens pris och lagerstatus. Välj utförande på produktsidan.</p>
+				<?php endif; ?>
+			<?php endif; ?>
+	<?php
+}
+
+function bagpicker_catalog_filter_panel($state, $base_url) {
+	$selected = $state['selected'];
+	$context = array();
+	wp_parse_str((string) wp_parse_url($base_url, PHP_URL_QUERY), $context);
+	?>
+	<details class="catalog-filters" id="catalog-filters" open>
+		<summary>Filtrera<?php if ($selected) : ?> <span class="catalog-filters__count"><?php echo esc_html(number_format_i18n(count($selected))); ?></span><?php endif; ?></summary>
+		<form class="catalog-filter-form" method="get" action="<?php echo esc_url(strtok($base_url, '?')); ?>">
+			<?php foreach ($context as $key => $value) : ?>
+				<input type="hidden" name="<?php echo esc_attr($key); ?>" value="<?php echo esc_attr($value); ?>">
+			<?php endforeach; ?>
+			<?php foreach ($state['fields'] as $key => $field) :
+				$options = array_intersect_key($field['choices'], $state['available'][$key] ?? array());
+				$current = $selected[$key] ?? '';
+				if (!$options || ($key === 'category' && is_product_category())) :
+					if ($current !== '') :
+						?>
+						<input type="hidden" name="bp_<?php echo esc_attr($key); ?>" value="<?php echo esc_attr($current); ?>">
+						<?php
+					endif;
+					continue;
+				endif;
+				if ($current !== '' && !isset($options[$current])) {
+					$options[$current] = $field['choices'][$current];
+				}
+				?>
+				<label class="catalog-filter-field">
+					<?php echo esc_html($field['label']); ?>
+					<select name="bp_<?php echo esc_attr($key); ?>">
+						<option value="">Alla</option>
+						<?php foreach ($options as $value => $label) : ?>
+							<option value="<?php echo esc_attr($value); ?>" <?php selected($current, $value); ?>><?php echo esc_html($label); ?></option>
+						<?php endforeach; ?>
+					</select>
+				</label>
+			<?php endforeach; ?>
+
+			<?php if ($state['has_prices'] || isset($selected['min']) || isset($selected['max'])) : ?>
+				<fieldset class="catalog-filter-price">
+					<legend>Pris (<?php echo esc_html(get_woocommerce_currency_symbol()); ?>)</legend>
+					<label class="catalog-filter-field">Från
+						<input type="number" min="0" max="999999999.99" step="0.01" inputmode="decimal" name="bp_min" value="<?php echo esc_attr($selected['min'] ?? ''); ?>">
+					</label>
+					<label class="catalog-filter-field">Till
+						<input type="number" min="0" max="999999999.99" step="0.01" inputmode="decimal" name="bp_max" value="<?php echo esc_attr($selected['max'] ?? ''); ?>">
+					</label>
+				</fieldset>
+			<?php endif; ?>
+			<button class="button button--primary" type="submit">Visa produkter</button>
+		</form>
+	</details>
+	<?php
+	wp_print_inline_script_tag("
+		const catalogFilters = document.getElementById('catalog-filters');
+		const compactCatalog = window.matchMedia('(max-width: 58rem)');
+		catalogFilters.open = !compactCatalog.matches;
+		compactCatalog.addEventListener('change', (event) => {
+			catalogFilters.open = !event.matches;
+		});
+	");
+}
+
+function bagpicker_catalog_filter_empty() {
+	$selected = get_query_var('bagpicker_catalog_filters')['selected'];
+	?>
+	<div class="catalog-empty">
+		<h2>Inga produkter hittades</h2>
+		<?php if (isset($selected['min'], $selected['max']) && (float) $selected['min'] > (float) $selected['max']) : ?>
+			<p>Lägsta pris behöver vara lägre än eller lika med högsta pris. Justera prisintervallet eller ta bort ett prisfilter.</p>
+		<?php elseif ($selected) : ?>
+			<p>Ta bort ett filter eller välj Rensa alla för att se fler produkter.</p>
+		<?php elseif (is_search()) : ?>
+			<p>Prova ett annat sökord eller sök på ett varumärke eller modellnamn.</p>
+			<a class="text-link" href="<?php echo esc_url(wc_get_page_permalink('shop')); ?>">Visa alla produkter</a>
+		<?php else : ?>
+			<p>Välj en annan kategori eller gå till hela butiken.</p>
+		<?php endif; ?>
+	</div>
+	<?php
+}
