@@ -136,6 +136,10 @@ function bagpicker_enqueue_styles() {
 	$version = file_exists($style_path) ? (string) filemtime($style_path) : '1.0.0';
 	wp_enqueue_style('bagpicker-style', get_stylesheet_uri(), array(), $version);
 
+	if (function_exists('is_account_page') && is_account_page()) {
+		wp_enqueue_style('bagpicker-account', bagpicker_asset_url('assets/css/account.css'), array('bagpicker-style'), null);
+	}
+
 	if (bagpicker_store_page_url('cart')) {
 		wp_enqueue_script('wc-cart-fragments');
 
@@ -159,6 +163,19 @@ function bagpicker_enqueue_styles() {
 	}
 }
 add_action('wp_enqueue_scripts', 'bagpicker_enqueue_styles');
+
+add_filter('woocommerce_account_menu_items', function ($items) {
+	if (isset($items['dashboard'])) {
+		$items['dashboard'] = 'Översikt';
+	}
+	return $items;
+});
+
+add_action('woocommerce_account_content', function () {
+	if (!is_wc_endpoint_url()) {
+		echo '<h2>Översikt</h2>';
+	}
+}, 5);
 
 function bagpicker_shop_archive_setup() {
 	if (!function_exists('is_shop') || (!is_shop() && !is_product_category())) {
@@ -332,7 +349,7 @@ add_filter('woocommerce_thankyou_order_received_text', function ($text, $order) 
 }, 10, 2);
 
 add_filter('woocommerce_date_format', function ($format) {
-	return is_order_received_page() ? 'j F Y' : $format;
+	return is_order_received_page() || is_account_page() ? 'j F Y' : $format;
 });
 
 add_action('woocommerce_thankyou', function ($order_id) {
