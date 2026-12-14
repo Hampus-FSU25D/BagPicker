@@ -14,6 +14,7 @@ if (!defined('ABSPATH')) {
 
 define('BAGPICKER_PLUGIN_FILE', __FILE__);
 require_once __DIR__ . '/demo-orders.php';
+require_once __DIR__ . '/quick-build.php';
 
 function bagpicker_missing_product_image_alt($attributes, $attachment) {
 	global $product;
@@ -238,6 +239,9 @@ function bagpicker_render_product_data_panel() {
 				'desc_tip' => true,
 				'description' => 'Kort källa eller motivering för vald klassificering. Skilj tillverkaruppgifter från BagPickers bedömning.',
 			));
+			if ($product && !$product->is_type('variable') && has_term('wedgar', 'product_cat', $product->get_id())) {
+				bagpicker_render_wedge_role($product, '_bagpicker_wedge_role');
+			}
 			?>
 		</div>
 		<div class="options_group bagpicker-irons">
@@ -311,6 +315,9 @@ function bagpicker_save_product_metadata($product) {
 	}
 
 	$product->update_meta_data('_bagpicker_enabled', isset($_POST['_bagpicker_enabled']) && 'yes' === wp_unslash($_POST['_bagpicker_enabled']) ? 'yes' : 'no');
+	if (isset($_POST['_bagpicker_wedge_role'])) {
+		bagpicker_save_wedge_role($product, wp_unslash($_POST['_bagpicker_wedge_role']));
+	}
 	$iron_type_value = isset($_POST['_bagpicker_iron_type']) && is_scalar($_POST['_bagpicker_iron_type']) ? wp_unslash($_POST['_bagpicker_iron_type']) : '';
 	$iron_type = sanitize_key($iron_type_value);
 	if ($iron_type === '' || array_key_exists($iron_type, bagpicker_iron_types())) {
@@ -339,6 +346,26 @@ function bagpicker_save_product_metadata($product) {
 }
 add_action('woocommerce_admin_process_product_object', 'bagpicker_save_product_metadata');
 
+function bagpicker_render_wedge_role($product, $name) {
+	woocommerce_wp_select(array(
+		'id' => $name,
+		'name' => $name,
+		'label' => 'Dokumenterad wedge-roll',
+		'value' => $product->get_meta('_bagpicker_wedge_role'),
+		'options' => array('' => 'Ej angiven', 'sand' => 'Sandwedge', 'other' => 'Annan wedge'),
+		'description' => 'Ange rollen för det konkreta utförandet och länka specifikationskällan.',
+		'desc_tip' => true,
+	));
+}
+
+function bagpicker_save_wedge_role($product, $role) {
+	if ($role === '') {
+		$product->delete_meta_data('_bagpicker_wedge_role');
+	} elseif (in_array($role, array('sand', 'other'), true)) {
+		$product->update_meta_data('_bagpicker_wedge_role', $role);
+	}
+}
+
 function bagpicker_render_variation_metadata($loop, $variation_data, $variation) {
 	$variation_product = wc_get_product($variation->ID);
 	$enabled = $variation_product->get_meta('_bagpicker_enabled');
@@ -358,6 +385,9 @@ function bagpicker_render_variation_metadata($loop, $variation_data, $variation)
 	echo '</div>';
 	woocommerce_wp_text_input(array('id' => $name . '[source_url]', 'name' => $name . '[source_url]', 'label' => 'Specifikationskälla', 'value' => $variation_product->get_meta('_bagpicker_source_url'), 'wrapper_class' => 'form-row form-row-full', 'type' => 'url'));
 	woocommerce_wp_text_input(array('id' => $name . '[classification_source]', 'name' => $name . '[classification_source]', 'label' => 'Källa för klassificering', 'value' => $variation_product->get_meta('_bagpicker_classification_source'), 'wrapper_class' => 'form-row form-row-full'));
+	if (has_term('wedgar', 'product_cat', $variation_product->get_parent_id())) {
+		bagpicker_render_wedge_role($variation_product, $name . '[wedge_role]');
+	}
 	echo '<div class="bagpicker-variation-iron">';
 	bagpicker_render_set_clubs($name . '[set_clubs]', $clubs);
 	echo '</div>';
@@ -373,6 +403,9 @@ function bagpicker_save_variation_metadata($variation_id, $loop) {
 	$variation = wc_get_product($variation_id);
 	if (!$variation) {
 		return;
+	}
+	if (isset($posted['wedge_role'])) {
+		bagpicker_save_wedge_role($variation, $posted['wedge_role']);
 	}
 	$enabled = isset($posted['enabled']) ? sanitize_key($posted['enabled']) : 'inherit';
 	if (in_array($enabled, array('inherit', 'yes', 'no'), true)) {
@@ -404,14 +437,12 @@ function bagpicker_save_variation_metadata($variation_id, $loop) {
 add_action('woocommerce_save_product_variation', 'bagpicker_save_variation_metadata', 10, 2);
 
 /** Read metadata with explicit variation overrides and valid parent inheritance. */
-function bagpicker_get_product_data($product) {
+function bagpicker_get_product_data($product, $parent = null) {
 	$product = is_numeric($product) ? wc_get_product($product) : $product;
 	if (!$product instanceof WC_Product) {
 		return array();
 	}
-	$keys = array('enabled', 'iron_type', 'head_profile', 'set_clubs', 'source_url', 'classification_source');
 	$meta_keys = array(
-		'enabled' => '_bagpicker_enabled',
 		'iron_type' => '_bagpicker_iron_type',
 		'head_profile' => '_bagpicker_head_profile',
 		'set_clubs' => '_bagpicker_set_clubs',
@@ -419,20 +450,17 @@ function bagpicker_get_product_data($product) {
 		'classification_source' => '_bagpicker_classification_source',
 	);
 	$data = array();
-	foreach ($keys as $key) {
-		$data[$key] = $product->get_meta($meta_keys[$key], true);
+	foreach ($meta_keys as $key => $meta_key) {
+		$data[$key] = $product->get_meta($meta_key, true);
 	}
 	$variation = $product->is_type('variation');
 	if ($variation) {
-		$parent = wc_get_product($product->get_parent_id());
+		$parent = $parent ?: wc_get_product($product->get_parent_id());
 		if ($parent) {
 			foreach (array('iron_type', 'head_profile', 'set_clubs', 'source_url', 'classification_source') as $key) {
 				if (empty($data[$key])) {
 					$data[$key] = $parent->get_meta($meta_keys[$key], true);
 				}
-			}
-			if (!metadata_exists('post', $product->get_id(), '_bagpicker_enabled')) {
-				$data['enabled'] = $parent->get_meta('_bagpicker_enabled') ?: 'no';
 			}
 		}
 		$variation_attributes = $product->get_variation_attributes();
@@ -454,7 +482,15 @@ function bagpicker_get_product_data($product) {
 	} else {
 		$data['loft'] = bagpicker_numeric_loft($product->get_attribute('pa_loft'));
 	}
+	$data['enabled'] = bagpicker_recommendation_status($product, $parent);
 	return $data;
+}
+
+function bagpicker_recommendation_status($product, $parent) {
+	if ($parent && $product->is_type('variation') && !metadata_exists('post', $product->get_id(), '_bagpicker_enabled')) {
+		return $parent->get_meta('_bagpicker_enabled') ?: 'no';
+	}
+	return $product->get_meta('_bagpicker_enabled');
 }
 
 function bagpicker_numeric_loft($value) {
