@@ -14,15 +14,10 @@ if (!in_array($selected, array_column($recommendations, 'strategy'), true)) {
 }
 $physical = array_map('bagpicker_quick_build_physical_clubs', $recommendations);
 $base_keys = array_column($physical[0], 'key');
-$preference = array('forgiving' => 'Förlåtande', 'balanced' => 'Balanserad', 'control' => 'Kontroll')[$profile['preference']];
-$hcp = $profile['handicap'];
-$handicap = $hcp === null ? 'Nybörjare utan HCP' : 'HCP ' . ($hcp < 0 ? '+' : '') . str_replace('.', ',', (string) abs($hcp));
-$bag = $profile['include_bag'] ? ($profile['bag_type'] ? 'Golfbag önskas · ' . bagpicker_quick_build_bag_label($profile['bag_type']) : 'Golfbag önskas') : 'Utan golfbag';
 $purchase_disabled = empty($state['result_id']) || !empty($state['outdated']);
 ?>
 <section class="quick-build__results" aria-labelledby="qb-result-title" data-result-form="<?php echo esc_attr(wp_json_encode($state['result_form'] ?? null)); ?>">
 	<h2 id="qb-result-title" tabindex="-1">Dina utrustningsförslag</h2>
-	<p class="quick-build__profile"><?php echo esc_html(implode(' · ', array(bagpicker_quick_build_price($budget), $handicap, $profile['handedness'] === 'left' ? 'Vänsterfattad' : 'Högerfattad', $preference, $bag))); ?></p>
 	<p class="quick-build__notice quick-build__stale" role="status" <?php if (empty($state['outdated'])) : ?>hidden<?php endif; ?>>Formuläret har ändrats. Visa nya utrustningsförslag eller återställ dina tidigare val innan du lägger till en uppsättning.</p>
 	<?php if ($feedback && $feedback['status'] !== 'outdated') : ?>
 		<div id="qb-cart-feedback" class="quick-build__notice" tabindex="-1">
@@ -63,29 +58,14 @@ $purchase_disabled = empty($state['result_id']) || !empty($state['outdated']);
 	<?php bagpicker_quick_build_club_symbols(); ?>
 	<div class="quick-build__result-grid">
 		<?php foreach ($recommendations as $index => $recommendation) :
-			$description = match ($recommendation['strategy']) {
-				'value' => 'Ett prisvärt grundset med de viktigaste klubborna.',
-				'complete' => 'Så många användbara klubbval som ryms i budgeten, upp till 14 klubbor.',
-				default => 'Klubbval för långa slag, inspel och närspel.',
-			};
-			$club_delta = $recommendation['club_count'] - $baseline['club_count'];
-			$change = match ($club_delta) {
-				1 => '1 klubb till',
-				-1 => '1 klubb färre',
-				0 => 'Andra klubbval',
-				default => sprintf('%d %s', abs($club_delta), $club_delta > 0 ? 'fler klubbor' : 'färre klubbor'),
-			};
-			$delta = $recommendation['total_ore'] - $baseline['total_ore'];
+			$description = $index === 0 ? 'De viktigaste klubborna för rundan.' : bagpicker_quick_build_card_difference($baseline, $recommendation, $categories);
 			?>
 			<article class="quick-build__result">
 				<h3><?php echo esc_html($recommendation['label']); ?></h3>
-				<p><?php echo esc_html($description); ?></p>
 				<p class="quick-build__total"><?php echo esc_html(bagpicker_quick_build_price($recommendation['total_ore'])); ?></p>
 				<p class="quick-build__card-meta"><?php echo esc_html(bagpicker_quick_build_price($recommendation['remaining_ore'])); ?> kvar av budgeten</p>
 				<?php bagpicker_quick_build_club_count($recommendation['club_count']); ?>
-				<?php if ($index > 0) : ?>
-					<p class="quick-build__card-delta"><?php echo esc_html($change . ' · ' . ($delta === 0 ? 'samma pris som' : bagpicker_quick_build_price(abs($delta)) . ($delta > 0 ? ' mer än' : ' mindre än')) . ' ' . $base_label); ?></p>
-				<?php endif; ?>
+				<p class="quick-build__card-delta"><?php echo esc_html($description); ?></p>
 				<div class="quick-build__card-action">
 					<button class="button button--primary" type="submit" form="qb-build-form" name="qb_cart" value="<?php echo esc_attr($recommendation['strategy']); ?>" <?php disabled($purchase_disabled); ?>>Lägg i varukorgen<span class="screen-reader-text"> – <?php echo esc_html($recommendation['label']); ?></span></button>
 					<a href="#qb-plan-<?php echo esc_attr($recommendation['strategy']); ?>">Visa utrustningen<span class="screen-reader-text"> – <?php echo esc_html($recommendation['label']); ?></span></a>
@@ -93,18 +73,29 @@ $purchase_disabled = empty($state['result_id']) || !empty($state['outdated']);
 			</article>
 		<?php endforeach; ?>
 	</div>
-	<p class="quick-build__options-note">Du får spela med upp till 14 klubbor. En mindre uppsättning räcker ofta bra när du börjar spela.</p>
-	<?php if ($columns < count(bagpicker_quick_build_strategies())) : ?>
-		<p class="quick-build__options-note">När flera strategier ger samma uppsättning visas den bara en gång.</p>
-		<?php if ($completion_message && !in_array('complete', array_column($recommendations, 'strategy'), true)) : ?>
-			<p class="quick-build__options-note"><?php echo esc_html($completion_message); ?></p>
-		<?php endif; ?>
+	<?php if ($completion_message && !in_array('complete', array_column($recommendations, 'strategy'), true)) : ?>
+		<p class="quick-build__options-note"><?php echo esc_html($completion_message); ?></p>
 	<?php endif; ?>
 
+	<section class="quick-build__detail" aria-labelledby="qb-detail-title">
+		<h3 id="qb-detail-title">Utrustning</h3>
+		<?php if ($columns > 1) : ?>
+			<nav class="quick-build__detail-nav" aria-label="Välj utrustningsförslag">
+				<?php foreach ($recommendations as $recommendation) : ?>
+					<a href="#qb-plan-<?php echo esc_attr($recommendation['strategy']); ?>"><?php echo esc_html($recommendation['label']); ?></a>
+				<?php endforeach; ?>
+			</nav>
+		<?php endif; ?>
+		<?php foreach ($recommendations as $index => $recommendation) :
+			require __DIR__ . '/quick-build-detail.php';
+		endforeach; ?>
+	</section>
+
 	<?php if ($columns > 1) : ?>
-		<section class="quick-build__differences" aria-labelledby="qb-differences-title">
-			<h3 id="qb-differences-title">Vad skiljer förslagen?</h3>
-			<p>Här ser du vilka klubbval som skiljer sig från <?php echo esc_html($base_label); ?>.</p>
+		<details class="quick-build__comparison quick-build__explanation">
+			<summary id="qb-comparison-title">Visa fullständig jämförelse</summary>
+			<label class="quick-build__check quick-build__difference-control" hidden><input type="checkbox" id="qb-only-differences"> Visa endast skillnader</label>
+			<p>Skillnader från <?php echo esc_html($base_label); ?></p>
 			<?php foreach (array_slice($recommendations, 1, null, true) as $index => $recommendation) :
 				$changes = bagpicker_quick_build_changes($baseline['items'], $recommendation['items']);
 				$gaps = $recommendation['loft_analysis']['wedge_gaps'];
@@ -142,29 +133,8 @@ $purchase_disabled = empty($state['result_id']) || !empty($state['outdated']);
 					</div>
 				</div>
 			<?php endforeach; ?>
-		</section>
-	<?php endif; ?>
 
-	<section class="quick-build__detail" aria-labelledby="qb-detail-title">
-		<h3 id="qb-detail-title">Titta närmare på utrustningen</h3>
-		<?php if ($columns > 1) : ?>
-			<nav class="quick-build__detail-nav" aria-label="Välj utrustningsförslag">
-				<?php foreach ($recommendations as $recommendation) : ?>
-					<a href="#qb-plan-<?php echo esc_attr($recommendation['strategy']); ?>"><?php echo esc_html($recommendation['label']); ?></a>
-				<?php endforeach; ?>
-			</nav>
-		<?php endif; ?>
-		<?php foreach ($recommendations as $index => $recommendation) :
-			require __DIR__ . '/quick-build-detail.php';
-		endforeach; ?>
-	</section>
-
-	<?php if ($columns > 1) : ?>
-		<details class="quick-build__comparison quick-build__explanation">
-			<summary id="qb-comparison-title">Visa fullständig jämförelse</summary>
-			<label class="quick-build__check quick-build__difference-control" hidden><input type="checkbox" id="qb-only-differences"> Visa endast skillnader</label>
-			<p id="qb-comparison-help">Markerade rader visar skillnader. På en smal skärm kan du rulla tabellen i sidled.</p>
-			<div class="quick-build__comparison-scroll" role="region" aria-labelledby="qb-comparison-title" aria-describedby="qb-comparison-help" tabindex="0">
+			<div class="quick-build__comparison-scroll" role="region" aria-labelledby="qb-comparison-title" tabindex="0">
 				<table>
 					<thead><tr><th scope="col">Utrustning</th><?php foreach ($recommendations as $recommendation) : ?><th scope="col"><?php echo esc_html($recommendation['label']); ?></th><?php endforeach; ?></tr></thead>
 					<tbody>

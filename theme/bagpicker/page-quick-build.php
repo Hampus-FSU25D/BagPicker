@@ -10,7 +10,6 @@ get_header();
 <main id="main" class="site-main quick-build">
 	<header class="quick-build__intro">
 		<h1>Quick Build</h1>
-		<p>Hitta en komplett uppsättning golfklubbor utifrån din budget, ditt handicap och vad du prioriterar.</p>
 	</header>
 
 	<?php if ($state['notice'] || ($result && $result['status'] !== 'ok')) : ?>
@@ -37,6 +36,19 @@ get_header();
 		</section>
 	<?php endif; ?>
 
+	<?php if ($recommendations) :
+		$profile = $result['profile'];
+		$hcp = $profile['handicap'];
+		$handicap = $hcp === null ? 'Nybörjare utan handicap' : 'HCP ' . ($hcp < 0 ? '+' : '') . str_replace('.', ',', (string) abs($hcp));
+		$preference = array('forgiving' => 'Förlåtande', 'balanced' => 'Balanserad', 'control' => 'Kontroll')[$profile['preference']];
+		$bag = !$profile['include_bag'] ? 'Utan golfbag' : ($profile['bag_type'] ? bagpicker_quick_build_bag_label($profile['bag_type']) : 'Golfbag önskas');
+		?>
+		<details class="quick-build__profile-editor" <?php if (!empty($state['outdated']) || $failures) : ?>open<?php endif; ?>>
+			<summary>
+				<span class="quick-build__profile-action">Ändra spelarprofil</span>
+				<span class="quick-build__profile"><?php echo esc_html(implode(' · ', array(bagpicker_quick_build_price($profile['budget_ore']), $handicap, $profile['handedness'] === 'left' ? 'Vänsterfattad' : 'Högerfattad', $preference, $bag))); ?></span>
+			</summary>
+	<?php endif; ?>
 	<form id="qb-build-form" class="quick-build__form" method="post" action="<?php echo esc_url(bagpicker_quick_build_url()); ?>" novalidate>
 		<input type="hidden" name="qb_form" value="<?php echo esc_attr($state['form_id']); ?>">
 		<input type="hidden" name="qb_issued" value="<?php echo esc_attr($state['issued']); ?>">
@@ -105,12 +117,13 @@ get_header();
 		</div>
 		<div class="quick-build__submit">
 			<button class="button button--primary" type="submit">Visa utrustningsförslag</button>
-			<p>Du får allmänna råd om utrustning. För råd utifrån din sving behövs individuell utprovning.</p>
 		</div>
 	</form>
 
-	<?php if ($recommendations) {
-		require __DIR__ . '/quick-build-result-view.php';
-	} ?>
+	<?php if ($recommendations) : ?>
+		</details>
+		<?php require __DIR__ . '/quick-build-result-view.php'; ?>
+	<?php endif; ?>
+	<p class="quick-build__fitting">BagPicker ger allmänna utrustningsförslag. Personlig utprovning görs individuellt.</p>
 </main>
 <?php get_footer(); ?>

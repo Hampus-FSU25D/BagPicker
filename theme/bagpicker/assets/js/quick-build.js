@@ -1,5 +1,4 @@
-{
-	const form = document.querySelector('.quick-build__form');
+function setupQuickBuild(form) {
 	const budget = form.elements.budget;
 	const presets = form.querySelector('.quick-build__presets');
 	const buttons = presets.querySelectorAll('button[data-budget]');
@@ -110,4 +109,77 @@
 	if (cartFeedback?.querySelector('[data-qb-cart-link]')) {
 		window.jQuery?.(document.body).trigger('wc_fragment_refresh');
 	}
+}
+
+const quickBuildForm = document.querySelector('.quick-build__form');
+if (quickBuildForm) setupQuickBuild(quickBuildForm);
+
+{
+	let active;
+	let pinned = false;
+
+	function closeHelp() {
+		if (!active) return;
+		active.popup.hidden = true;
+		active = null;
+		pinned = false;
+	}
+
+	function positionHelp() {
+		if (!active) return;
+		const rect = active.trigger.getBoundingClientRect();
+		if (!rect.width || rect.bottom < 0 || rect.top > window.innerHeight) {
+			closeHelp();
+			return;
+		}
+		const { offsetWidth, offsetHeight } = active.popup;
+		const left = Math.max(12, Math.min(rect.left, window.innerWidth - offsetWidth - 12));
+		const top = rect.bottom + offsetHeight + 8 <= window.innerHeight
+			? rect.bottom
+			: Math.max(8, rect.top - offsetHeight);
+		active.popup.style.left = left + 'px';
+		active.popup.style.top = top + 'px';
+	}
+
+	for (const container of document.querySelectorAll('[data-context-help]')) {
+		const trigger = container.querySelector('button');
+		const popup = document.getElementById(trigger.getAttribute('aria-describedby'));
+
+		function openHelp() {
+			if (active?.trigger !== trigger) {
+				closeHelp();
+				active = { trigger, popup };
+				popup.hidden = false;
+				positionHelp();
+			}
+		}
+
+		container.addEventListener('pointerenter', (event) => {
+			if (event.pointerType === 'mouse') openHelp();
+		});
+		container.addEventListener('pointerleave', () => {
+			if (active?.trigger === trigger && !pinned && document.activeElement !== trigger) closeHelp();
+		});
+		trigger.addEventListener('focus', openHelp);
+		trigger.addEventListener('blur', () => {
+			if (active?.trigger === trigger) closeHelp();
+		});
+		trigger.addEventListener('click', () => {
+			if (active?.trigger === trigger && pinned) closeHelp();
+			else {
+				openHelp();
+				pinned = Boolean(active);
+			}
+		});
+	}
+
+	document.addEventListener('pointerdown', (event) => {
+		if (active && !active.trigger.parentElement.contains(event.target)) closeHelp();
+	});
+	document.addEventListener('keydown', (event) => {
+		if (event.key === 'Escape' && active) closeHelp();
+	});
+	window.addEventListener('scroll', positionHelp, { passive: true });
+	window.addEventListener('resize', positionHelp);
+	window.addEventListener('hashchange', closeHelp);
 }
