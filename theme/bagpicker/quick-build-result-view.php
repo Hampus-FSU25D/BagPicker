@@ -6,7 +6,9 @@ $rows = bagpicker_quick_build_equipment_rows($recommendations);
 $columns = count($recommendations);
 $feedback = $state['cart_feedback'] ?? null;
 $baseline = $recommendations[0];
+$base_label = $baseline['label'];
 $base_items = array_column($baseline['items'], null, 'role');
+$completion_message = bagpicker_quick_build_completion_message($result['completion']);
 $selected = $feedback['strategy'] ?? $baseline['strategy'];
 if (!in_array($selected, array_column($recommendations, 'strategy'), true)) {
 	$selected = $baseline['strategy'];
@@ -62,35 +64,28 @@ $purchase_disabled = empty($state['result_id']) || !empty($state['outdated']);
 	<?php bagpicker_quick_build_club_symbols(); ?>
 	<div class="quick-build__result-grid">
 		<?php foreach ($recommendations as $index => $recommendation) :
-			$items = array_column($recommendation['items'], null, 'role');
-			$description = 'Klubbval för både långa slag och närspel.';
-			$change = '';
-			if ($recommendation['strategy'] === 'iron_focused') {
-				$added = $items['irons']['club_count'] - $base_items['irons']['club_count'];
-				$description = 'För dig som vill ha fler järn att välja mellan.';
-				if ($added > 0) {
-					$change = $added === 1 ? 'Ett extra järn' : sprintf('%d extra järn', $added);
-				}
-			} elseif ($recommendation['strategy'] === 'short_game_focused') {
-				$description = 'För dig som vill ha fler klubbval nära green.';
-				$base_wedges = array_column(array_filter($baseline['items'], static fn($item) => $item['category'] === 'wedgar'), 'loft');
-				foreach (array('high_wedge', 'extra_wedge', 'wedges') as $role) {
-					if (isset($items[$role]['loft']) && !in_array($items[$role]['loft'], $base_wedges, true)) {
-						$change = (count($recommendation['loft_analysis']['wedge_gaps']) > count($baseline['loft_analysis']['wedge_gaps']) ? 'En extra wedge på ' : 'Wedge på ')
-							. bagpicker_product_loft_label($items[$role]['loft']);
-						break;
-					}
-				}
-			}
+			$description = match ($recommendation['strategy']) {
+				'value' => 'Ett prisvärt grundset med de viktigaste klubborna.',
+				'complete' => 'Så många användbara klubbval som ryms i budgeten, upp till 14 klubbor.',
+				default => 'Klubbval för långa slag, inspel och närspel.',
+			};
+			$club_delta = $recommendation['club_count'] - $baseline['club_count'];
+			$change = match ($club_delta) {
+				1 => '1 klubb till',
+				-1 => '1 klubb färre',
+				0 => 'Andra klubbval',
+				default => sprintf('%d %s', abs($club_delta), $club_delta > 0 ? 'fler klubbor' : 'färre klubbor'),
+			};
 			$delta = $recommendation['total_ore'] - $baseline['total_ore'];
 			?>
 			<article class="quick-build__result">
 				<h3><?php echo esc_html($recommendation['label']); ?></h3>
 				<p><?php echo esc_html($description); ?></p>
 				<p class="quick-build__total"><?php echo esc_html(bagpicker_quick_build_price($recommendation['total_ore'])); ?></p>
-				<p class="quick-build__card-meta"><?php echo esc_html(sprintf('%d klubbor · %s kvar', $recommendation['club_count'], bagpicker_quick_build_price($recommendation['remaining_ore']))); ?></p>
+				<p class="quick-build__card-meta"><?php echo esc_html(bagpicker_quick_build_price($recommendation['remaining_ore'])); ?> kvar av budgeten</p>
+				<?php bagpicker_quick_build_club_count($recommendation['club_count']); ?>
 				<?php if ($index > 0) : ?>
-					<p class="quick-build__card-delta"><?php echo esc_html(($change ?: 'Andra klubbval') . ' · ' . ($delta === 0 ? 'samma pris som' : bagpicker_quick_build_price(abs($delta)) . ($delta > 0 ? ' mer än' : ' mindre än')) . ' Balanserad'); ?></p>
+					<p class="quick-build__card-delta"><?php echo esc_html($change . ' · ' . ($delta === 0 ? 'samma pris som' : bagpicker_quick_build_price(abs($delta)) . ($delta > 0 ? ' mer än' : ' mindre än')) . ' ' . $base_label); ?></p>
 				<?php endif; ?>
 				<div class="quick-build__card-action">
 					<button class="button button--primary" type="submit" form="qb-build-form" name="qb_cart" value="<?php echo esc_attr($recommendation['strategy']); ?>" <?php disabled($purchase_disabled); ?>>Lägg i varukorgen<span class="screen-reader-text"> – <?php echo esc_html($recommendation['label']); ?></span></button>
@@ -99,11 +94,18 @@ $purchase_disabled = empty($state['result_id']) || !empty($state['outdated']);
 			</article>
 		<?php endforeach; ?>
 	</div>
+	<p class="quick-build__options-note">Du får spela med upp till 14 klubbor. En mindre uppsättning räcker ofta bra när du börjar spela.</p>
+	<?php if ($columns < count(bagpicker_quick_build_strategies())) : ?>
+		<p class="quick-build__options-note">När flera strategier ger samma uppsättning visas den bara en gång.</p>
+		<?php if ($completion_message && !in_array('complete', array_column($recommendations, 'strategy'), true)) : ?>
+			<p class="quick-build__options-note"><?php echo esc_html($completion_message); ?></p>
+		<?php endif; ?>
+	<?php endif; ?>
 
 	<?php if ($columns > 1) : ?>
 		<section class="quick-build__differences" aria-labelledby="qb-differences-title">
 			<h3 id="qb-differences-title">Vad skiljer förslagen?</h3>
-			<p>Balanserad är utgångspunkten. Ett högre pris ger andra val, och det enklare förslaget kan räcka långt.</p>
+			<p>Här ser du vilka klubbval som skiljer sig från <?php echo esc_html($base_label); ?>.</p>
 			<?php foreach (array_slice($recommendations, 1, null, true) as $index => $recommendation) :
 				$changed = array_filter($physical[$index], static fn($club) => !in_array($club['key'], $base_keys, true));
 				$models = array();
@@ -130,7 +132,7 @@ $purchase_disabled = empty($state['result_id']) || !empty($state['outdated']);
 						<?php if ($gaps && $base_gaps && array_column($gaps, 'gap') !== array_column($base_gaps, 'gap')) : ?>
 							<p><?php echo esc_html(sprintf('Loftsteg från PW förändras från %s till %s.', bagpicker_quick_build_gap_sizes($base_gaps), bagpicker_quick_build_gap_sizes($gaps))); ?></p>
 						<?php endif; ?>
-						<?php if (!$changed && !$models && $gaps === $base_gaps) : ?><p>Samma klubbuppsättning som Balanserad.</p><?php endif; ?>
+						<?php if (!$changed && !$models && $gaps === $base_gaps) : ?><p>Samma klubbval som <?php echo esc_html($base_label); ?>.</p><?php endif; ?>
 					</div>
 				</div>
 			<?php endforeach; ?>

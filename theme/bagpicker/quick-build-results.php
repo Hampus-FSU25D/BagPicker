@@ -85,6 +85,35 @@ function bagpicker_quick_build_utilization($recommendation, $budget) {
 	return number_format_i18n(100 * $recommendation['total_ore'] / $budget, 1) . ' %';
 }
 
+function bagpicker_quick_build_club_count($count) {
+	?>
+	<div class="quick-build__club-count">
+		<strong><?php echo esc_html(sprintf('%d av 14 klubbor', $count)); ?></strong>
+		<span class="quick-build__club-slots" aria-hidden="true">
+			<?php for ($slot = 1; $slot <= 14; $slot++) : ?>
+				<span<?php echo $slot <= $count ? ' class="is-filled"' : ''; ?>></span>
+			<?php endfor; ?>
+		</span>
+	</div>
+	<?php
+}
+
+function bagpicker_quick_build_completion_message($completion) {
+	if ($completion['status'] === 'budget') {
+		return sprintf('Inom din budget ryms upp till %d klubbor. Den billigaste passande uppsättningen med 14 klubbor kostar %s.',
+			$completion['club_count'], bagpicker_quick_build_price($completion['minimum_ore']));
+	}
+	if ($completion['status'] === 'preference') {
+		return sprintf('Med järn som stämmer med dina valda klubbegenskaper kan vi sätta ihop %d användbara klubbor. En uppsättning med 14 kräver ett annat slags järnset.',
+			$completion['club_count']);
+	}
+	if ($completion['status'] === 'catalog') {
+		return sprintf('Med de köpbara järnseten, långa klubborna och wedgarna i din fattning går det att kombinera upp till %d klubbor med användbara klubbval.%s',
+			$completion['club_count'], $completion['stock_limited'] ? ' Vissa utföranden har begränsat lager.' : '');
+	}
+	return '';
+}
+
 function bagpicker_quick_build_wedge_chain($gaps) {
 	if (!$gaps) {
 		return 'Wedgekedjan saknar loftunderlag.';

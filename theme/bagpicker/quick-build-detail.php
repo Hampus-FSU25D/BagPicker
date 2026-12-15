@@ -18,8 +18,12 @@ $notes = array_diff($recommendation['warnings'], $analysis['warnings'], array('G
 <div class="quick-build__plan<?php echo $recommendation['strategy'] === $selected ? ' is-default' : ''; ?>" id="qb-plan-<?php echo esc_attr($recommendation['strategy']); ?>" tabindex="-1">
 	<header class="quick-build__plan-header">
 		<h4><?php echo esc_html($recommendation['label']); ?></h4>
-		<p><?php echo esc_html(sprintf('%d klubbor · %s', $recommendation['club_count'], bagpicker_quick_build_price($recommendation['total_ore']))); ?></p>
+		<p><?php echo esc_html(bagpicker_quick_build_price($recommendation['total_ore'])); ?></p>
 	</header>
+	<?php bagpicker_quick_build_club_count($recommendation['club_count']); ?>
+	<?php if ($recommendation['strategy'] === 'complete' && $completion_message) : ?>
+		<p class="quick-build__rack-note"><?php echo esc_html($completion_message); ?></p>
+	<?php endif; ?>
 
 	<ul class="quick-build__club-rack" role="list" aria-label="Klubbor i uppsättningen">
 		<?php foreach ($physical[$index] as $club) :
@@ -28,11 +32,11 @@ $notes = array_diff($recommendation['warnings'], $analysis['warnings'], array('G
 			<li<?php echo $is_changed ? ' class="is-changed"' : ''; ?>>
 				<?php bagpicker_quick_build_club_icon($club['category']); ?>
 				<span aria-hidden="true"><?php echo esc_html($club['label']); ?></span>
-				<span class="screen-reader-text"><?php echo esc_html($club['label'] . ' · ' . $club['name'] . ($is_changed ? ' · Tillagd eller ändrad jämfört med Balanserad' : '')); ?></span>
+				<span class="screen-reader-text"><?php echo esc_html($club['label'] . ' · ' . $club['name'] . ($is_changed ? ' · Tillagd eller ändrad jämfört med ' . $base_label : '')); ?></span>
 			</li>
 		<?php endforeach; ?>
 	</ul>
-	<p class="quick-build__rack-note">Varje järn räknas som en klubba. Järnsetet köps som en produkt.<?php if ($club_delta) : ?> <span>Markerade klubbor har lagts till eller ändrats jämfört med Balanserad.</span><?php endif; ?></p>
+	<p class="quick-build__rack-note">Varje järn räknas som en klubba. Järnsetet köps som en produkt.<?php if ($club_delta) : ?> <span>Markerade klubbor har lagts till eller ändrats jämfört med <?php echo esc_html($base_label); ?>.</span><?php endif; ?></p>
 	<?php if (isset($items['extra_long'])) : ?>
 		<p class="quick-build__rack-note">De två långa klubborna ger fler steg i loft mellan utslagsklubban och järnsetet.</p>
 	<?php endif; ?>
@@ -112,7 +116,13 @@ $notes = array_diff($recommendation['warnings'], $analysis['warnings'], array('G
 			<strong>Bra att veta</strong>
 			<ul>
 				<?php if ($items['tee']['category'] !== 'drivers') : ?>
-					<li><?php echo esc_html(bagpicker_quick_build_name($items['tee']['name'])); ?> används för utslag. <?php echo isset($result['minimum_driver_ore']) ? 'En komplett uppsättning med driver kostar mer än din budget.' : 'En komplett uppsättning med driver saknas i det tillgängliga sortimentet.'; ?></li>
+					<li><?php echo esc_html(bagpicker_quick_build_name($items['tee']['name'])); ?> används för utslag.
+						<?php if (isset($result['minimum_driver_ore']) && $result['minimum_driver_ore'] <= $budget) : ?>
+							Det ger plats för fler användbara klubbor inom budgeten.
+						<?php else : ?>
+							<?php echo isset($result['minimum_driver_ore']) ? 'En uppsättning med driver kostar mer än din budget.' : 'Det tillgängliga sortimentet innehåller en uppsättning med en annan utslagsklubba.'; ?>
+						<?php endif; ?>
+					</li>
 				<?php endif; ?>
 				<?php if ($analysis['missing']) : ?><li>Loft saknas för några klubbor. Du hittar dem i den fullständiga loftöversikten.</li><?php endif; ?>
 				<?php if ($overlap) : ?><li>Några klubbor har samma loft. De kan ändå ha olika användning. Du hittar dem i den fullständiga loftöversikten.</li><?php endif; ?>

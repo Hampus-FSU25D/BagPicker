@@ -14,7 +14,7 @@ function bagpicker_submit_quick_build_cart($state, $session) {
 	$choice = bagpicker_quick_build_post_value('qb_cart');
 	$confirmation = str_starts_with($choice, 'confirm:');
 	$strategy = $confirmation ? substr($choice, 8) : $choice;
-	$valid_strategy = in_array($strategy, array('balanced', 'iron_focused', 'short_game_focused'), true);
+	$valid_strategy = isset(bagpicker_quick_build_strategies()[$strategy]);
 	$selection = wp_is_uuid($id, 4) ? get_transient('bp_qb_selection_' . $id) : false;
 	$cart = function_exists('WC') ? WC()->cart : null;
 	$owner = $cart && WC()->session ? bagpicker_quick_build_cart_owner($session) : '';

@@ -246,6 +246,44 @@
 	font-size: .85rem;
 }
 
+.quick-build__club-count {
+	display: grid;
+	width: min(100%, 12rem);
+	gap: .3rem;
+	margin-block: .45rem .3rem;
+	font-size: .83rem;
+}
+
+.quick-build__club-slots {
+	display: grid;
+	grid-template-columns: repeat(14, minmax(0, 1fr));
+	gap: .24rem;
+}
+
+.quick-build__club-slots span {
+	height: .35rem;
+	border-radius: 2px;
+	background: var(--color-line);
+}
+
+.quick-build__club-slots .is-filled {
+	background: var(--color-forest);
+}
+
+.quick-build__result:first-child .quick-build__club-slots span {
+	background: color-mix(in srgb, var(--color-forest) 70%, var(--color-mint));
+}
+
+.quick-build__result:first-child .quick-build__club-slots .is-filled {
+	background: var(--color-mint);
+}
+
+.quick-build .quick-build__options-note {
+	margin-block: .6rem 0;
+	color: var(--color-muted);
+	font-size: .84rem;
+}
+
 .quick-build__result .quick-build__card-delta {
 	margin-top: .35rem;
 	font-size: .82rem;
