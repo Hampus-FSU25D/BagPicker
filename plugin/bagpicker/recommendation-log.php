@@ -56,7 +56,11 @@ function bagpicker_render_log() {
 		}
 		$status = $event['data']['result']['status'] ?? '';
 		$label = array('ok' => 'Förslag skapat', 'invalid_input' => 'Ogiltiga indata', 'insufficient_budget' => 'Otillräcklig budget',
-			'missing_equipment' => 'Utrustning saknas', 'catalog_unavailable' => 'Katalogen är otillgänglig')[$status] ?? $event['operation'];
+			'missing_equipment' => 'Utrustning saknas', 'catalog_unavailable' => 'Katalogen är otillgänglig',
+			'added' => 'Uppsättning tillagd', 'price_confirmation' => 'Prisändring väntar på godkännande',
+			'addition_failed' => 'Tillägg misslyckades', 'unavailable' => 'Artikel otillgänglig',
+			'over_budget' => 'Varukorgen avvisad på grund av pris', 'invalid_or_expired' => 'Ogiltigt eller utgånget förslag',
+			'outdated' => 'Inaktuellt förslag', 'catalog_changed' => 'Utförandet har ändrats')[$status] ?? $event['operation'];
 		printf('<details><summary>%s · %s · %s</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">%s</pre></details>',
 			esc_html(get_date_from_gmt($post->post_date_gmt, 'Y-m-d H:i:s')), esc_html($label), esc_html($event['operation_id']),
 			esc_html(wp_json_encode($event, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)));

@@ -92,6 +92,7 @@ function bagpicker_quick_build_candidate($parent, $unit, $category, $input) {
 		'variation_id' => $variation ? $unit->get_id() : null,
 		'name' => $parent->get_name(),
 		'configuration' => $variation ? wc_get_formatted_variation($unit, true, true) : '',
+		'attributes' => $variation ? $unit->get_variation_attributes() : array(),
 		'category' => $category,
 		'handedness' => $hand,
 		'price_ore' => $price,

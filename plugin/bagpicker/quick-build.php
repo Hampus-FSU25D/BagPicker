@@ -6,6 +6,7 @@ if (!defined('ABSPATH')) {
 
 require_once __DIR__ . '/quick-build-catalog.php';
 require_once __DIR__ . '/recommendation-log.php';
+require_once __DIR__ . '/quick-build-cart.php';
 
 const BAGPICKER_QUICK_BUILD_RULES = '1.0.0';
 
@@ -14,7 +15,7 @@ const BAGPICKER_QUICK_BUILD_RULES = '1.0.0';
  * Input keys: budget, handicap (null for a beginner), handedness (right/left),
  * preference (forgiving/balanced/control), include_bag and bag_type (carry/stand/cart).
  */
-function bagpicker_quick_build(array $request) {
+function bagpicker_quick_build(array $request, $recommendation_id = null) {
 	[$input, $errors] = bagpicker_quick_build_input($request);
 	$result = array(
 		'rule_version' => BAGPICKER_QUICK_BUILD_RULES,
@@ -32,7 +33,7 @@ function bagpicker_quick_build(array $request) {
 		$result['status'] = 'catalog_unavailable';
 		$result['failures']['catalog'] = 'En WooCommerce-katalog i SEK behövs för att skapa ett förslag.';
 	}
-	$logged = bagpicker_log_event('quick_build', array('input' => $input, 'catalog' => $audit, 'result' => $result));
+	$logged = bagpicker_log_event('quick_build', array('recommendation_id' => $recommendation_id, 'input' => $input, 'catalog' => $audit, 'result' => $result));
 	if (is_wp_error($logged)) {
 		$result['warnings'][] = 'Rekommendationsloggen kunde inte sparas.';
 	}
