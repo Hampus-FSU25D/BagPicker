@@ -195,7 +195,7 @@
 }
 
 .quick-build__results h2 {
-	margin: 0 0 1rem;
+	margin: 0 0 .4rem;
 	color: var(--color-forest);
 	font-size: clamp(1.45rem, 3.5vw, 2.2rem);
 	letter-spacing: -.025em;
@@ -203,9 +203,10 @@
 
 .quick-build__result-grid {
 	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
 	gap: 1rem;
 	align-items: start;
+	margin-top: 1rem;
 }
 
 .quick-build__result {
@@ -234,9 +235,59 @@
 	font-variant-numeric: tabular-nums;
 }
 
+.quick-build__profile {
+	color: var(--color-muted);
+	font-size: .92rem;
+}
+
+.quick-build__result-grid:has(> :only-child) {
+	grid-template-columns: minmax(0, 38rem);
+}
+
+#qb-cart-feedback,
+.quick-build__stale {
+	margin-block: 1rem;
+}
+
+#qb-cart-feedback h3 {
+	margin-top: 0;
+}
+
+#qb-cart-feedback .button {
+	margin-top: .7rem;
+}
+
+.quick-build__card-action {
+	display: grid;
+	align-content: start;
+	gap: .85rem;
+	padding: .9rem 1rem;
+	border-bottom: 1px solid var(--color-line);
+	font-size: .91rem;
+}
+
+.quick-build__card-action p {
+	min-height: 3.2em;
+}
+
+.quick-build__card-action .button,
+#qb-cart-feedback button {
+	cursor: pointer;
+}
+
+.quick-build button[name="qb_cart"]:disabled,
+.quick-build button[name="qb_cart"][aria-disabled="true"] {
+	opacity: .65;
+	cursor: default;
+}
+
+.quick-build [hidden] {
+	display: none;
+}
+
 .quick-build__items {
 	margin: 0;
-	padding: 0 1rem;
+	padding: 0;
 	list-style: none;
 }
 
@@ -283,6 +334,145 @@
 	cursor: pointer;
 }
 
+.quick-build__explanation[open] summary {
+	margin-bottom: .65rem;
+}
+
+.quick-build__explanation p {
+	margin-block: .55rem;
+}
+
+.quick-build__budget-list {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: .25rem .4rem;
+	margin-block: .5rem;
+}
+
+.quick-build__budget-list dd {
+	margin: 0;
+	font-variant-numeric: tabular-nums;
+	text-align: right;
+}
+
+.quick-build__common-warnings,
+.quick-build__comparison {
+	margin-top: 1.5rem;
+}
+
+.quick-build__comparison h3 {
+	margin: 0 0 .3rem;
+	color: var(--color-forest);
+	font-size: 1.35rem;
+}
+
+.quick-build__comparison p {
+	color: var(--color-muted);
+	font-size: .9rem;
+}
+
+.quick-build__comparison-scroll {
+	max-width: 100%;
+	overflow-x: auto;
+	margin-top: .6rem;
+	border: 1px solid var(--color-line);
+	border-radius: 8px;
+	background: var(--color-white);
+}
+
+.quick-build__comparison-scroll:focus-visible {
+	outline: 2px solid var(--color-focus);
+	outline-offset: 3px;
+}
+
+.quick-build__comparison table {
+	width: 100%;
+	border-collapse: separate;
+	border-spacing: 0;
+	font-size: .88rem;
+}
+
+.quick-build__comparison :is(th, td) {
+	min-width: 10rem;
+	padding: .62rem .75rem;
+	border-bottom: 1px solid var(--color-line);
+	text-align: left;
+	vertical-align: top;
+}
+
+.quick-build__comparison thead th {
+	background: var(--color-forest);
+	color: var(--color-paper);
+}
+
+.quick-build__comparison tr > :first-child {
+	position: sticky;
+	left: 0;
+	min-width: 7rem;
+	width: 16%;
+	border-right: 1px solid var(--color-line);
+}
+
+.quick-build__comparison tbody th {
+	background: var(--color-paper);
+}
+
+.quick-build__comparison tr[data-difference="yes"] td {
+	background: color-mix(in srgb, var(--color-mint) 30%, var(--color-white));
+}
+
+.quick-build__loft-axis {
+	display: flex;
+	justify-content: space-between;
+	gap: .3rem;
+	color: var(--color-muted);
+	font-size: .73rem;
+}
+
+.quick-build__loft {
+	display: grid;
+	gap: .45rem;
+	padding: 0;
+	list-style: none;
+}
+
+.quick-build__loft li {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: .12rem .45rem;
+	font-size: .83rem;
+}
+
+.quick-build__loft-value {
+	text-align: right;
+	font-weight: 650;
+}
+
+.quick-build__loft-value small {
+	display: block;
+	color: var(--color-muted);
+	font-weight: 400;
+}
+
+.quick-build__loft-track {
+	position: relative;
+	grid-column: 1 / -1;
+	height: .5rem;
+	margin-inline: .25rem;
+	border-radius: .25rem;
+	background: var(--color-paper);
+}
+
+.quick-build__loft-track > span {
+	position: absolute;
+	top: 0;
+	width: .5rem;
+	height: .5rem;
+	transform: translateX(-50%);
+	border-radius: 50%;
+	background: var(--color-focus);
+}
+
 .quick-build__warnings {
 	padding: .6rem .7rem;
 	border-radius: 4px;
@@ -300,5 +490,8 @@
 	}
 	.quick-build__submit .button {
 		width: 100%;
+	}
+	.quick-build__card-action p {
+		min-height: 0;
 	}
 }

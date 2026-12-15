@@ -22,6 +22,9 @@ function bagpicker_install_quick_build_page() {
 }
 add_action('init', 'bagpicker_install_quick_build_page');
 
+require_once __DIR__ . '/quick-build-cart.php';
+require_once __DIR__ . '/quick-build-results.php';
+
 function bagpicker_is_quick_build_page() {
 	$id = (int) get_option('bagpicker_quick_build_page');
 	return $id > 0 && is_page($id);
@@ -62,7 +65,7 @@ function bagpicker_prepare_quick_build_page() {
 		'issued' => time(),
 	);
 	if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && isset($_POST['qb_form'])) {
-		$state = bagpicker_submit_quick_build($state, $session);
+		$state = isset($_POST['qb_cart']) ? bagpicker_submit_quick_build_cart($state, $session) : bagpicker_submit_quick_build($state, $session);
 	}
 	$state['nonce'] = wp_create_nonce('bagpicker_qb_' . $session . $state['form_id'] . $state['issued']);
 	set_query_var('bagpicker_quick_build_state', $state);
@@ -74,27 +77,55 @@ function bagpicker_quick_build_post_value($name) {
 	return is_string($value) && strlen($value) <= 64 ? wp_unslash($value) : '';
 }
 
-function bagpicker_submit_quick_build($state, $session) {
+function bagpicker_quick_build_submitted_state($state) {
 	foreach ($state['values'] as $name => $default) {
 		$state['values'][$name] = bagpicker_quick_build_post_value($name);
 	}
 	$state['beginner'] = bagpicker_quick_build_post_value('beginner') === '1';
 	$state['include_bag'] = bagpicker_quick_build_post_value('include_bag') === '1';
+	return $state;
+}
+
+function bagpicker_quick_build_request($state) {
+	$request = $state['values'];
+	// Accept Swedish thousands grouping while keeping the entered value in the form.
+	if (preg_match('/^\s*[0-9]{1,3}(?:[ \x{00a0}\x{202f}][0-9]{3})+(?:[,.][0-9]{1,2})?\s*$/uD', $request['budget'])) {
+		$request['budget'] = preg_replace('/[\s\x{00a0}\x{202f}]/u', '', $request['budget']);
+	}
+	// The engine uses null for novice profiles. A blank HCP without that choice is invalid.
+	$beginner_invalid = isset($_POST['beginner']) && !$state['beginner'];
+	$request['handicap'] = $state['beginner'] ? null : ($beginner_invalid || $request['handicap'] === '' ? ' ' : $request['handicap']);
+	$request['include_bag'] = isset($_POST['include_bag']) ? bagpicker_quick_build_post_value('include_bag') : false;
+	$request['bag_type'] = $state['include_bag'] ? $request['bag_type'] : '';
+	if ($state['include_bag'] && isset($_POST['bag_type']) && !is_string($_POST['bag_type'])) {
+		$request['bag_type'] = 'invalid';
+	}
+	return $request;
+}
+
+function bagpicker_quick_build_valid_form($session) {
 	$form = bagpicker_quick_build_post_value('qb_form');
 	$issued = bagpicker_quick_build_post_value('qb_issued');
 	$nonce = bagpicker_quick_build_post_value('qb_nonce');
+	return wp_is_uuid($form, 4) && ctype_digit($issued) && (int) $issued <= time()
+		&& (int) $issued >= time() - 30 * MINUTE_IN_SECONDS
+		&& wp_verify_nonce($nonce, 'bagpicker_qb_' . $session . $form . $issued);
+}
+
+function bagpicker_submit_quick_build($state, $session) {
+	$state = bagpicker_quick_build_submitted_state($state);
+	$request = bagpicker_quick_build_request($state);
+	$form = bagpicker_quick_build_post_value('qb_form');
 	$now = time();
-	if (!wp_is_uuid($form, 4) || !ctype_digit($issued) || (int) $issued > $now
-		|| (int) $issued < $now - 30 * MINUTE_IN_SECONDS
-		|| !wp_verify_nonce($nonce, 'bagpicker_qb_' . $session . $form . $issued)) {
+	if (!bagpicker_quick_build_valid_form($session)) {
 		status_header(403);
 		$state['notice'] = 'Formuläret har gått ut. Dina uppgifter finns kvar och kan skickas igen.';
 		return $state;
 	}
 
-	$response_key = 'bp_qb_result_' . md5($session . $form);
+	$response_key = 'bp_qb_result_' . md5($session . $form . wp_json_encode($request));
 	$previous = get_transient($response_key);
-	if (is_array($previous)) {
+	if (is_array($previous) && (empty($previous['result_id']) || get_transient('bp_qb_selection_' . $previous['result_id']))) {
 		return array_replace($state, $previous);
 	}
 
@@ -113,7 +144,7 @@ function bagpicker_submit_quick_build($state, $session) {
 	}
 	try {
 		$previous = get_transient($response_key);
-		if (is_array($previous)) {
+		if (is_array($previous) && (empty($previous['result_id']) || get_transient('bp_qb_selection_' . $previous['result_id']))) {
 			return array_replace($state, $previous);
 		}
 		$rate = get_transient($rate_key);
@@ -128,32 +159,31 @@ function bagpicker_submit_quick_build($state, $session) {
 		$rate['count']++;
 		set_transient($rate_key, $rate, max(1, $rate['until'] - $now));
 
-		$request = $state['values'];
-		// Accept Swedish thousands grouping while keeping the entered value in the form.
-		if (preg_match('/^\s*[0-9]{1,3}(?:[ \x{00a0}\x{202f}][0-9]{3})+(?:[,.][0-9]{1,2})?\s*$/uD', $request['budget'])) {
-			$request['budget'] = preg_replace('/[\s\x{00a0}\x{202f}]/u', '', $request['budget']);
-		}
-		// The engine uses null for novice profiles. A blank HCP without that choice is invalid.
-		$beginner_invalid = isset($_POST['beginner']) && !$state['beginner'];
-		$request['handicap'] = $state['beginner'] ? null : ($beginner_invalid || $request['handicap'] === '' ? ' ' : $request['handicap']);
-		$request['include_bag'] = isset($_POST['include_bag']) ? bagpicker_quick_build_post_value('include_bag') : false;
-		$request['bag_type'] = $state['include_bag'] ? $request['bag_type'] : '';
-		if ($state['include_bag'] && isset($_POST['bag_type']) && !is_string($_POST['bag_type'])) {
-			$request['bag_type'] = 'invalid';
-		}
+		$result_id = wp_generate_uuid4();
 		try {
-			$state['result'] = bagpicker_quick_build($request);
+			$state['result'] = bagpicker_quick_build($request, $result_id);
 		} catch (Throwable $failure) {
 			$state['notice'] = 'Förslagen kunde inte tas fram just nu. Försök igen om en stund.';
 			if (function_exists('bagpicker_log_event')) {
 				[$normalized] = bagpicker_quick_build_input($request);
 				bagpicker_log_event('quick_build', array(
+					'recommendation_id' => $result_id,
 					'input' => $normalized,
 					'result' => array('status' => 'generation_failed', 'rule_version' => BAGPICKER_QUICK_BUILD_RULES),
 				));
 			}
 		}
-		set_transient($response_key, array_intersect_key($state, array_flip(array('values', 'beginner', 'include_bag', 'result', 'notice'))), 31 * MINUTE_IN_SECONDS);
+		if (($state['result']['status'] ?? '') === 'ok' && WC()->session) {
+			WC()->session->set_customer_session_cookie(true);
+			$state['result_id'] = $result_id;
+			$state['result_form'] = array_intersect_key($state, array_flip(array('values', 'beginner', 'include_bag')));
+			set_transient('bp_qb_selection_' . $state['result_id'], array(
+				'owner' => bagpicker_quick_build_cart_owner($session),
+				'result' => $state['result'],
+				'form' => $state['result_form'],
+			), 30 * MINUTE_IN_SECONDS);
+		}
+		set_transient($response_key, array_intersect_key($state, array_flip(array('values', 'beginner', 'include_bag', 'result', 'notice', 'result_id', 'result_form'))), 31 * MINUTE_IN_SECONDS);
 		return $state;
 	} finally {
 		delete_option($lock);

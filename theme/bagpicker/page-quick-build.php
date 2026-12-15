@@ -5,7 +5,6 @@ $result = $state['result'];
 $failures = $result['failures'] ?? array();
 $recommendations = $result['recommendations'] ?? array();
 $field_ids = array('budget' => 'qb-budget', 'handicap' => 'qb-handicap', 'handedness' => 'qb-right', 'preference' => 'qb-preference', 'bag_type' => 'qb-bag-type');
-$roles = array('tee' => 'Tee-klubba', 'long' => 'Lång klubba', 'irons' => 'Järnset', 'wedges' => 'Sandwedge', 'extra_wedge' => 'Extra wedge', 'putter' => 'Putter', 'bag' => 'Golfbag');
 get_header();
 ?>
 <main id="main" class="site-main quick-build">
@@ -38,10 +37,12 @@ get_header();
 		</section>
 	<?php endif; ?>
 
-	<form class="quick-build__form" method="post" action="<?php echo esc_url(bagpicker_quick_build_url()); ?>" novalidate>
+	<form id="qb-build-form" class="quick-build__form" method="post" action="<?php echo esc_url(bagpicker_quick_build_url()); ?>" novalidate>
 		<input type="hidden" name="qb_form" value="<?php echo esc_attr($state['form_id']); ?>">
 		<input type="hidden" name="qb_issued" value="<?php echo esc_attr($state['issued']); ?>">
 		<input type="hidden" name="qb_nonce" value="<?php echo esc_attr($state['nonce']); ?>">
+		<input type="hidden" name="qb_result" value="<?php echo esc_attr($state['result_id'] ?? ''); ?>">
+		<input type="hidden" name="qb_quote" value="<?php echo esc_attr($state['cart_feedback']['quote'] ?? ''); ?>">
 		<div class="quick-build__fields">
 			<fieldset>
 				<legend>Budget</legend>
@@ -101,53 +102,8 @@ get_header();
 		</div>
 	</form>
 
-	<?php if ($recommendations) : ?>
-		<section class="quick-build__results" aria-labelledby="qb-result-title">
-			<h2 id="qb-result-title" tabindex="-1">Dina utrustningsförslag</h2>
-			<div class="quick-build__result-grid">
-				<?php foreach ($recommendations as $recommendation) : ?>
-					<article class="quick-build__result">
-						<header>
-							<h3><?php echo esc_html($recommendation['label']); ?></h3>
-							<p class="quick-build__total"><?php echo esc_html(bagpicker_quick_build_price($recommendation['total_ore'])); ?></p>
-							<p><?php echo esc_html(sprintf('%d klubbor · %s kvar', $recommendation['club_count'], bagpicker_quick_build_price($recommendation['remaining_ore']))); ?></p>
-						</header>
-						<ul class="quick-build__items">
-							<?php foreach ($recommendation['items'] as $item) : ?>
-								<li data-product-id="<?php echo esc_attr($item['product_id']); ?>" data-variation-id="<?php echo esc_attr($item['variation_id'] ?? ''); ?>">
-									<div>
-										<span class="quick-build__role"><?php echo esc_html($roles[$item['role']] ?? $item['role']); ?></span>
-										<a href="<?php echo esc_url(get_permalink($item['product_id'])); ?>"><?php echo esc_html($item['name']); ?></a>
-										<?php if ($item['configuration'] || $item['bag_type']) : ?>
-											<span class="quick-build__configuration"><?php echo esc_html($item['configuration'] ?: (array('carry' => 'Bärbag', 'stand' => 'Ståbag', 'cart' => 'Vagnbag')[$item['bag_type']] ?? '')); ?></span>
-										<?php endif; ?>
-									</div>
-									<span class="quick-build__price"><?php echo esc_html(bagpicker_quick_build_price($item['price_ore'])); ?></span>
-								</li>
-							<?php endforeach; ?>
-						</ul>
-						<details class="quick-build__explanation">
-							<summary>Varför den här uppsättningen?</summary>
-							<ul>
-								<?php foreach ($recommendation['reasons'] as $reason) : ?>
-									<li><?php echo esc_html($reason); ?></li>
-								<?php endforeach; ?>
-							</ul>
-						</details>
-						<?php if ($recommendation['warnings']) : ?>
-							<div class="quick-build__warnings">
-								<strong>Att tänka på</strong>
-								<ul>
-									<?php foreach ($recommendation['warnings'] as $warning) : ?>
-										<li><?php echo esc_html($warning); ?></li>
-									<?php endforeach; ?>
-								</ul>
-							</div>
-						<?php endif; ?>
-					</article>
-				<?php endforeach; ?>
-			</div>
-		</section>
-	<?php endif; ?>
+	<?php if ($recommendations) {
+		require __DIR__ . '/quick-build-result-view.php';
+	} ?>
 </main>
 <?php get_footer(); ?>
