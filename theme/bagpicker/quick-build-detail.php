@@ -38,7 +38,7 @@ $notes = array_diff($recommendation['warnings'], $analysis['warnings'], array('G
 	</ul>
 	<p class="quick-build__rack-note">Varje järn räknas som en klubba. Järnsetet köps som en produkt.<?php if ($club_delta) : ?> <span>Markerade klubbor har lagts till eller ändrats jämfört med <?php echo esc_html($base_label); ?>.</span><?php endif; ?></p>
 	<?php if (isset($items['extra_long'])) : ?>
-		<p class="quick-build__rack-note">De två långa klubborna ger fler steg i loft mellan utslagsklubban och järnsetet.</p>
+		<p class="quick-build__rack-note">De två långa klubborna ger olika loft före järnsetet.</p>
 	<?php endif; ?>
 	<?php if (isset($items['bag'])) : ?>
 		<div class="quick-build__bag"><strong>Golfbag ingår</strong> <?php bagpicker_quick_build_product_link($items['bag']); ?></div>
@@ -63,7 +63,10 @@ $notes = array_diff($recommendation['warnings'], $analysis['warnings'], array('G
 			<?php endforeach; ?>
 		</ul>
 		<?php if ($recommendation['iron_type']) : ?>
-			<p><?php echo esc_html($recommendation['reasons'][1]); ?> Förlåtande järn kan hjälpa när bollträffen varierar.</p>
+			<p><?php echo esc_html($recommendation['reasons'][1]); ?></p>
+		<?php endif; ?>
+		<?php if ($items['tee']['category'] === 'drivers') : ?>
+			<p>Driverloftet är den valda variantens märkta loft. Personligt loft provas ut individuellt.</p>
 		<?php endif; ?>
 	</details>
 

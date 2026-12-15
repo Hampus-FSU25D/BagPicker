@@ -50,7 +50,7 @@ get_header();
 				<input id="qb-budget" name="budget" inputmode="decimal" maxlength="24" required
 					value="<?php echo esc_attr($values['budget']); ?>" aria-describedby="qb-budget-help" <?php if (isset($failures['budget']) && $result['status'] === 'invalid_input') : ?>aria-invalid="true"<?php endif; ?>>
 				<div class="quick-build__presets" aria-label="Budgetförslag" role="group" hidden>
-					<?php foreach (array(10000, 15000, 25000, 40000) as $preset) : ?>
+					<?php foreach (array(10000, 12000, 15000, 18000) as $preset) : ?>
 						<button type="button" data-budget="<?php echo esc_attr($preset); ?>" aria-pressed="false"><?php echo esc_html(bagpicker_quick_build_price($preset * 100)); ?></button>
 					<?php endforeach; ?>
 				</div>
@@ -76,12 +76,18 @@ get_header();
 			<fieldset>
 				<legend>Klubbegenskaper</legend>
 				<label for="qb-preference">Vad prioriterar du?</label>
-				<select id="qb-preference" name="preference" <?php if (isset($failures['preference'])) : ?>aria-invalid="true"<?php endif; ?>>
+				<select id="qb-preference" name="preference" aria-describedby="qb-preference-help" <?php if (isset($failures['preference'])) : ?>aria-invalid="true"<?php endif; ?>>
 					<?php foreach (array('forgiving' => 'Förlåtande', 'balanced' => 'Balanserad', 'control' => 'Kontroll') as $value => $label) : ?>
 						<option value="<?php echo esc_attr($value); ?>" <?php selected($values['preference'], $value); ?>><?php echo esc_html($label); ?></option>
 					<?php endforeach; ?>
 				</select>
-				<p>Förlåtande klubbor kan hjälpa när bollträffen varierar.</p>
+				<p id="qb-preference-help" aria-live="polite">
+					<?php foreach (array('forgiving' => 'Förlåtande järn prioriteras när bollträffen varierar.',
+						'balanced' => 'Ditt handicap hjälper oss att välja järn med en balans mellan förlåtelse och kontroll.',
+						'control' => 'Järn med dokumenterade egenskaper för kontroll prioriteras.') as $value => $help) : ?>
+						<span data-preference="<?php echo esc_attr($value); ?>" <?php if ($values['preference'] !== $value) : ?>hidden<?php endif; ?>><?php echo esc_html($help); ?></span>
+					<?php endforeach; ?>
+				</p>
 			</fieldset>
 
 			<fieldset>

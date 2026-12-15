@@ -8,7 +8,7 @@ require_once __DIR__ . '/quick-build-catalog.php';
 require_once __DIR__ . '/recommendation-log.php';
 require_once __DIR__ . '/quick-build-cart.php';
 
-const BAGPICKER_QUICK_BUILD_RULES = '1.2.0';
+const BAGPICKER_QUICK_BUILD_RULES = '1.3.0';
 
 function bagpicker_quick_build_strategies() {
 	return array('value' => 'Prisvärd', 'balanced' => 'Balanserad', 'complete' => 'Komplett');
@@ -287,29 +287,31 @@ function bagpicker_quick_build_search($input, $catalog, $audit = array()) {
 	);
 }
 
-/** Optional long clubs must reduce the widest nominal step compared with either club alone. */
+/** Check long-club spacing without selecting a driver loft from nominal gaps. */
 function bagpicker_quick_build_long_options($tee, $iron, $candidates) {
 	$options = array();
 	$iron_lofts = array_column($iron['set_clubs'], 'loft');
 	$end = $iron_lofts && !in_array(null, $iron_lofts, true) ? min($iron_lofts) : null;
-	$start = $tee['loft'];
+	$uses_driver = $tee['category'] === 'drivers';
+	$start = $uses_driver ? null : $tee['loft'];
 	foreach ($candidates as $index => $first) {
 		if (!bagpicker_quick_build_tee_pair($tee, $first)) {
 			continue;
 		}
 		$options[] = array('long' => $first);
 		$a = $first['loft'];
-		if ($a === null || $start === null || $end === null || $a <= $start || $a >= $end) {
+		if ($a === null || $end === null || $a >= $end || (!$uses_driver && ($start === null || $a <= $start))) {
 			continue;
 		}
 		foreach (array_slice($candidates, $index + 1) as $second) {
 			$b = $second['loft'];
-			if ($b === null || $b <= $start || $b >= $end || $a === $b || !bagpicker_quick_build_tee_pair($tee, $second)) {
+			if ($b === null || $b >= $end || $a == $b || (!$uses_driver && $b <= $start) || !bagpicker_quick_build_tee_pair($tee, $second)) {
 				continue;
 			}
 			$low = min($a, $b);
 			$high = max($a, $b);
-			if (max($low - $start, $high - $low, $end - $high) < min(max($a - $start, $end - $a), max($b - $start, $end - $b))) {
+			// A second distinct loft before the irons splits the step from the lower-loft long club.
+			if ($uses_driver || max($low - $start, $high - $low, $end - $high) < min(max($a - $start, $end - $a), max($b - $start, $end - $b))) {
 				$options[] = $a < $b ? array('long' => $first, 'extra_long' => $second) : array('long' => $second, 'extra_long' => $first);
 			}
 		}
@@ -405,17 +407,19 @@ function bagpicker_quick_build_rank($items, $input, $preferred) {
 	$type = $items['irons']['iron_type'];
 	$hcp_order = array_search($type, $preferred, true);
 	$tee = $items['tee'];
+	$uses_driver = $tee['category'] === 'drivers';
 	$long = $items['long'];
 	$iron_lofts = array_filter(array_column($items['irons']['set_clubs'], 'loft'), static fn($loft) => $loft !== null);
 	$lofts = array_filter(array_merge($iron_lofts, array_column(array_intersect_key($items,
-		array_flip(array('tee', 'long', 'extra_long', 'wedges', 'extra_wedge', 'high_wedge'))), 'loft')), static fn($loft) => $loft !== null);
+		array_flip(array('long', 'extra_long', 'wedges', 'extra_wedge', 'high_wedge'))), 'loft'),
+		$uses_driver ? array() : array($tee['loft'])), static fn($loft) => $loft !== null);
 	return array(
 		array('drivers' => 0, 'fairwaywoods' => 1, 'hybrider' => 2)[$tee['category']],
 		-(int) bagpicker_quick_build_iron_matches($type, $input['preference']),
 		$hcp_order === false ? count($preferred) : $hcp_order,
 		-(int) ($input['bag_type'] && ($items['bag']['bag_type'] ?? null) === $input['bag_type']),
 		-(int) ($input['preference'] !== 'control' && in_array('allround_forgiving', $tee['head_profiles'], true)),
-		(int) ($tee['loft'] !== null && $long['loft'] !== null && $tee['loft'] >= $long['loft']),
+		(int) (!$uses_driver && $tee['loft'] !== null && $long['loft'] !== null && $tee['loft'] >= $long['loft']),
 		(int) ($iron_lofts && $long['loft'] !== null && $long['loft'] >= min($iron_lofts)),
 		count($lofts) - count(array_unique($lofts)),
 	);
@@ -486,7 +490,7 @@ function bagpicker_quick_build_result($items, $input, $strategy, $label, $weight
 		$warnings[] = 'Järnklassificering saknas för det valda setet.';
 	}
 	if (isset($items['extra_long'])) {
-		$reasons[] = 'Två långa klubbor ger mindre nominella loftsteg mellan utslagsklubban och järnsetet än endera klubb ensam.';
+		$reasons[] = 'Två långa klubbor med olika dokumenterade loft ger fler klubbval före järnsetet.';
 	}
 	if (isset($items['extra_wedge'])) {
 		$reasons[] = 'En extra wedge delar loftsteget mellan pitching wedge och sandwedge.';

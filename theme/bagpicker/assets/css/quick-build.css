@@ -574,7 +574,6 @@
 	height: 0;
 }
 
-.quick-build__change-list,
 .quick-build__club-rack {
 	display: flex;
 	flex-wrap: wrap;
@@ -592,20 +591,39 @@
 	color: var(--color-forest);
 }
 
-.quick-build__change-list li {
-	display: inline-flex;
-	align-items: center;
-	padding: .05rem .5rem .05rem .15rem;
-	border-radius: 5px;
-	background: color-mix(in srgb, var(--color-mint) 48%, var(--color-white));
-	color: var(--color-forest);
-	font-weight: 700;
+.quick-build__equipment-changes {
+	margin: 0;
+	padding: 0;
+	list-style: none;
 }
 
-.quick-build__change-list .quick-build__club-icon {
+.quick-build__equipment-changes li {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: .4rem;
+	align-items: center;
+	padding-block: .2rem;
+}
+
+.quick-build__equipment-changes li:has(svg) {
+	grid-template-columns: auto minmax(0, 1fr) auto;
+}
+
+.quick-build__equipment-changes .quick-build__club-icon {
 	width: 1.2rem;
 	height: 1.6rem;
-	margin-right: .18rem;
+}
+
+.quick-build__equipment-changes li div span,
+.quick-build__change-amount small {
+	display: block;
+	font-size: .82em;
+}
+
+.quick-build__change-amount {
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
 }
 
 .quick-build__detail {

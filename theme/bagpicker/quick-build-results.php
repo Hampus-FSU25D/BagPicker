@@ -71,6 +71,70 @@ function bagpicker_quick_build_has_difference($cells, $columns) {
 	))) > 1;
 }
 
+/** Match unchanged purchases first, then configurations and model replacements. */
+function bagpicker_quick_build_changes($before, $after) {
+	$changes = array();
+	$matchers = array(
+		static fn($a, $b) => $a['product_id'] === $b['product_id'] && $a['variation_id'] === $b['variation_id'],
+		static fn($a, $b) => $a['product_id'] === $b['product_id'],
+		static fn($a, $b) => $a['category'] === $b['category'] && ($a['role'] === 'tee') === ($b['role'] === 'tee'),
+		static fn($a, $b) => $a['role'] === $b['role'] && in_array($a['role'], array('tee', 'long', 'extra_long'), true),
+	);
+	foreach ($matchers as $index => $matches) {
+		foreach ($before as $old_key => $old) {
+			foreach ($after as $new_key => $new) {
+				if (!$matches($old, $new)) {
+					continue;
+				}
+				if ($index > 0 || $old['price_ore'] !== $new['price_ore'] || $old['club_count'] !== $new['club_count']) {
+					$changes[] = array($old, $new);
+				}
+				unset($before[$old_key], $after[$new_key]);
+				break;
+			}
+		}
+	}
+	foreach ($before as $old) {
+		$changes[] = array($old, null);
+	}
+	foreach ($after as $new) {
+		$changes[] = array(null, $new);
+	}
+	return $changes;
+}
+
+function bagpicker_quick_build_change_label($old, $new) {
+	$item = $new ?? $old;
+	$name = bagpicker_quick_build_name($item['name']);
+	$spec = bagpicker_quick_build_spec($item);
+	$description = $name . ($spec ? ' · ' . $spec : '');
+	if (!$old || !$new) {
+		$type = match ($item['category']) {
+			'golfbagar' => $new ? 'Tillagd golfbag' : 'Borttagen golfbag',
+			'jarnset' => $new ? 'Tillagt järnset' : 'Borttaget järnset',
+			default => $new ? 'Tillagd klubb' : 'Borttagen klubb',
+		};
+		return $type . ': ' . $description;
+	}
+	if ($old['product_id'] !== $new['product_id']) {
+		return 'Bytt modell: ' . bagpicker_quick_build_name($old['name']) . ' → ' . $description;
+	}
+	$loft_attribute = array('attribute_pa_loft' => true);
+	if ($new['category'] === 'drivers' && $old['loft'] !== null && $new['loft'] !== null && $old['loft'] != $new['loft']
+		&& array_diff_key($old['attributes'], $loft_attribute) === array_diff_key($new['attributes'], $loft_attribute)) {
+		return 'Ändrat driverloft: ' . bagpicker_product_loft_label($old['loft']) . ' → ' . bagpicker_product_loft_label($new['loft']);
+	}
+	$old_spec = bagpicker_quick_build_spec($old);
+	if ($old_spec !== $spec || $old['variation_id'] !== $new['variation_id']) {
+		if ($old_spec === $spec) {
+			$old_spec = $old['configuration'] ?? '';
+			$spec = $new['configuration'] ?? '';
+		}
+		return 'Ändrat utförande: ' . $name . ($old_spec && $spec && $old_spec !== $spec ? ' · ' . $old_spec . ' → ' . $spec : '');
+	}
+	return 'Prisändring: ' . $description;
+}
+
 function bagpicker_quick_build_product_link($item) {
 	$url = add_query_arg($item['attributes'] ?? array(), get_permalink($item['product_id']));
 	printf('<a href="%s" data-product-id="%d" data-variation-id="%s">%s</a>',

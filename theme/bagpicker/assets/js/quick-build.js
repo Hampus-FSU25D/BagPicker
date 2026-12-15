@@ -5,6 +5,8 @@
 	const buttons = presets.querySelectorAll('button[data-budget]');
 	const beginner = form.elements.beginner;
 	const handicap = form.elements.handicap;
+	const preference = form.elements.preference;
+	const preferenceHelp = form.querySelectorAll('[data-preference]');
 	const bag = form.elements.include_bag;
 	const bagType = form.elements.bag_type;
 	const submit = form.querySelector('button[type="submit"]');
@@ -24,6 +26,7 @@
 		handicap.disabled = beginner.checked;
 		bagType.disabled = !bag.checked;
 		bagType.closest('.quick-build__bag-type').hidden = !bag.checked;
+		for (const help of preferenceHelp) help.hidden = help.dataset.preference !== preference.value;
 		syncResults();
 	}
 
@@ -55,6 +58,7 @@
 	});
 	beginner.addEventListener('change', syncOptions);
 	bag.addEventListener('change', syncOptions);
+	preference.addEventListener('change', syncOptions);
 	form.addEventListener('submit', (event) => {
 		if (event.submitter?.name === 'qb_cart') {
 			if (cartSubmitting || event.submitter.disabled || (staleNotice && !staleNotice.hidden)) {

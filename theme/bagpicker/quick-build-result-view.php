@@ -7,7 +7,6 @@ $columns = count($recommendations);
 $feedback = $state['cart_feedback'] ?? null;
 $baseline = $recommendations[0];
 $base_label = $baseline['label'];
-$base_items = array_column($baseline['items'], null, 'role');
 $completion_message = bagpicker_quick_build_completion_message($result['completion']);
 $selected = $feedback['strategy'] ?? $baseline['strategy'];
 if (!in_array($selected, array_column($recommendations, 'strategy'), true)) {
@@ -107,32 +106,39 @@ $purchase_disabled = empty($state['result_id']) || !empty($state['outdated']);
 			<h3 id="qb-differences-title">Vad skiljer förslagen?</h3>
 			<p>Här ser du vilka klubbval som skiljer sig från <?php echo esc_html($base_label); ?>.</p>
 			<?php foreach (array_slice($recommendations, 1, null, true) as $index => $recommendation) :
-				$changed = array_filter($physical[$index], static fn($club) => !in_array($club['key'], $base_keys, true));
-				$models = array();
-				foreach ($recommendation['items'] as $item) {
-					$previous = $base_items[$item['role']] ?? null;
-					if ($previous && $previous['product_id'] !== $item['product_id']) {
-						$models[] = bagpicker_quick_build_name($item['name']);
-					} elseif ($previous && $previous['variation_id'] !== $item['variation_id']) {
-						$models[] = $categories[$item['category']] . ' ' . bagpicker_quick_build_spec($item);
-					}
-				}
+				$changes = bagpicker_quick_build_changes($baseline['items'], $recommendation['items']);
 				$gaps = $recommendation['loft_analysis']['wedge_gaps'];
 				$base_gaps = $baseline['loft_analysis']['wedge_gaps'];
 				?>
 				<div class="quick-build__difference">
 					<h4><?php echo esc_html($recommendation['label']); ?></h4>
 					<div>
-						<?php if ($changed) : ?>
-							<ul class="quick-build__change-list" aria-label="Tillagda eller ändrade klubbor">
-								<?php foreach ($changed as $club) : ?><li><?php bagpicker_quick_build_club_icon($club['category']); ?><span><?php echo esc_html($club['label']); ?></span><span class="screen-reader-text"> · <?php echo esc_html($club['name']); ?></span></li><?php endforeach; ?>
-							</ul>
-						<?php endif; ?>
-						<?php if ($models) : ?><p><?php echo esc_html(implode(' · ', $models)); ?></p><?php endif; ?>
+						<ul class="quick-build__equipment-changes" role="list">
+							<?php foreach ($changes as [$old, $new]) :
+								$price = ($new['price_ore'] ?? 0) - ($old['price_ore'] ?? 0);
+								$count = ($new['club_count'] ?? 0) - ($old['club_count'] ?? 0);
+								$old_irons = array_column($old['set_clubs'] ?? array(), 'club');
+								$new_irons = array_column($new['set_clubs'] ?? array(), 'club');
+								$added_irons = array_diff($new_irons, $old_irons);
+								$removed_irons = array_diff($old_irons, $new_irons);
+								$category = ($new ?? $old)['category'];
+								?>
+								<li>
+									<?php if ($category !== 'golfbagar') : ?><?php bagpicker_quick_build_club_icon($category); ?><?php endif; ?>
+									<div>
+										<strong><?php echo esc_html(bagpicker_quick_build_change_label($old, $new)); ?></strong>
+										<?php if ($added_irons) : ?><span><?php echo esc_html('Tillagda järn · ' . implode(', ', $added_irons)); ?></span><?php endif; ?>
+										<?php if ($removed_irons) : ?><span><?php echo esc_html('Borttagna järn · ' . implode(', ', $removed_irons)); ?></span><?php endif; ?>
+									</div>
+									<span class="quick-build__change-amount"><?php echo esc_html(($price > 0 ? '+' : ($price < 0 ? '−' : '')) . bagpicker_quick_build_price(abs($price))); ?>
+										<?php if ($count) : ?><small><?php echo esc_html(($count > 0 ? '+' : '−') . abs($count) . (abs($count) === 1 ? ' klubb' : ' klubbor')); ?></small><?php endif; ?>
+									</span>
+								</li>
+							<?php endforeach; ?>
+						</ul>
 						<?php if ($gaps && $base_gaps && array_column($gaps, 'gap') !== array_column($base_gaps, 'gap')) : ?>
 							<p><?php echo esc_html(sprintf('Loftsteg från PW förändras från %s till %s.', bagpicker_quick_build_gap_sizes($base_gaps), bagpicker_quick_build_gap_sizes($gaps))); ?></p>
 						<?php endif; ?>
-						<?php if (!$changed && !$models && $gaps === $base_gaps) : ?><p>Samma klubbval som <?php echo esc_html($base_label); ?>.</p><?php endif; ?>
 					</div>
 				</div>
 			<?php endforeach; ?>

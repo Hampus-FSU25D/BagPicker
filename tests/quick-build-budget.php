@@ -9,6 +9,11 @@ function bagpicker_iron_types() {
 	return array('gi' => 'Game improvement', 'players_distance' => 'Players distance');
 }
 require __DIR__ . '/../plugin/bagpicker/quick-build.php';
+require __DIR__ . '/../theme/bagpicker/quick-build-results.php';
+
+function bagpicker_product_loft_label($loft) {
+	return $loft . '°';
+}
 
 function check($condition, $message) {
 	if (!$condition) {
@@ -32,6 +37,9 @@ function club($id, $category, $price, $loft, $attributes = array()) {
 		'quantity' => 1,
 		'wedge_role' => null,
 		'bag_type' => null,
+		'handedness' => 'right',
+		'attributes' => array(),
+		'set_clubs' => array(),
 	);
 }
 
@@ -66,6 +74,17 @@ check(array_keys($by_strategy) === array('value', 'balanced', 'complete'), 'The 
 check($by_strategy['value']['total_ore'] === $low_by_strategy['value']['total_ore'], 'Value must stay affordable as the budget grows.');
 check($by_strategy['value']['club_count'] < $by_strategy['balanced']['club_count'], 'Balanced must offer useful extras over Value.');
 $base = $by_strategy['balanced'];
+$driver_catalog = $catalog;
+$driver_catalog['drivers'] = array(
+	club(10, 'drivers', 3500, 9),
+	club(11, 'drivers', 3500, 12),
+);
+$driver_catalog['hybrider'][0]['loft'] = 17;
+$driver_catalog['jarnset'][1]['set_clubs'][0]['loft'] = 21;
+$driver_results = bagpicker_quick_build_search($profile, $driver_catalog)['recommendations'];
+foreach ($driver_results as $result) {
+	check(array_column($result['items'], 'product_id', 'role')['tee'] === 10, 'Driver loft must not drive long-club spacing.');
+}
 $units = array_column($base['items'], null, 'role');
 check(isset($units['extra_long'], $units['extra_wedge']), 'Balanced should be able to combine a wood/hybrid and the wedge upgrade.');
 $complete = array_column($by_strategy['complete']['items'], null, 'role');
@@ -121,4 +140,25 @@ foreach ($oversized_result['recommendations'] as $result) {
 	check($result['club_count'] <= 14, 'Optional equipment cannot push a ten-club iron set past 14.');
 }
 check(array_column($oversized_result['recommendations'], 'strategy') === array('complete'), 'Reserve the same 14-club result for Complete.');
+
+$before = array(
+	club(70, 'drivers', 3500, 9, array('variation_id' => 71, 'role' => 'tee')),
+	club(72, 'hybrider', 1600, 17, array('role' => 'long')),
+	club(73, 'jarnset', 3500, null, array('variation_id' => 74, 'role' => 'irons', 'set_clubs' => $iron, 'club_count' => 6)),
+	club(75, 'wedgar', 800, 54, array('role' => 'wedges')),
+);
+$after = array(
+	array_replace($before[0], array('variation_id' => 76, 'loft' => 12)),
+	club(77, 'hybrider', 1499, 17, array('role' => 'long')),
+	array_replace($before[2], array('variation_id' => 78, 'price_ore' => 399900, 'club_count' => 7, 'set_clubs' => $catalog['jarnset'][1]['set_clubs'])),
+	club(79, 'hybrider', 1499, 22, array('role' => 'extra_long')),
+);
+$changes = bagpicker_quick_build_changes($before, $after);
+check(count($changes) === 5 && $changes[3][1] === null && $changes[4][0] === null, 'Show one removal and one addition apart from three paired changes.');
+check(bagpicker_quick_build_change_label(...$changes[0]) === 'Ändrat driverloft: 9° → 12°', 'A driver variation is a loft change, not an extra club.');
+check(str_starts_with(bagpicker_quick_build_change_label(...$changes[2]), 'Bytt modell'), 'A hybrid replacement should be identified.');
+foreach (array('price_ore', 'club_count') as $field) {
+	$delta = array_sum(array_map(static fn($change) => ($change[1][$field] ?? 0) - ($change[0][$field] ?? 0), $changes));
+	check($delta === array_sum(array_column($after, $field)) - array_sum(array_column($before, $field)), 'Differences must reconcile for ' . $field);
+}
 echo "Quick Build budget cases passed\n";
