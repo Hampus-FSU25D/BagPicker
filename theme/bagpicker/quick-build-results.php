@@ -171,7 +171,7 @@ function bagpicker_quick_build_completion_message($completion) {
 			$completion['club_count'], bagpicker_quick_build_price($completion['minimum_ore']));
 	}
 	if ($completion['status'] === 'preference') {
-		return sprintf('Med järn som stämmer med dina valda klubbegenskaper kan vi sätta ihop %d användbara klubbor. En uppsättning med 14 kräver ett annat slags järnset.',
+		return sprintf('Med järn som passar din spelarprofil kan vi sätta ihop %d användbara klubbor. En uppsättning med 14 kräver ett annat slags järnset.',
 			$completion['club_count']);
 	}
 	if ($completion['status'] === 'catalog') {

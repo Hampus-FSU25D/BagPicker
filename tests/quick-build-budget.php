@@ -6,7 +6,7 @@ if (PHP_SAPI !== 'cli') {
 define('ABSPATH', __DIR__);
 function add_action(...$arguments) {}
 function bagpicker_iron_types() {
-	return array('gi' => 'Game improvement', 'players_distance' => 'Players distance');
+	return array('sgi' => 'Super game improvement', 'gi' => 'Game improvement', 'players_distance' => 'Players distance', 'players' => 'Players');
 }
 require __DIR__ . '/../plugin/bagpicker/quick-build.php';
 require __DIR__ . '/../theme/bagpicker/quick-build-results.php';
@@ -98,11 +98,25 @@ $middle_by_strategy = array_column($middle['recommendations'], null, 'strategy')
 check($middle['completion']['status'] === 'full' && $middle_by_strategy['complete']['club_count'] === 14, 'A coherent substitute can complete the bag when the driver would take it over budget.');
 check(array_column($middle_by_strategy['value']['items'], 'category', 'role')['tee'] === 'drivers', 'Value keeps a driver when a basic set with one fits.');
 $preference_catalog = $catalog;
-$preference_catalog['jarnset'][1]['iron_type'] = 'gi';
-$preferred = bagpicker_quick_build_search($profile, $preference_catalog);
-$preferred_complete = array_column($preferred['recommendations'], null, 'strategy')['complete'];
-check($preferred_complete['club_count'] === 13 && $preferred_complete['iron_type'] === 'players_distance'
-	&& $preferred['completion']['status'] === 'preference', 'Completing the bag must not discard an achievable explicit iron preference.');
+$preference_catalog['jarnset'][] = array_replace($catalog['jarnset'][1], array('product_id' => 32, 'iron_type' => 'gi'));
+$preference_catalog['jarnset'][] = array_replace($catalog['jarnset'][1], array('product_id' => 33, 'iron_type' => 'players'));
+foreach (array(array(null, 'control', 'gi'), array('0', 'control', 'players'), array('0', 'forgiving', 'gi')) as [$handicap, $preference, $class]) {
+	[$player] = bagpicker_quick_build_input(array('budget' => 25000, 'handedness' => 'right', 'handicap' => $handicap, 'preference' => $preference));
+	$result = bagpicker_quick_build_search($player, $preference_catalog);
+	check($player['group'] === ($handicap === null ? 'over_36' : 'up_to_9'), 'Zero handicap must remain distinct from beginner.');
+	check(array_unique(array_column($result['recommendations'], 'iron_type')) === array($class), 'Preferences must operate within the player profile.');
+	check($result['completion']['status'] === 'full', 'Search for 14 clubs with the suitable irons.');
+}
+[$automatic, $errors] = bagpicker_quick_build_input(array('budget' => 25000, 'handedness' => 'right'));
+check($automatic['preference'] === 'auto' && !$errors, 'Automatic preference is the default.');
+$expanded = $preference_catalog;
+foreach (range(100, 160) as $id) {
+	$expanded['drivers'][] = club($id, 'drivers', 8500, 9);
+}
+$expanded['drivers'][] = club(161, 'drivers', 3500, 9, array('head_profiles' => array('allround_forgiving')));
+$expanded_results = bagpicker_quick_build_search($automatic, $expanded);
+check(array_column($expanded_results['recommendations'][0]['items'], 'product_id', 'role')['tee'] === 161,
+	'A suitable candidate late in a larger catalog must remain eligible for selection.');
 check(!array_intersect(array(11, 51, 43), bagpicker_quick_build_ids($base['items'])), 'Equivalent expensive items and duplicate lofts must not be added.');
 check(count($high['recommendations']) === 3, 'Distinct documented strategies should be offered.');
 check($high === bagpicker_quick_build_search($profile, $catalog), 'Identical input must produce identical output.');

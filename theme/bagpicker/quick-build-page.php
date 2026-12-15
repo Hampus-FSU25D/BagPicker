@@ -56,7 +56,7 @@ function bagpicker_prepare_quick_build_page() {
 		));
 	}
 	$state = array(
-		'values' => array('budget' => '15000', 'handicap' => '', 'handedness' => '', 'preference' => 'balanced', 'bag_type' => ''),
+		'values' => array('budget' => '15000', 'handicap' => '', 'handedness' => '', 'preference' => 'auto', 'bag_type' => ''),
 		'beginner' => false,
 		'include_bag' => false,
 		'result' => null,
@@ -123,7 +123,8 @@ function bagpicker_submit_quick_build($state, $session) {
 		return $state;
 	}
 
-	$response_key = 'bp_qb_result_' . md5(BAGPICKER_QUICK_BUILD_RULES . ':' . $session . $form . wp_json_encode($request));
+	$catalog_version = WC_Cache_Helper::get_transient_version('product');
+	$response_key = 'bp_qb_result_' . md5(BAGPICKER_QUICK_BUILD_RULES . ':' . $catalog_version . ':' . $session . $form . wp_json_encode($request));
 	$previous = get_transient($response_key);
 	if (is_array($previous) && (empty($previous['result_id']) || get_transient('bp_qb_selection_' . $previous['result_id']))) {
 		return array_replace($state, $previous);

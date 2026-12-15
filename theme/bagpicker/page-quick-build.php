@@ -5,6 +5,7 @@ $result = $state['result'];
 $failures = $result['failures'] ?? array();
 $recommendations = $result['recommendations'] ?? array();
 $field_ids = array('budget' => 'qb-budget', 'handicap' => 'qb-handicap', 'handedness' => 'qb-right', 'preference' => 'qb-preference', 'bag_type' => 'qb-bag-type');
+$preferences = array('auto' => 'Automatiskt utifrån handicap', 'forgiving' => 'Mer förlåtande', 'balanced' => 'Balanserade egenskaper', 'control' => 'Mer kontroll');
 get_header();
 ?>
 <main id="main" class="site-main quick-build">
@@ -40,7 +41,7 @@ get_header();
 		$profile = $result['profile'];
 		$hcp = $profile['handicap'];
 		$handicap = $hcp === null ? 'Nybörjare utan handicap' : 'HCP ' . ($hcp < 0 ? '+' : '') . str_replace('.', ',', (string) abs($hcp));
-		$preference = array('forgiving' => 'Förlåtande', 'balanced' => 'Balanserad', 'control' => 'Kontroll')[$profile['preference']];
+		$preference = $preferences[$profile['preference']];
 		$bag = !$profile['include_bag'] ? 'Utan golfbag' : ($profile['bag_type'] ? bagpicker_quick_build_bag_label($profile['bag_type']) : 'Golfbag önskas');
 		?>
 		<details class="quick-build__disclosure quick-build__profile-editor" <?php if (!empty($state['outdated']) || $failures) : ?>open<?php endif; ?>>
@@ -89,14 +90,15 @@ get_header();
 				<legend>Klubbegenskaper</legend>
 				<label for="qb-preference">Vad prioriterar du?</label>
 				<select id="qb-preference" name="preference" aria-describedby="qb-preference-help" <?php if (isset($failures['preference'])) : ?>aria-invalid="true"<?php endif; ?>>
-					<?php foreach (array('forgiving' => 'Förlåtande', 'balanced' => 'Balanserad', 'control' => 'Kontroll') as $value => $label) : ?>
+					<?php foreach ($preferences as $value => $label) : ?>
 						<option value="<?php echo esc_attr($value); ?>" <?php selected($values['preference'], $value); ?>><?php echo esc_html($label); ?></option>
 					<?php endforeach; ?>
 				</select>
 				<p id="qb-preference-help" aria-live="polite">
-					<?php foreach (array('forgiving' => 'Förlåtande järn prioriteras när bollträffen varierar.',
+					<?php foreach (array('auto' => 'Ditt handicap hjälper oss att prioritera järn. Du behöver inte välja klubbegenskaper själv.',
+						'forgiving' => 'Förlåtande järn prioriteras när bollträffen varierar.',
 						'balanced' => 'Ditt handicap hjälper oss att välja järn med en balans mellan förlåtelse och kontroll.',
-						'control' => 'Järn med dokumenterade egenskaper för kontroll prioriteras.') as $value => $help) : ?>
+						'control' => 'Vi väger in mer kontroll bland järn som passar din handicapgrupp.') as $value => $help) : ?>
 						<span data-preference="<?php echo esc_attr($value); ?>" <?php if ($values['preference'] !== $value) : ?>hidden<?php endif; ?>><?php echo esc_html($help); ?></span>
 					<?php endforeach; ?>
 				</p>
