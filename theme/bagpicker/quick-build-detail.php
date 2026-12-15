@@ -42,7 +42,7 @@ if (isset($budget_info['limited_assortment'], $budget_info['stock_limited'])) {
 
 	<div class="quick-build__equipment-groups">
 		<?php foreach ($groups as $group => $clubs) : ?>
-			<div class="quick-build__equipment-group" role="group" aria-labelledby="<?php echo esc_attr('qb-group-' . $index . '-' . $group); ?>">
+			<div class="quick-build__equipment-group" data-group="<?php echo esc_attr($group); ?>" role="group" aria-labelledby="<?php echo esc_attr('qb-group-' . $index . '-' . $group); ?>">
 				<strong id="<?php echo esc_attr('qb-group-' . $index . '-' . $group); ?>"><?php echo esc_html($group_labels[$group]); ?></strong>
 				<ul class="quick-build__club-rack" role="list">
 					<?php foreach ($clubs as $club) :
@@ -71,7 +71,7 @@ if (isset($budget_info['limited_assortment'], $budget_info['stock_limited'])) {
 	<?php endif; ?>
 	<?php foreach ($notes as $note) : ?><p class="quick-build__rack-note"><?php echo esc_html($note); ?></p><?php endforeach; ?>
 
-	<details class="quick-build__explanation">
+	<details class="quick-build__disclosure quick-build__explanation">
 		<summary>Produkter och specifikationer</summary>
 		<ul class="quick-build__items" role="list">
 			<?php foreach ($rows as $row) :
@@ -81,8 +81,11 @@ if (isset($budget_info['limited_assortment'], $budget_info['stock_limited'])) {
 				}
 				?>
 				<li>
+					<span class="quick-build__product-icon" aria-hidden="true">
+						<?php if ($item['category'] !== 'golfbagar') : ?><?php bagpicker_quick_build_club_icon($item['category']); ?><?php endif; ?>
+					</span>
 					<div>
-						<span class="quick-build__role"><?php echo esc_html($categories[$item['category']]); ?></span>
+						<span class="screen-reader-text"><?php echo esc_html($categories[$item['category']]); ?></span>
 						<?php bagpicker_quick_build_product_link($item); ?>
 					</div>
 					<span class="quick-build__price"><?php echo esc_html(bagpicker_quick_build_price($item['price_ore'])); ?></span>
@@ -123,7 +126,7 @@ if (isset($budget_info['limited_assortment'], $budget_info['stock_limited'])) {
 		</section>
 		<section class="quick-build__wedge-view" aria-label="Loftsteg mellan wedgar">
 			<?php bagpicker_quick_build_render_wedge_scale($analysis['wedge_gaps']); ?>
-			<details class="quick-build__explanation">
+			<details class="quick-build__disclosure quick-build__explanation">
 				<summary>Fullständig loftanalys</summary>
 				<?php bagpicker_quick_build_render_loft($analysis); ?>
 			</details>

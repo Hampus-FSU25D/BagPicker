@@ -66,7 +66,10 @@ function bagpicker_quick_build_equipment_rows($recommendations) {
 
 function bagpicker_quick_build_has_difference($cells, $columns) {
 	return count($cells) !== $columns || count(array_unique(array_map(
-		static fn($item) => wp_json_encode(array_intersect_key($item, array_flip(array('product_id', 'variation_id', 'attributes', 'quantity', 'role', 'price_ore')))),
+		static fn($item) => wp_json_encode(
+			array_intersect_key($item, array_flip(array('product_id', 'variation_id', 'attributes', 'quantity', 'price_ore')))
+			+ array('uses_tee' => $item['role'] === 'tee')
+		),
 		$cells
 	))) > 1;
 }
@@ -300,10 +303,6 @@ function bagpicker_quick_build_club_symbols() {
 
 function bagpicker_quick_build_club_icon($category) {
 	printf('<svg class="quick-build__club-icon" viewBox="0 0 46 62" aria-hidden="true" focusable="false"><use href="#qb-club-%s"/></svg>', esc_attr($category));
-}
-
-function bagpicker_quick_build_gap_sizes($gaps) {
-	return implode(' och ', array_map('bagpicker_product_loft_label', array_column($gaps, 'gap')));
 }
 
 /** Supplementary text shared by Quick Build and other equipment views. */

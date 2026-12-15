@@ -43,7 +43,7 @@ get_header();
 		$preference = array('forgiving' => 'Förlåtande', 'balanced' => 'Balanserad', 'control' => 'Kontroll')[$profile['preference']];
 		$bag = !$profile['include_bag'] ? 'Utan golfbag' : ($profile['bag_type'] ? bagpicker_quick_build_bag_label($profile['bag_type']) : 'Golfbag önskas');
 		?>
-		<details class="quick-build__profile-editor" <?php if (!empty($state['outdated']) || $failures) : ?>open<?php endif; ?>>
+		<details class="quick-build__disclosure quick-build__profile-editor" <?php if (!empty($state['outdated']) || $failures) : ?>open<?php endif; ?>>
 			<summary>
 				<span class="quick-build__profile-action">Ändra spelarprofil</span>
 				<span class="quick-build__profile"><?php echo esc_html(implode(' · ', array(bagpicker_quick_build_price($profile['budget_ore']), $handicap, $profile['handedness'] === 'left' ? 'Vänsterfattad' : 'Högerfattad', $preference, $bag))); ?></span>

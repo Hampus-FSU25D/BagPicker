@@ -82,7 +82,7 @@ $purchase_disabled = empty($state['result_id']) || !empty($state['outdated']);
 		<?php if ($columns > 1) : ?>
 			<nav class="quick-build__detail-nav" aria-label="Välj utrustningsförslag">
 				<?php foreach ($recommendations as $recommendation) : ?>
-					<a href="#qb-plan-<?php echo esc_attr($recommendation['strategy']); ?>"><?php echo esc_html($recommendation['label']); ?></a>
+					<a href="#qb-plan-<?php echo esc_attr($recommendation['strategy']); ?>"<?php if ($recommendation['strategy'] === $selected) : ?> aria-current="true"<?php endif; ?>><?php echo esc_html($recommendation['label']); ?></a>
 				<?php endforeach; ?>
 			</nav>
 		<?php endif; ?>
@@ -92,14 +92,13 @@ $purchase_disabled = empty($state['result_id']) || !empty($state['outdated']);
 	</section>
 
 	<?php if ($columns > 1) : ?>
-		<details class="quick-build__comparison quick-build__explanation">
+		<details class="quick-build__disclosure quick-build__comparison quick-build__explanation">
 			<summary id="qb-comparison-title">Visa fullständig jämförelse</summary>
 			<label class="quick-build__check quick-build__difference-control" hidden><input type="checkbox" id="qb-only-differences"> Visa endast skillnader</label>
 			<p>Skillnader från <?php echo esc_html($base_label); ?></p>
+			<div class="quick-build__comparison-changes">
 			<?php foreach (array_slice($recommendations, 1, null, true) as $index => $recommendation) :
 				$changes = bagpicker_quick_build_changes($baseline['items'], $recommendation['items']);
-				$gaps = $recommendation['loft_analysis']['wedge_gaps'];
-				$base_gaps = $baseline['loft_analysis']['wedge_gaps'];
 				?>
 				<div class="quick-build__difference">
 					<h4><?php echo esc_html($recommendation['label']); ?></h4>
@@ -127,15 +126,14 @@ $purchase_disabled = empty($state['result_id']) || !empty($state['outdated']);
 								</li>
 							<?php endforeach; ?>
 						</ul>
-						<?php if ($gaps && $base_gaps && array_column($gaps, 'gap') !== array_column($base_gaps, 'gap')) : ?>
-							<p><?php echo esc_html(sprintf('Loftsteg från PW förändras från %s till %s.', bagpicker_quick_build_gap_sizes($base_gaps), bagpicker_quick_build_gap_sizes($gaps))); ?></p>
-						<?php endif; ?>
 					</div>
 				</div>
 			<?php endforeach; ?>
+			</div>
 
 			<div class="quick-build__comparison-scroll" role="region" aria-labelledby="qb-comparison-title" tabindex="0">
-				<table>
+				<table style="--qb-columns:<?php echo esc_attr($columns); ?>">
+					<colgroup><col class="quick-build__comparison-label"><col span="<?php echo esc_attr($columns); ?>"></colgroup>
 					<thead><tr><th scope="col">Utrustning</th><?php foreach ($recommendations as $recommendation) : ?><th scope="col"><?php echo esc_html($recommendation['label']); ?></th><?php endforeach; ?></tr></thead>
 					<tbody>
 						<?php
@@ -146,7 +144,7 @@ $purchase_disabled = empty($state['result_id']) || !empty($state['outdated']);
 							'Antal klubbor' => array_column($recommendations, 'club_count'),
 						);
 						foreach ($metrics as $label => $cells) : ?>
-							<tr data-difference="<?php echo count(array_unique($cells)) > 1 ? 'yes' : 'no'; ?>"><th scope="row"><?php echo esc_html($label); ?></th><?php foreach ($cells as $cell) : ?><td><?php echo esc_html($cell); ?></td><?php endforeach; ?></tr>
+							<tr class="quick-build__comparison-metric" data-difference="<?php echo count(array_unique($cells)) > 1 ? 'yes' : 'no'; ?>"><th scope="row"><?php echo esc_html($label); ?></th><?php foreach ($cells as $cell) : ?><td><?php echo esc_html($cell); ?></td><?php endforeach; ?></tr>
 						<?php endforeach; ?>
 						<?php foreach ($rows as $row) :
 							$first = reset($row['cells']);
@@ -158,7 +156,12 @@ $purchase_disabled = empty($state['result_id']) || !empty($state['outdated']);
 							<tr data-difference="<?php echo bagpicker_quick_build_has_difference($row['cells'], $columns) ? 'yes' : 'no'; ?>">
 								<th scope="row"><?php echo esc_html($label); ?></th>
 								<?php foreach ($recommendations as $index => $recommendation) : ?>
-									<td>
+									<?php
+									$cell = $row['cells'][$index] ?? null;
+									$base_cell = $row['cells'][0] ?? null;
+									$changed = $index > 0 && $cell && (!$base_cell || bagpicker_quick_build_has_difference(array($base_cell, $cell), 2));
+									?>
+									<td<?php if ($changed) : ?> class="is-different"<?php endif; ?>>
 										<?php if (isset($row['cells'][$index])) :
 											$item = $row['cells'][$index];
 											bagpicker_quick_build_product_link($item);
