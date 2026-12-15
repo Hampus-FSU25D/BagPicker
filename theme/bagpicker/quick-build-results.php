@@ -52,8 +52,9 @@ function bagpicker_quick_build_equipment_rows($recommendations) {
 		foreach ($recommendation['items'] as $item) {
 			$category = $item['category'];
 			$role = $item['role'];
-			$loft = $category === 'wedgar' ? ($item['loft'] ?? 999) : 0;
-			$key = $category . ':' . ($category === 'wedgar' ? $loft : $role);
+			$by_loft = in_array($category, array('wedgar', 'fairwaywoods', 'hybrider'), true) && $item['loft'] !== null;
+			$loft = $by_loft ? $item['loft'] : 0;
+			$key = $category . ':' . ($by_loft ? ($role === 'tee' ? 'tee:' : '') . $loft : $role);
 			$rows[$key]['order'] = array($order[$category], $loft, $role === 'tee' ? 0 : 1);
 			$rows[$key]['category'] = $category;
 			$rows[$key]['cells'][$index] = $item;
@@ -222,7 +223,7 @@ function bagpicker_quick_build_render_wedge_scale($gaps) {
 	$max = ceil((max($lofts) + 1) / 5) * 5;
 	$tick_step = max(5, ceil(($max - $min) / 25) * 5);
 	$max = $min + ceil(($max - $min) / $tick_step) * $tick_step;
-	$label = static fn($club) => array('irons' => 'PW', 'wedges' => 'Sandwedge', 'extra_wedge' => 'Wedge')[$club['role']];
+	$label = static fn($club) => array('irons' => 'PW', 'wedges' => 'Sandwedge')[$club['role']] ?? 'Wedge';
 	?>
 	<div class="quick-build__wedge-axis" aria-hidden="true">
 		<?php for ($tick = $min; $tick <= $max; $tick += $tick_step) : ?>

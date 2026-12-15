@@ -9,9 +9,11 @@ function bagpicker_quick_build_validate_cart($recommendation, $profile, $cart) {
 	$roles = array(
 		'tee' => array('drivers', 'fairwaywoods', 'hybrider'),
 		'long' => array('fairwaywoods', 'hybrider'),
+		'extra_long' => array('fairwaywoods', 'hybrider'),
 		'irons' => array('jarnset'),
 		'wedges' => array('wedgar'),
 		'extra_wedge' => array('wedgar'),
+		'high_wedge' => array('wedgar'),
 		'putter' => array('putters'),
 		'bag' => array('golfbagar'),
 	);

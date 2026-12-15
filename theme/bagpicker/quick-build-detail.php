@@ -1,6 +1,7 @@
 <?php
 $items = array_column($recommendation['items'], null, 'role');
 $analysis = $recommendation['loft_analysis'];
+$overlap = in_array(0.0, array_column($analysis['gaps'], 'gap'), true);
 $allocation = $recommendation['actual_allocation_ore'] + array('remaining' => $recommendation['remaining_ore']);
 $budget_labels = array(
 	'tee' => $items['tee']['category'] === 'drivers' ? 'Driver' : $categories[$items['tee']['category']] . ' för utslag',
@@ -32,6 +33,9 @@ $notes = array_diff($recommendation['warnings'], $analysis['warnings'], array('G
 		<?php endforeach; ?>
 	</ul>
 	<p class="quick-build__rack-note">Varje järn räknas som en klubba. Järnsetet köps som en produkt.<?php if ($club_delta) : ?> <span>Markerade klubbor har lagts till eller ändrats jämfört med Balanserad.</span><?php endif; ?></p>
+	<?php if (isset($items['extra_long'])) : ?>
+		<p class="quick-build__rack-note">De två långa klubborna ger fler steg i loft mellan utslagsklubban och järnsetet.</p>
+	<?php endif; ?>
 	<?php if (isset($items['bag'])) : ?>
 		<div class="quick-build__bag"><strong>Golfbag ingår</strong> <?php bagpicker_quick_build_product_link($items['bag']); ?></div>
 	<?php endif; ?>
@@ -77,6 +81,12 @@ $notes = array_diff($recommendation['warnings'], $analysis['warnings'], array('G
 					<dd><?php echo esc_html(bagpicker_quick_build_price($allocation[$role])); ?></dd>
 				<?php endforeach; ?>
 			</dl>
+			<?php if (!empty($recommendation['budget_explanation'])) : ?>
+				<details class="quick-build__explanation" open>
+					<summary>Varför finns pengar kvar?</summary>
+					<?php foreach ($recommendation['budget_explanation'] as $message) : ?><p><?php echo esc_html($message); ?></p><?php endforeach; ?>
+				</details>
+			<?php endif; ?>
 			<details class="quick-build__explanation">
 				<summary>Visa budgetens riktvärden</summary>
 				<p>Förslaget utgår från en tänkt fördelning av klubbarnas budget.</p>
@@ -97,7 +107,7 @@ $notes = array_diff($recommendation['warnings'], $analysis['warnings'], array('G
 			</details>
 		</section>
 	</div>
-	<?php if ($notes || $analysis['missing'] || $items['tee']['category'] !== 'drivers') : ?>
+	<?php if ($notes || $analysis['missing'] || $overlap || $items['tee']['category'] !== 'drivers') : ?>
 		<div class="quick-build__warnings">
 			<strong>Bra att veta</strong>
 			<ul>
@@ -105,6 +115,7 @@ $notes = array_diff($recommendation['warnings'], $analysis['warnings'], array('G
 					<li><?php echo esc_html(bagpicker_quick_build_name($items['tee']['name'])); ?> används för utslag. <?php echo isset($result['minimum_driver_ore']) ? 'En komplett uppsättning med driver kostar mer än din budget.' : 'En komplett uppsättning med driver saknas i det tillgängliga sortimentet.'; ?></li>
 				<?php endif; ?>
 				<?php if ($analysis['missing']) : ?><li>Loft saknas för några klubbor. Du hittar dem i den fullständiga loftöversikten.</li><?php endif; ?>
+				<?php if ($overlap) : ?><li>Några klubbor har samma loft. De kan ändå ha olika användning. Du hittar dem i den fullständiga loftöversikten.</li><?php endif; ?>
 				<?php foreach ($notes as $note) : ?><li><?php echo esc_html($note); ?></li><?php endforeach; ?>
 			</ul>
 		</div>

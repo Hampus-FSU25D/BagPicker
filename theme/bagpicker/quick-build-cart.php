@@ -23,7 +23,8 @@ function bagpicker_submit_quick_build_cart($state, $session) {
 	$log = array('recommendation_id' => wp_is_uuid($id, 4) ? $id : null, 'strategy' => $valid_strategy ? $strategy : null);
 	$valid_form = bagpicker_quick_build_valid_form($session);
 	if (!$valid_form || !$valid_strategy || !$selection
-		|| !$owner || !hash_equals($selection['owner'], $owner)) {
+		|| !$owner || !hash_equals($selection['owner'], $owner)
+		|| ($selection['result']['rule_version'] ?? null) !== BAGPICKER_QUICK_BUILD_RULES) {
 		$rejection = $valid_form ? $attempt : 'bp_qb_rejected_' . wp_hash($_SERVER['REMOTE_ADDR'] ?? 'unknown');
 		if (!get_transient($rejection)) {
 			$status = 'invalid_or_expired';
@@ -69,7 +70,7 @@ function bagpicker_submit_quick_build_cart($state, $session) {
 			$state['cart_feedback'] = $added;
 			return $state;
 		}
-		if ($stale || !$recommendation || $result['rule_version'] !== BAGPICKER_QUICK_BUILD_RULES) {
+		if ($stale || !$recommendation) {
 			$outcome = array('status' => $stale ? 'outdated' : 'invalid_or_expired');
 		} else {
 			try {

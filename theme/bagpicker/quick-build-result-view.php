@@ -63,15 +63,24 @@ $purchase_disabled = empty($state['result_id']) || !empty($state['outdated']);
 	<div class="quick-build__result-grid">
 		<?php foreach ($recommendations as $index => $recommendation) :
 			$items = array_column($recommendation['items'], null, 'role');
-			$description = 'En komplett startuppsättning med fokus på prisvärda val.';
+			$description = 'Klubbval för både långa slag och närspel.';
 			$change = '';
 			if ($recommendation['strategy'] === 'iron_focused') {
 				$added = $items['irons']['club_count'] - $base_items['irons']['club_count'];
 				$description = 'För dig som vill ha fler järn att välja mellan.';
-				$change = $added === 1 ? 'Ett extra järn' : sprintf('%d extra järn', $added);
+				if ($added > 0) {
+					$change = $added === 1 ? 'Ett extra järn' : sprintf('%d extra järn', $added);
+				}
 			} elseif ($recommendation['strategy'] === 'short_game_focused') {
-				$description = 'För dig som vill ha ett extra klubbval nära green.';
-				$change = 'En extra wedge på ' . bagpicker_product_loft_label($items['extra_wedge']['loft']);
+				$description = 'För dig som vill ha fler klubbval nära green.';
+				$base_wedges = array_column(array_filter($baseline['items'], static fn($item) => $item['category'] === 'wedgar'), 'loft');
+				foreach (array('high_wedge', 'extra_wedge', 'wedges') as $role) {
+					if (isset($items[$role]['loft']) && !in_array($items[$role]['loft'], $base_wedges, true)) {
+						$change = (count($recommendation['loft_analysis']['wedge_gaps']) > count($baseline['loft_analysis']['wedge_gaps']) ? 'En extra wedge på ' : 'Wedge på ')
+							. bagpicker_product_loft_label($items[$role]['loft']);
+						break;
+					}
+				}
 			}
 			$delta = $recommendation['total_ore'] - $baseline['total_ore'];
 			?>
@@ -80,8 +89,8 @@ $purchase_disabled = empty($state['result_id']) || !empty($state['outdated']);
 				<p><?php echo esc_html($description); ?></p>
 				<p class="quick-build__total"><?php echo esc_html(bagpicker_quick_build_price($recommendation['total_ore'])); ?></p>
 				<p class="quick-build__card-meta"><?php echo esc_html(sprintf('%d klubbor · %s kvar', $recommendation['club_count'], bagpicker_quick_build_price($recommendation['remaining_ore']))); ?></p>
-				<?php if ($change) : ?>
-					<p class="quick-build__card-delta"><?php echo esc_html($change . ' · ' . ($delta === 0 ? 'samma pris som' : bagpicker_quick_build_price(abs($delta)) . ($delta > 0 ? ' mer än' : ' mindre än')) . ' Balanserad'); ?></p>
+				<?php if ($index > 0) : ?>
+					<p class="quick-build__card-delta"><?php echo esc_html(($change ?: 'Andra klubbval') . ' · ' . ($delta === 0 ? 'samma pris som' : bagpicker_quick_build_price(abs($delta)) . ($delta > 0 ? ' mer än' : ' mindre än')) . ' Balanserad'); ?></p>
 				<?php endif; ?>
 				<div class="quick-build__card-action">
 					<button class="button button--primary" type="submit" form="qb-build-form" name="qb_cart" value="<?php echo esc_attr($recommendation['strategy']); ?>" <?php disabled($purchase_disabled); ?>>Lägg i varukorgen<span class="screen-reader-text"> – <?php echo esc_html($recommendation['label']); ?></span></button>
@@ -164,8 +173,8 @@ $purchase_disabled = empty($state['result_id']) || !empty($state['outdated']);
 						<?php foreach ($rows as $row) :
 							$first = reset($row['cells']);
 							$label = $categories[$row['category']];
-							if ($row['category'] === 'wedgar' && $first['loft'] !== null) {
-								$label = 'Wedge ' . bagpicker_product_loft_label($first['loft']);
+							if (in_array($row['category'], array('wedgar', 'fairwaywoods', 'hybrider'), true) && $first['loft'] !== null) {
+								$label = ($row['category'] === 'wedgar' ? 'Wedge' : $label) . ' ' . bagpicker_product_loft_label($first['loft']);
 							}
 							?>
 							<tr data-difference="<?php echo bagpicker_quick_build_has_difference($row['cells'], $columns) ? 'yes' : 'no'; ?>">
