@@ -74,13 +74,14 @@ get_header();
 			</fieldset>
 
 			<fieldset>
-				<legend>Utrustningspreferens</legend>
+				<legend>Klubbegenskaper</legend>
 				<label for="qb-preference">Vad prioriterar du?</label>
 				<select id="qb-preference" name="preference" <?php if (isset($failures['preference'])) : ?>aria-invalid="true"<?php endif; ?>>
 					<?php foreach (array('forgiving' => 'Förlåtande', 'balanced' => 'Balanserad', 'control' => 'Kontroll') as $value => $label) : ?>
 						<option value="<?php echo esc_attr($value); ?>" <?php selected($values['preference'], $value); ?>><?php echo esc_html($label); ?></option>
 					<?php endforeach; ?>
 				</select>
+				<p>Förlåtande klubbor kan hjälpa när bollträffen varierar.</p>
 			</fieldset>
 
 			<fieldset>
@@ -98,7 +99,7 @@ get_header();
 		</div>
 		<div class="quick-build__submit">
 			<button class="button button--primary" type="submit">Visa utrustningsförslag</button>
-			<p>Förslagen bygger på dokumenterade utrustningsegenskaper. En individuell utprovning görs separat.</p>
+			<p>Du får allmänna råd om utrustning. För råd utifrån din sving behövs individuell utprovning.</p>
 		</div>
 	</form>
 

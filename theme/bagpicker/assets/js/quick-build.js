@@ -89,6 +89,18 @@
 		differences.addEventListener('change', syncDifferences);
 		syncDifferences();
 	}
+	const detailLinks = results?.querySelectorAll('.quick-build__detail-nav a');
+	if (detailLinks?.length) {
+		const syncDetailLinks = () => {
+			const target = results.querySelector('.quick-build__plan:target') ?? results.querySelector('.quick-build__plan.is-default');
+			for (const link of detailLinks) {
+				if (link.hash === '#' + target.id) link.setAttribute('aria-current', 'true');
+				else link.removeAttribute('aria-current');
+			}
+		};
+		window.addEventListener('hashchange', syncDetailLinks);
+		syncDetailLinks();
+	}
 	const cartFeedback = document.querySelector('#qb-cart-feedback');
 	(cartFeedback || document.querySelector('#qb-feedback, #qb-result-title'))?.focus();
 	if (cartFeedback?.querySelector('[data-qb-cart-link]')) {

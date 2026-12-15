@@ -5,13 +5,14 @@ $categories = bagpicker_quick_build_categories();
 $rows = bagpicker_quick_build_equipment_rows($recommendations);
 $columns = count($recommendations);
 $feedback = $state['cart_feedback'] ?? null;
-$warning_strategies = array();
-foreach ($recommendations as $recommendation) {
-	foreach (array_unique($recommendation['warnings']) as $warning) {
-		$warning_strategies[$warning][] = $recommendation['label'];
-	}
+$baseline = $recommendations[0];
+$base_items = array_column($baseline['items'], null, 'role');
+$selected = $feedback['strategy'] ?? $baseline['strategy'];
+if (!in_array($selected, array_column($recommendations, 'strategy'), true)) {
+	$selected = $baseline['strategy'];
 }
-$shared_warnings = array_filter($warning_strategies, static fn($strategies) => count($strategies) > 1);
+$physical = array_map('bagpicker_quick_build_physical_clubs', $recommendations);
+$base_keys = array_column($physical[0], 'key');
 $preference = array('forgiving' => 'Förlåtande', 'balanced' => 'Balanserad', 'control' => 'Kontroll')[$profile['preference']];
 $hcp = $profile['handicap'];
 $handicap = $hcp === null ? 'Nybörjare utan HCP' : 'HCP ' . ($hcp < 0 ? '+' : '') . str_replace('.', ',', (string) abs($hcp));
@@ -58,106 +59,92 @@ $purchase_disabled = empty($state['result_id']) || !empty($state['outdated']);
 			<?php endif; ?>
 		</div>
 	<?php endif; ?>
+	<?php bagpicker_quick_build_club_symbols(); ?>
 	<div class="quick-build__result-grid">
 		<?php foreach ($recommendations as $index => $recommendation) :
 			$items = array_column($recommendation['items'], null, 'role');
-			$baseline = array_column($recommendations[0]['items'], null, 'role');
-			$description = 'En komplett uppsättning med fokus på prisvärda val.';
+			$description = 'En komplett startuppsättning med fokus på prisvärda val.';
+			$change = '';
 			if ($recommendation['strategy'] === 'iron_focused') {
-				$added_clubs = $items['irons']['club_count'] - $baseline['irons']['club_count'];
-				$description = $added_clubs === 1 ? 'Järnsetet innehåller en extra klubba jämfört med det balanserade förslaget.'
-					: sprintf('Järnsetet innehåller %d fler klubbor än det balanserade förslaget.', $added_clubs);
+				$added = $items['irons']['club_count'] - $base_items['irons']['club_count'];
+				$description = 'För dig som vill ha fler järn att välja mellan.';
+				$change = $added === 1 ? 'Ett extra järn' : sprintf('%d extra järn', $added);
 			} elseif ($recommendation['strategy'] === 'short_game_focused') {
-				$description = sprintf('En extra wedge på %s delar gapet mellan pitching wedge och sandwedge.', bagpicker_product_loft_label($items['extra_wedge']['loft']));
+				$description = 'För dig som vill ha ett extra klubbval nära green.';
+				$change = 'En extra wedge på ' . bagpicker_product_loft_label($items['extra_wedge']['loft']);
 			}
-			$warnings = array_diff($recommendation['warnings'], array_keys($shared_warnings));
+			$delta = $recommendation['total_ore'] - $baseline['total_ore'];
 			?>
 			<article class="quick-build__result">
-				<header>
-					<h3><?php echo esc_html($recommendation['label']); ?></h3>
-					<p class="quick-build__total"><?php echo esc_html(bagpicker_quick_build_price($recommendation['total_ore'])); ?></p>
-					<p><?php echo esc_html(sprintf('%d klubbor · %s kvar', $recommendation['club_count'], bagpicker_quick_build_price($recommendation['remaining_ore']))); ?></p>
-					<p><?php echo esc_html(bagpicker_quick_build_utilization($recommendation, $budget)); ?> av budgeten</p>
-				</header>
-				<div class="quick-build__card-action">
-					<p><?php echo esc_html($description); ?></p>
-					<button class="button button--primary" type="submit" form="qb-build-form" name="qb_cart" value="<?php echo esc_attr($recommendation['strategy']); ?>" <?php disabled($purchase_disabled); ?>>Lägg hela uppsättningen i varukorgen</button>
-				</div>
-				<?php if ($warnings) : ?>
-					<div class="quick-build__warnings">
-						<strong>Att tänka på</strong>
-						<ul><?php foreach ($warnings as $warning) : ?><li><?php echo esc_html(bagpicker_quick_build_name($warning)); ?></li><?php endforeach; ?></ul>
-					</div>
+				<h3><?php echo esc_html($recommendation['label']); ?></h3>
+				<p><?php echo esc_html($description); ?></p>
+				<p class="quick-build__total"><?php echo esc_html(bagpicker_quick_build_price($recommendation['total_ore'])); ?></p>
+				<p class="quick-build__card-meta"><?php echo esc_html(sprintf('%d klubbor · %s kvar', $recommendation['club_count'], bagpicker_quick_build_price($recommendation['remaining_ore']))); ?></p>
+				<?php if ($change) : ?>
+					<p class="quick-build__card-delta"><?php echo esc_html($change . ' · ' . ($delta === 0 ? 'samma pris som' : bagpicker_quick_build_price(abs($delta)) . ($delta > 0 ? ' mer än' : ' mindre än')) . ' Balanserad'); ?></p>
 				<?php endif; ?>
-				<details class="quick-build__explanation">
-					<summary>Utrustning och specifikationer</summary>
-					<?php if ($items['tee']['category'] !== 'drivers') : ?>
-						<p><?php echo esc_html(bagpicker_quick_build_name($items['tee']['name'])); ?> används från tee. <?php echo isset($result['minimum_driver_ore']) ? 'En komplett uppsättning med driver kostar mer än din budget.' : 'En komplett uppsättning med driver saknas i det tillgängliga sortimentet.'; ?></p>
-					<?php endif; ?>
-					<?php if ($recommendation['iron_type']) : ?>
-						<p><?php echo esc_html($recommendation['reasons'][1]); ?></p>
-					<?php endif; ?>
-					<ul class="quick-build__items">
-						<?php foreach ($rows as $row) :
-							$item = $row['cells'][$index] ?? null;
-							if (!$item) {
-								continue;
-							}
-							?>
-							<li>
-								<div>
-									<span class="quick-build__role"><?php echo esc_html($categories[$item['category']]); ?></span>
-									<?php bagpicker_quick_build_product_link($item); ?>
-								</div>
-								<span class="quick-build__price"><?php echo esc_html(bagpicker_quick_build_price($item['price_ore'])); ?></span>
-							</li>
-						<?php endforeach; ?>
-					</ul>
-					<p>Klubbantalet räknar varje järn. Järnsetet köps som en produkt.</p>
-				</details>
-				<details class="quick-build__explanation">
-					<summary>Budget och riktvärden</summary>
-					<?php
-					$spending = array();
-					foreach ($recommendation['items'] as $item) {
-						$category = $item['category'];
-						$spending[$category] = ($spending[$category] ?? 0) + $item['price_ore'] * $item['quantity'];
-					}
-					?>
-					<dl class="quick-build__budget-list">
-						<dt>Din totalbudget</dt><dd><?php echo esc_html(bagpicker_quick_build_price($budget)); ?></dd>
-						<?php foreach (array_intersect_key($categories, $spending) as $category => $label) : ?>
-							<dt><?php echo esc_html($label); ?></dt><dd><?php echo esc_html(bagpicker_quick_build_price($spending[$category])); ?></dd>
-						<?php endforeach; ?>
-						<dt>Utrustning totalt</dt><dd><?php echo esc_html(bagpicker_quick_build_price($recommendation['total_ore'])); ?></dd>
-						<dt>Kvar av budgeten</dt><dd><?php echo esc_html(bagpicker_quick_build_price($recommendation['remaining_ore'])); ?></dd>
-					</dl>
-					<p>Mjuka riktvärden för klubbarna, med bagens faktiska pris avdraget om den ingår.</p>
-					<dl class="quick-build__budget-list">
-						<?php foreach (array('tee' => 'Tee-utrustning', 'long' => 'Övriga långa klubbor', 'irons' => 'Järnset', 'wedges' => 'Wedgar', 'putter' => 'Putter') as $role => $label) : ?>
-							<dt><?php echo esc_html($label); ?></dt><dd><?php echo esc_html($recommendation['budget_weights_percent'][$role] . ' % · ' . bagpicker_quick_build_price($recommendation['budget_targets_ore'][$role])); ?></dd>
-						<?php endforeach; ?>
-					</dl>
-				</details>
-				<details class="quick-build__explanation">
-					<summary>Loft och loftgap</summary>
-					<?php bagpicker_quick_build_render_loft($recommendation['loft_analysis']); ?>
-					<p>Loft anges i grader. Samma loft kan ge olika slaglängder. 4–6° är en generell referens för wedgegap.</p>
-				</details>
+				<div class="quick-build__card-action">
+					<button class="button button--primary" type="submit" form="qb-build-form" name="qb_cart" value="<?php echo esc_attr($recommendation['strategy']); ?>" <?php disabled($purchase_disabled); ?>>Lägg i varukorgen<span class="screen-reader-text"> – <?php echo esc_html($recommendation['label']); ?></span></button>
+					<a href="#qb-plan-<?php echo esc_attr($recommendation['strategy']); ?>">Visa utrustningen<span class="screen-reader-text"> – <?php echo esc_html($recommendation['label']); ?></span></a>
+				</div>
 			</article>
 		<?php endforeach; ?>
 	</div>
-	<?php if ($shared_warnings) : ?>
-		<div class="quick-build__common-warnings" id="qb-shared-warnings"><strong>Varningar som gäller flera förslag</strong>
-			<ul><?php foreach ($shared_warnings as $warning => $strategies) : ?>
-				<li><strong><?php echo esc_html(implode(' och ', $strategies)); ?></strong> · <?php echo esc_html(bagpicker_quick_build_name($warning)); ?></li>
-			<?php endforeach; ?></ul>
-		</div>
-	<?php endif; ?>
 
 	<?php if ($columns > 1) : ?>
-		<section class="quick-build__comparison">
-			<h3 id="qb-comparison-title">Jämför uppsättningarna</h3>
+		<section class="quick-build__differences" aria-labelledby="qb-differences-title">
+			<h3 id="qb-differences-title">Vad skiljer förslagen?</h3>
+			<p>Balanserad är utgångspunkten. Ett högre pris ger andra val, och det enklare förslaget kan räcka långt.</p>
+			<?php foreach (array_slice($recommendations, 1, null, true) as $index => $recommendation) :
+				$changed = array_filter($physical[$index], static fn($club) => !in_array($club['key'], $base_keys, true));
+				$models = array();
+				foreach ($recommendation['items'] as $item) {
+					$previous = $base_items[$item['role']] ?? null;
+					if ($previous && $previous['product_id'] !== $item['product_id']) {
+						$models[] = bagpicker_quick_build_name($item['name']);
+					} elseif ($previous && $previous['variation_id'] !== $item['variation_id']) {
+						$models[] = $categories[$item['category']] . ' ' . bagpicker_quick_build_spec($item);
+					}
+				}
+				$gaps = $recommendation['loft_analysis']['wedge_gaps'];
+				$base_gaps = $baseline['loft_analysis']['wedge_gaps'];
+				?>
+				<div class="quick-build__difference">
+					<h4><?php echo esc_html($recommendation['label']); ?></h4>
+					<div>
+						<?php if ($changed) : ?>
+							<ul class="quick-build__change-list" aria-label="Tillagda eller ändrade klubbor">
+								<?php foreach ($changed as $club) : ?><li><?php bagpicker_quick_build_club_icon($club['category']); ?><span><?php echo esc_html($club['label']); ?></span><span class="screen-reader-text"> · <?php echo esc_html($club['name']); ?></span></li><?php endforeach; ?>
+							</ul>
+						<?php endif; ?>
+						<?php if ($models) : ?><p><?php echo esc_html(implode(' · ', $models)); ?></p><?php endif; ?>
+						<?php if ($gaps && $base_gaps && array_column($gaps, 'gap') !== array_column($base_gaps, 'gap')) : ?>
+							<p><?php echo esc_html(sprintf('Loftsteg från PW förändras från %s till %s.', bagpicker_quick_build_gap_sizes($base_gaps), bagpicker_quick_build_gap_sizes($gaps))); ?></p>
+						<?php endif; ?>
+						<?php if (!$changed && !$models && $gaps === $base_gaps) : ?><p>Samma klubbuppsättning som Balanserad.</p><?php endif; ?>
+					</div>
+				</div>
+			<?php endforeach; ?>
+		</section>
+	<?php endif; ?>
+
+	<section class="quick-build__detail" aria-labelledby="qb-detail-title">
+		<h3 id="qb-detail-title">Titta närmare på utrustningen</h3>
+		<?php if ($columns > 1) : ?>
+			<nav class="quick-build__detail-nav" aria-label="Välj utrustningsförslag">
+				<?php foreach ($recommendations as $recommendation) : ?>
+					<a href="#qb-plan-<?php echo esc_attr($recommendation['strategy']); ?>"><?php echo esc_html($recommendation['label']); ?></a>
+				<?php endforeach; ?>
+			</nav>
+		<?php endif; ?>
+		<?php foreach ($recommendations as $index => $recommendation) :
+			require __DIR__ . '/quick-build-detail.php';
+		endforeach; ?>
+	</section>
+
+	<?php if ($columns > 1) : ?>
+		<details class="quick-build__comparison quick-build__explanation">
+			<summary id="qb-comparison-title">Visa fullständig jämförelse</summary>
 			<label class="quick-build__check quick-build__difference-control" hidden><input type="checkbox" id="qb-only-differences"> Visa endast skillnader</label>
 			<p id="qb-comparison-help">Markerade rader visar skillnader. På en smal skärm kan du rulla tabellen i sidled.</p>
 			<div class="quick-build__comparison-scroll" role="region" aria-labelledby="qb-comparison-title" aria-describedby="qb-comparison-help" tabindex="0">
@@ -203,14 +190,13 @@ $purchase_disabled = empty($state['result_id']) || !empty($state['outdated']);
 							<th scope="row">Loftvarningar</th>
 							<?php foreach ($loft_warnings as $warnings) : ?>
 								<td>
-									<?php echo $warnings ? esc_html(implode(' ', array_map('bagpicker_quick_build_name', array_diff($warnings, array_keys($shared_warnings))))) : '–'; ?>
-									<?php if (array_intersect($warnings, array_keys($shared_warnings))) : ?><a href="#qb-shared-warnings">Se gemensamma varningar</a><?php endif; ?>
+									<?php echo $warnings ? esc_html(implode(' ', array_map('bagpicker_quick_build_name', $warnings))) : '–'; ?>
 								</td>
 							<?php endforeach; ?>
 						</tr>
 					</tbody>
 				</table>
 			</div>
-		</section>
+		</details>
 	<?php endif; ?>
 </section>

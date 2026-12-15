@@ -119,3 +119,134 @@ function bagpicker_quick_build_render_loft($analysis) {
 	<p><strong>PW till wedge:</strong> <?php echo esc_html(bagpicker_quick_build_wedge_chain($analysis['wedge_gaps'])); ?></p>
 	<?php
 }
+
+/** One entry per physical club; the iron set remains a single cart line. */
+function bagpicker_quick_build_physical_clubs($recommendation) {
+	$clubs = array();
+	$labels = array('drivers' => 'D', 'fairwaywoods' => 'FW', 'hybrider' => 'H', 'wedgar' => 'Wedge', 'putters' => 'P');
+	$categories = bagpicker_quick_build_categories();
+	foreach (bagpicker_quick_build_equipment_rows(array($recommendation)) as $row) {
+		$item = $row['cells'][0];
+		$category = $item['category'];
+		if ($category === 'golfbagar') {
+			continue;
+		}
+		$name = bagpicker_quick_build_name($item['name']);
+		if ($item['set_clubs']) {
+			foreach ($item['set_clubs'] as $iron) {
+				$clubs[] = array(
+					'category' => $category,
+					'label' => $iron['club'],
+					'name' => ($iron['club'] === 'PW' ? 'Pitching wedge' : 'Järn ' . $iron['club']) . ' · ' . $name,
+					'key' => array($item['product_id'], $item['handedness'], $iron['club'], $iron['loft']),
+				);
+			}
+			continue;
+		}
+		$label = $labels[$category];
+		$number = strtoupper($item['attributes']['attribute_pa_club-number'] ?? '');
+		if ($number === '' && in_array($category, array('fairwaywoods', 'hybrider'), true) && $item['variation_id']) {
+			// Some catalogue variations document the number in metadata, outside the buying attributes.
+			$unit = wc_get_product($item['variation_id']);
+			if ($unit instanceof WC_Product_Variation && $unit->get_parent_id() === $item['product_id']
+				&& $unit->get_variation_attributes() === $item['attributes']) {
+				$number = strtoupper((string) $unit->get_meta('_bagpicker_club_number'));
+			}
+		}
+		if (($category === 'fairwaywoods' && preg_match('/^[1-9][0-9]?W$/D', $number))
+			|| ($category === 'hybrider' && preg_match('/^[1-9][0-9]?H$/D', $number))) {
+			$label = $number;
+		} elseif ($category === 'wedgar' && $item['loft'] !== null) {
+			$label = bagpicker_product_loft_label($item['loft']);
+		}
+		$clubs[] = array(
+			'category' => $category,
+			'label' => $label,
+			'name' => ($category === 'wedgar' ? 'Wedge' : $categories[$category]) . ' · ' . $name,
+			'key' => array($item['product_id'], $item['variation_id']),
+		);
+	}
+	return $clubs;
+}
+
+function bagpicker_quick_build_club_symbols() {
+	?>
+	<svg class="quick-build__club-symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+		<defs>
+			<path id="qb-shaft" d="M37 5 20 46" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+			<path id="qb-grip" d="M37 5l-4.5 11" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+		</defs>
+		<symbol id="qb-club-drivers" viewBox="0 0 46 62">
+			<use href="#qb-shaft"/><use href="#qb-grip"/>
+			<path d="M20 43c-4-2-12 0-15 4-4 5-1 10 5 11 7 2 15-2 16-6 1-3-1-7-6-9Z" fill="currentColor"/>
+		</symbol>
+		<symbol id="qb-club-fairwaywoods" viewBox="0 0 46 62">
+			<use href="#qb-shaft"/><use href="#qb-grip"/>
+			<path d="M20 45c-5-1-14 3-16 7-1 3 2 6 8 6 6 0 13-3 13-7 0-3-2-5-5-6Z" fill="currentColor"/>
+		</symbol>
+		<symbol id="qb-club-hybrider" viewBox="0 0 46 62">
+			<use href="#qb-shaft"/><use href="#qb-grip"/>
+			<path d="M20 45c-4 0-10 2-14 5-2 2-2 6 1 7 5 2 13-1 17-4l-1-5Z" fill="currentColor"/>
+		</symbol>
+		<symbol id="qb-club-jarnset" viewBox="0 0 46 62">
+			<use href="#qb-shaft"/><use href="#qb-grip"/>
+			<path d="m19 45 4 2-2 5-12 6c-3 1-6-1-6-4l1-5Z" fill="currentColor"/>
+		</symbol>
+		<symbol id="qb-club-wedgar" viewBox="0 0 46 62">
+			<use href="#qb-shaft"/><use href="#qb-grip"/>
+			<path d="m19 46 4 1-2 6-12 6c-4 0-6-3-6-7l2-7Z" fill="currentColor"/>
+		</symbol>
+		<symbol id="qb-club-putters" viewBox="0 0 46 62">
+			<use href="#qb-shaft"/><use href="#qb-grip"/>
+			<path d="m20 44 2 2-1 6 5 2-1 4H4v-5l11-2 2-5Z" fill="currentColor"/>
+		</symbol>
+	</svg>
+	<?php
+}
+
+function bagpicker_quick_build_club_icon($category) {
+	printf('<svg class="quick-build__club-icon" viewBox="0 0 46 62" aria-hidden="true" focusable="false"><use href="#qb-club-%s"/></svg>', esc_attr($category));
+}
+
+function bagpicker_quick_build_gap_sizes($gaps) {
+	return implode(' och ', array_map('bagpicker_product_loft_label', array_column($gaps, 'gap')));
+}
+
+function bagpicker_quick_build_render_wedge_scale($gaps) {
+	if (!$gaps) {
+		echo '<p>Det saknas loftuppgifter för att visa stegen från pitching wedge (PW).</p>';
+		return;
+	}
+	$lofts = array_merge(array_column(array_column($gaps, 'from'), 'loft'), array_column(array_column($gaps, 'to'), 'loft'));
+	$min = floor((min($lofts) - 1) / 5) * 5;
+	$max = ceil((max($lofts) + 1) / 5) * 5;
+	$tick_step = max(5, ceil(($max - $min) / 25) * 5);
+	$max = $min + ceil(($max - $min) / $tick_step) * $tick_step;
+	$label = static fn($club) => array('irons' => 'PW', 'wedges' => 'Sandwedge', 'extra_wedge' => 'Wedge')[$club['role']];
+	?>
+	<div class="quick-build__wedge-axis" aria-hidden="true">
+		<?php for ($tick = $min; $tick <= $max; $tick += $tick_step) : ?>
+			<span style="left:<?php echo esc_attr(100 * ($tick - $min) / ($max - $min)); ?>%"><?php echo esc_html(bagpicker_product_loft_label($tick)); ?></span>
+		<?php endfor; ?>
+	</div>
+	<ol class="quick-build__wedge-gaps" role="list">
+		<?php foreach ($gaps as $gap) :
+			$from = $gap['from']['loft'];
+			$to = $gap['to']['loft'];
+			$within = $gap['status'] === 'within_reference';
+			?>
+			<li class="<?php echo $within ? 'is-within' : 'is-outside'; ?>">
+				<div class="quick-build__wedge-track" aria-hidden="true">
+					<span style="--gap-start:<?php echo esc_attr(100 * (min($from, $to) - $min) / ($max - $min)); ?>%;--gap-width:<?php echo esc_attr(100 * abs($to - $from) / ($max - $min)); ?>%"></span>
+				</div>
+				<div class="quick-build__wedge-values">
+					<span><?php echo esc_html($label($gap['from']) . ' ' . bagpicker_product_loft_label($from) . ' → ' . $label($gap['to']) . ' ' . bagpicker_product_loft_label($to)); ?></span>
+					<strong><?php echo esc_html(bagpicker_product_loft_label($gap['gap'])); ?> mellan</strong>
+					<small><?php echo $within ? 'Inom riktvärdet' : ($gap['gap'] == 0 ? 'Samma loft' : 'Utanför riktvärdet'); ?></small>
+				</div>
+			</li>
+		<?php endforeach; ?>
+	</ol>
+	<p>Loft är klubbhuvudets vinkel. 4–6° mellan wedgar är ett vanligt riktvärde. Hur långt bollen går beror också på hur du träffar den.</p>
+	<?php
+}
