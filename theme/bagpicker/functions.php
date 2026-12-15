@@ -7,6 +7,7 @@ if (!defined('ABSPATH')) {
 
 require_once __DIR__ . '/catalog-filters.php';
 require_once __DIR__ . '/product-details.php';
+require_once __DIR__ . '/quick-build-page.php';
 
 function bagpicker_setup() {
 	add_theme_support('title-tag');
@@ -52,8 +53,9 @@ function bagpicker_store_page_url($page) {
 	return $page_id > 0 && is_post_publicly_viewable($page_id) ? wc_get_page_permalink($page) : '';
 }
 
-function bagpicker_product_menu() {
+function bagpicker_product_menu($include_quick_build = true) {
 	$shop_url = bagpicker_store_page_url('shop');
+	$quick_build_url = $include_quick_build ? bagpicker_quick_build_url() : '';
 	$categories = wp_list_categories(array(
 		'taxonomy' => 'product_cat',
 		'hide_empty' => true,
@@ -64,7 +66,7 @@ function bagpicker_product_menu() {
 		'echo' => false,
 	));
 
-	if (!$shop_url && !$categories) {
+	if (!$shop_url && !$categories && !$quick_build_url) {
 		return '';
 	}
 
@@ -74,7 +76,9 @@ function bagpicker_product_menu() {
 		is_shop() && !is_search() ? ' aria-current="page"' : ''
 	) : '';
 
-	return '<ul class="shop-menu">' . $shop_link . $categories . '</ul>';
+	$quick_build_link = $quick_build_url ? sprintf('<li><a class="quick-build-nav" href="%s"%s>Quick Build</a></li>',
+		esc_url($quick_build_url), bagpicker_is_quick_build_page() ? ' aria-current="page"' : '') : '';
+	return '<ul class="shop-menu">' . $quick_build_link . $shop_link . $categories . '</ul>';
 }
 
 function bagpicker_cart_link($cart_url) {
@@ -135,6 +139,11 @@ function bagpicker_enqueue_styles() {
 	$style_path = get_stylesheet_directory() . '/style.css';
 	$version = file_exists($style_path) ? (string) filemtime($style_path) : '1.0.0';
 	wp_enqueue_style('bagpicker-style', get_stylesheet_uri(), array(), $version);
+
+	if (bagpicker_is_quick_build_page()) {
+		wp_enqueue_style('bagpicker-quick-build', bagpicker_asset_url('assets/css/quick-build.css'), array('bagpicker-style'), null);
+		wp_enqueue_script('bagpicker-quick-build', bagpicker_asset_url('assets/js/quick-build.js'), array(), null, true);
+	}
 
 	if (function_exists('is_account_page') && is_account_page()) {
 		wp_enqueue_style('bagpicker-account', bagpicker_asset_url('assets/css/account.css'), array('bagpicker-style'), null);

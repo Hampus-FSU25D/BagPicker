@@ -9,6 +9,7 @@
 <?php wp_body_open(); ?>
 <?php
 $product_menu = bagpicker_product_menu();
+$quick_build_url = bagpicker_quick_build_url();
 $account_url = bagpicker_store_page_url('myaccount');
 $cart_url = bagpicker_store_page_url('cart');
 ?>
@@ -40,12 +41,17 @@ $cart_url = bagpicker_store_page_url('cart');
 			<nav class="site-navigation site-navigation--desktop" aria-label="Butiksmeny">
 				<?php echo wp_kses_post($product_menu); ?>
 			</nav>
-			<details class="mobile-menu">
-				<summary>Butik och kategorier</summary>
-				<nav class="site-navigation" aria-label="Butiksmeny">
-					<?php echo wp_kses_post($product_menu); ?>
-				</nav>
-			</details>
+			<div class="mobile-store-nav">
+				<?php if ($quick_build_url) : ?>
+					<a class="mobile-store-nav__quick-build quick-build-nav" href="<?php echo esc_url($quick_build_url); ?>" <?php if (bagpicker_is_quick_build_page()) : ?>aria-current="page"<?php endif; ?>>Quick Build</a>
+				<?php endif; ?>
+				<details class="mobile-menu">
+					<summary>Butik och kategorier</summary>
+					<nav class="site-navigation" aria-label="Butiksmeny">
+						<?php echo wp_kses_post(bagpicker_product_menu(false)); ?>
+					</nav>
+				</details>
+			</div>
 		</div>
 	<?php endif; ?>
 </header>

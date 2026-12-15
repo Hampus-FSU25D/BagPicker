@@ -2,6 +2,7 @@
 get_header();
 
 $shop_url = bagpicker_store_page_url('shop');
+$quick_build_url = bagpicker_quick_build_url();
 $categories = get_terms(array(
 	'taxonomy' => 'product_cat',
 	'hide_empty' => true,
@@ -17,9 +18,14 @@ $product_ids = bagpicker_home_product_ids($categories);
 		<h1 id="home-heading">
 			<img src="<?php echo esc_url(bagpicker_asset_url('assets/images/brand/hero.svg')); ?>" alt="BagPicker – Hitta utrustning för nästa runda." width="982" height="724" fetchpriority="high">
 		</h1>
-		<?php if ($shop_url) : ?>
-			<a class="button button--primary" href="<?php echo esc_url($shop_url); ?>">Besök butiken</a>
-		<?php endif; ?>
+		<div class="hero__actions">
+			<?php if ($quick_build_url) : ?>
+				<a class="button button--primary" href="<?php echo esc_url($quick_build_url); ?>">Starta Quick Build</a>
+			<?php endif; ?>
+			<?php if ($shop_url) : ?>
+				<a class="button <?php echo $quick_build_url ? 'button--hero-secondary' : 'button--primary'; ?>" href="<?php echo esc_url($shop_url); ?>">Besök butiken</a>
+			<?php endif; ?>
+		</div>
 	</section>
 
 	<div class="home-sections">
