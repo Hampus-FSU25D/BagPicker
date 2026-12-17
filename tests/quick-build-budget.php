@@ -153,6 +153,7 @@ foreach ($result['recommendations'] as $recommendation) {
 	check(!isset(array_column($recommendation['items'], null, 'role')['extra_long']), 'Two clubs cannot share one available unit.');
 }
 $oversized = $catalog;
+$oversized['fairwaywoods'] = array();
 $oversized['jarnset'] = array($catalog['jarnset'][0]);
 $extra_irons = array_map(static fn($club, $loft) => array('club' => $club, 'loft' => $loft),
 	array('1', '2', '3', '4'), array(14, 17, 20, 22));
@@ -163,6 +164,19 @@ foreach ($oversized_result['recommendations'] as $result) {
 	check($result['club_count'] <= 14, 'Optional equipment cannot push a ten-club iron set past 14.');
 }
 check(array_column($oversized_result['recommendations'], 'strategy') === array('complete'), 'Reserve the same 14-club result for Complete.');
+
+$alternatives = $catalog;
+$alternatives['drivers'][] = club(12, 'drivers', 7000, 10, array('head_profiles' => array('neutral')));
+$alternatives['putters'][] = club(52, 'putters', 3900, null, array('putter_type' => 'mallet'));
+$less = $profile;
+$less['budget_ore'] = 1900000;
+$at_19 = array_column(bagpicker_quick_build_search($less, $alternatives)['recommendations'], null, 'strategy');
+$at_25 = array_column(bagpicker_quick_build_search($profile, $alternatives)['recommendations'], null, 'strategy');
+check($at_19['complete']['club_count'] === 14 && $at_25['complete']['club_count'] === 14, 'Both budgets can fit 14 clubs.');
+check($at_25['complete']['total_ore'] > $at_19['complete']['total_ore']
+	&& array_column($at_25['complete']['items'], 'product_id') !== array_column($at_19['complete']['items'], 'product_id'),
+	'Complete should consider different equipment at the same club count.');
+check($at_25['value']['total_ore'] === $at_19['value']['total_ore'], 'Value keeps its low-cost choice.');
 
 $before = array(
 	club(70, 'drivers', 3500, 9, array('variation_id' => 71, 'role' => 'tee')),

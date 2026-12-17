@@ -23,16 +23,7 @@ $group_labels = array(
 );
 $notes = array_diff($recommendation['warnings'], $analysis['warnings'], array('Golfbagen kostar mer än det mjuka riktvärdet på 10 procent.'));
 $budget_info = $recommendation['budget_explanation'] ?? array();
-$remaining_help = isset($budget_info['needs_covered']) ? 'Förslaget täcker de viktigaste klubbvalen.' : '';
-if (isset($budget_info['limited_assortment'], $budget_info['stock_limited'])) {
-	$remaining_help .= ' Få modeller och utföranden finns i lager för din fattning.';
-} elseif (isset($budget_info['limited_assortment'])) {
-	$remaining_help .= ' Urvalet av modeller för din fattning är begränsat.';
-} elseif (isset($budget_info['stock_limited'])) {
-	$remaining_help .= ' Vissa utföranden är tillfälligt slut.';
-} elseif (isset($budget_info['no_compatible_long']) || isset($budget_info['no_compatible_wedge'])) {
-	$remaining_help .= ' De tillgängliga klubbvalen begränsar vilka tillskott som passar.';
-}
+$remaining_help = $budget_info['budget_decision'] ?? '';
 ?>
 <div class="quick-build__plan<?php echo $recommendation['strategy'] === $selected ? ' is-default' : ''; ?>" id="qb-plan-<?php echo esc_attr($recommendation['strategy']); ?>" tabindex="-1">
 	<h4 class="screen-reader-text"><?php echo esc_html($recommendation['label']); ?></h4>

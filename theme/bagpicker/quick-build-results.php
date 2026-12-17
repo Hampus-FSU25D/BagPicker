@@ -79,7 +79,9 @@ function bagpicker_quick_build_changes($before, $after) {
 	$changes = array();
 	$matchers = array(
 		static fn($a, $b) => $a['product_id'] === $b['product_id'] && $a['variation_id'] === $b['variation_id'],
+		static fn($a, $b) => $a['product_id'] === $b['product_id'] && $a['role'] === $b['role'],
 		static fn($a, $b) => $a['product_id'] === $b['product_id'],
+		static fn($a, $b) => $a['category'] === $b['category'] && $a['role'] === $b['role'],
 		static fn($a, $b) => $a['category'] === $b['category'] && ($a['role'] === 'tee') === ($b['role'] === 'tee'),
 		static fn($a, $b) => $a['role'] === $b['role'] && in_array($a['role'], array('tee', 'long', 'extra_long'), true),
 	);
@@ -326,14 +328,22 @@ function bagpicker_quick_build_card_difference($baseline, $recommendation, $cate
 		if ($item['category'] === 'jarnset') {
 			$club_count = ($new['club_count'] ?? 0) - ($old['club_count'] ?? 0);
 			$differences[] = match (true) {
+				!$new => 'Utan järnset',
+				$old && $old['product_id'] !== $new['product_id'] => 'Annat järnset',
 				$club_count === 1 => 'Ett extra järn',
 				$club_count > 1 => sprintf('%d extra järn', $club_count),
+				$club_count < 0 => 'Färre järn',
 				default => 'Annat järnset',
 			};
 		} else {
 			$category = $item['category'] === 'wedgar' ? 'Wedge' : $categories[$item['category']];
 			$loft = $item['loft'] !== null && $item['category'] !== 'putters' ? ' ' . bagpicker_product_loft_label($item['loft']) : '';
-			$differences[] = $new ? $category . $loft : 'Utan ' . strtolower($category);
+			$differences[] = match (true) {
+				!$new => 'Utan ' . strtolower($category),
+				!$old => 'Extra ' . strtolower($category) . $loft,
+				$old['product_id'] !== $new['product_id'] => 'Bytt ' . strtolower($category),
+				default => 'Ändrat utförande' . $loft,
+			};
 		}
 	}
 	return $differences ? implode(' · ', array_slice($differences, 0, 2)) : 'Annan golfbag';
