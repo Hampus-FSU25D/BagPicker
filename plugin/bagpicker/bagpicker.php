@@ -15,6 +15,9 @@ if (!defined('ABSPATH')) {
 define('BAGPICKER_PLUGIN_FILE', __FILE__);
 require_once __DIR__ . '/demo-orders.php';
 require_once __DIR__ . '/quick-build.php';
+if (is_admin()) {
+	require_once __DIR__ . '/batch-admin.php';
+}
 
 function bagpicker_missing_product_image_alt($attributes, $attachment) {
 	global $product;
@@ -487,8 +490,11 @@ function bagpicker_get_product_data($product, $parent = null) {
 }
 
 function bagpicker_recommendation_status($product, $parent) {
-	if ($parent && $product->is_type('variation') && !metadata_exists('post', $product->get_id(), '_bagpicker_enabled')) {
-		return $parent->get_meta('_bagpicker_enabled') ?: 'no';
+	if ($parent && $product->is_type('variation')) {
+		$parent_status = $parent->get_meta('_bagpicker_enabled');
+		if ($parent_status === 'no' || !metadata_exists('post', $product->get_id(), '_bagpicker_enabled')) {
+			return $parent_status ?: 'no';
+		}
 	}
 	return $product->get_meta('_bagpicker_enabled');
 }

@@ -52,7 +52,7 @@ function bagpicker_quick_build_validate_cart($recommendation, $profile, $cart) {
 		if (is_string($current)) {
 			return array('status' => 'unavailable', 'reason' => $current) + $context;
 		}
-		foreach (array('handedness', 'attributes', 'loft', 'set_clubs', 'bag_type', 'club_count', 'equipment_role') as $field) {
+		foreach (array('handedness', 'attributes', 'loft', 'set_clubs', 'iron_type', 'bag_type', 'club_count', 'equipment_role') as $field) {
 			if ($current[$field] !== $item[$field]) {
 				return array('status' => 'catalog_changed', 'reason' => $field) + $context;
 			}

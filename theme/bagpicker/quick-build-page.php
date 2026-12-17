@@ -123,7 +123,7 @@ function bagpicker_submit_quick_build($state, $session) {
 		return $state;
 	}
 
-	$catalog_version = WC_Cache_Helper::get_transient_version('product');
+	$catalog_version = WC_Cache_Helper::get_transient_version('product') . ':' . get_option('bagpicker_quick_build_catalog_revision');
 	$response_key = 'bp_qb_result_' . md5(BAGPICKER_QUICK_BUILD_RULES . ':' . $catalog_version . ':' . $session . $form . wp_json_encode($request));
 	$previous = get_transient($response_key);
 	if (is_array($previous) && (empty($previous['result_id']) || get_transient('bp_qb_selection_' . $previous['result_id']))) {

@@ -198,7 +198,8 @@ function bagpicker_quick_build_catalog($input) {
 		return bagpicker_quick_build_load_catalog($input, $check_reservations);
 	}
 	$key = 'bp_qb_catalog_' . $input['handedness'] . (int) $input['include_bag'];
-	$revision = get_option('bagpicker_quick_build_catalog_revision') . BAGPICKER_QUICK_BUILD_RULES
+	// The parent recommendation switch now applies to all of its variations.
+	$revision = 'parent-eligibility:' . get_option('bagpicker_quick_build_catalog_revision') . BAGPICKER_QUICK_BUILD_RULES
 		. WC_Cache_Helper::get_transient_version('product') . get_option('woocommerce_manage_stock') . get_locale();
 	$cached = get_transient($key);
 	if (($cached['revision'] ?? null) === $revision) {

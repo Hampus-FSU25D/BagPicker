@@ -57,6 +57,7 @@ function bagpicker_submit_quick_build_cart($state, $session) {
 	}
 	if (!add_option($lock, time(), '', false)) {
 		$state['cart_feedback'] = array('status' => 'busy');
+		bagpicker_log_event('quick_build_cart', $log + array('result' => array('status' => 'busy')));
 		return $state;
 	}
 	try {
@@ -98,6 +99,7 @@ function bagpicker_submit_quick_build_cart($state, $session) {
 			set_transient($receipt, $outcome, 30 * MINUTE_IN_SECONDS);
 		}
 		$log['result'] = array_diff_key($outcome, array('quote' => true, 'name' => true));
+		$log['price_confirmation_requested'] = $confirmation;
 		bagpicker_log_event('quick_build_cart', $log);
 		return $state;
 	} finally {
