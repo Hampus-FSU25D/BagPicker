@@ -178,6 +178,22 @@ check($at_25['complete']['total_ore'] > $at_19['complete']['total_ore']
 	'Complete should consider different equipment at the same club count.');
 check($at_25['value']['total_ore'] === $at_19['value']['total_ore'], 'Value keeps its low-cost choice.');
 
+$mixed_longs = array('long' => club(20, 'fairwaywoods', 2000, 15), 'extra_long' => club(21, 'hybrider', 1500, 19));
+$close_longs = array('long' => club(22, 'hybrider', 1500, 17), 'extra_long' => club(21, 'hybrider', 1500, 19));
+$near_iron = array_replace($mixed_longs, array('extra_long' => club(23, 'hybrider', 1500, 21)));
+$long_fit = static fn($clubs) => bagpicker_quick_build_long_fit($catalog['drivers'][0], $clubs, array(22, 25), $profile);
+check($long_fit($mixed_longs) < $long_fit($close_longs) && $long_fit($mixed_longs) < $long_fit($near_iron),
+	'Rank the whole long-club combination, including the second hybrid and longest iron.');
+[, $shares] = bagpicker_quick_build_rules('up_to_9');
+$weights = array_combine(array('tee', 'long', 'irons', 'wedges', 'putter'), $shares);
+$balanced_spend = $weights + array('bag' => 100);
+$imbalanced_spend = array_replace($balanced_spend, array('tee' => 7, 'irons' => 51));
+check(bagpicker_quick_build_allocation_distance($balanced_spend, $weights) === 0.0
+	&& bagpicker_quick_build_allocation_distance($imbalanced_spend, $weights) === 18.0,
+	'Compare category shares of actual equipment spending, excluding the bag.');
+check(bagpicker_quick_build_allocation_distance(array_fill_keys(array_keys($balanced_spend), 0), $weights) === 0.0,
+	'Equipment with zero total cost has no allocation penalty.');
+
 $before = array(
 	club(70, 'drivers', 3500, 9, array('variation_id' => 71, 'role' => 'tee')),
 	club(72, 'hybrider', 1600, 17, array('role' => 'long')),

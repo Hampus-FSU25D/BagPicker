@@ -201,11 +201,24 @@ function bagpicker_quick_build_render_loft($analysis) {
 		<ol class="quick-build__loft">
 			<?php foreach ($analysis['clubs'] as $i => $club) :
 				$gap = $analysis['gaps'][$i - 1]['gap'] ?? null;
+				$previous = $analysis['clubs'][$i - 1]['category'] ?? '';
+				$category = $club['category'] ?? '';
+				$long_categories = array('fairwaywoods', 'hybrider');
+				$close_long_clubs = $gap !== null && ($gap < 2 || ($gap < 3 && in_array('hybrider', array($previous, $category), true)))
+					&& array_intersect($long_categories, array($previous, $category))
+					&& !array_diff(array($previous, $category), array('fairwaywoods', 'hybrider', 'jarnset'));
 				?>
 				<li>
 					<span><?php echo esc_html(bagpicker_quick_build_name($club['name'])); ?></span>
 					<span class="quick-build__loft-value"><?php echo esc_html(bagpicker_product_loft_label($club['loft'])); ?><?php if ($gap !== null) : ?>
-						<small><?php echo esc_html($gap == 0 ? 'möjligt överlapp' : '+' . bagpicker_product_loft_label($gap) . ' från föregående'); ?></small>
+						<small><?php
+							$label = $gap == 0 ? 'möjligt överlapp' : '+' . bagpicker_product_loft_label($gap) . ' från föregående';
+							if ($close_long_clubs) {
+								bagpicker_context_help($label, 'Klubborna ligger nära varandra i nominellt loft. Klubbtyp och bollträff påverkar hur långt du slår med dem.');
+							} else {
+								echo esc_html($label);
+							}
+						?></small>
 					<?php endif; ?></span>
 					<span class="quick-build__loft-track" aria-hidden="true"><span style="left:<?php echo esc_attr(max(0, min(100, 1.25 * $club['loft']))); ?>%"></span></span>
 				</li>

@@ -8,7 +8,7 @@ require_once __DIR__ . '/quick-build-catalog.php';
 require_once __DIR__ . '/recommendation-log.php';
 require_once __DIR__ . '/quick-build-cart.php';
 
-const BAGPICKER_QUICK_BUILD_RULES = '1.6.0';
+const BAGPICKER_QUICK_BUILD_RULES = '1.7.0';
 
 function bagpicker_quick_build_strategies() {
 	return array('value' => 'Prisvärd', 'balanced' => 'Balanserad', 'complete' => 'Komplett');
@@ -236,6 +236,7 @@ function bagpicker_quick_build_search($input, $catalog, $audit = array()) {
 				$pw = array_column($iron['set_clubs'], 'loft', 'club')['PW'] ?? null;
 				$wedge_options = $wedges_by_pw[(string) $pw] ??= bagpicker_quick_build_wedge_options($iron, $sand, $search_catalog['wedgar']);
 			$iron_lofts = array_column($iron['set_clubs'], 'loft');
+			$known_iron_lofts = array_filter($iron_lofts, static fn($loft) => $loft !== null);
 			if (!$shared_pools) {
 				$wedge_options = bagpicker_quick_build_wedge_compositions($wedge_options, array_merge($other_lofts, $iron_lofts));
 			}
@@ -272,10 +273,19 @@ function bagpicker_quick_build_search($input, $catalog, $audit = array()) {
 						}
 					}
 				}
-				$long_key = serialize(array($iron_start, $tee['category'], $tee['category'] === 'drivers' ? null : $tee['loft']));
-				$long_options = $shared_pools ? bagpicker_quick_build_long_options($tee, $iron, $long_clubs)
-					: ($long_options_cache[$long_key] ??= bagpicker_quick_build_long_options($tee, $iron, $long_clubs));
-					foreach ($long_options as $long_set) {
+				$long_key = serialize(array($iron_start, $known_iron_lofts ? min($known_iron_lofts) : null,
+					$tee['category'], $tee['category'] === 'drivers' ? null : $tee['loft']));
+				$ranked_longs = $long_options_cache[$long_key] ?? null;
+				if ($ranked_longs === null) {
+					$ranked_longs = array();
+					foreach (bagpicker_quick_build_long_options($tee, $iron, $long_clubs) as $long_set) {
+						$ranked_longs[] = array($long_set, bagpicker_quick_build_long_fit($tee, $long_set, $iron_lofts, $input));
+					}
+					if (!$shared_pools) {
+						$long_options_cache[$long_key] = $ranked_longs;
+					}
+				}
+					foreach ($ranked_longs as [$long_set, $long_fit]) {
 						$long_cost = $core_cost + array_sum(array_column($long_set, 'price_ore'));
 						$base_club_count = 2 + $iron['club_count'] + count($long_set);
 						if (!$shared_pools) {
@@ -286,7 +296,6 @@ function bagpicker_quick_build_search($input, $catalog, $audit = array()) {
 								$full_minimum[$profile_match] = min($full_minimum[$profile_match] ?? $floor, $floor);
 							}
 							$could_rank = false;
-						$long_fit = bagpicker_quick_build_long_fit($tee, $long_set['long'], $iron_lofts, $input);
 							foreach ($prefixes as $prefix) {
 								$could_rank = $could_rank || bagpicker_quick_build_prefix_can_win(
 								array_merge(array(-$profile_match, -14), $prefix, $long_fit), $best['complete']['key'] ?? null
@@ -338,15 +347,15 @@ function bagpicker_quick_build_search($input, $catalog, $audit = array()) {
 								if (count(array_unique($ids)) !== count($items)) {
 									continue;
 								}
-								$fit = bagpicker_quick_build_rank_spacing($items, $input);
+								$fit = array_merge($long_fit, array(bagpicker_quick_build_duplicate_lofts($items, $iron_lofts)));
 								$spend = bagpicker_quick_build_spend($items);
-								$allocation = bagpicker_quick_build_allocation_overrun($spend, $input, $weights);
+								$allocation = bagpicker_quick_build_allocation_distance($spend, $weights);
 								$keys = array();
 								if ($score_complete) {
 									$keys['complete'] = array_merge($complete_prefix, $fit, array($wedge_loss, $allocation, $cost, $ids));
 								}
 								if ($score_balanced) {
-									$keys['balanced'] = array_merge($prefix, $fit, array($wedge_loss, -(int) $extra_long,
+									$keys['balanced'] = array_merge($prefix, $fit, array($wedge_loss, -(int) $extra_long, (int) isset($short_set['high_wedge']),
 										max(0, 100 * $cost - 95 * $input['budget_ore']), $allocation, $cost, $ids));
 								}
 								if ($score_value) {
@@ -457,11 +466,13 @@ function bagpicker_quick_build_equipment_signature($item, $role) {
 function bagpicker_quick_build_budget_alternatives($selection, $strategy, $catalog, $input, $weights, $preferred) {
 	[$lower, $upper] = bagpicker_quick_build_budget_band($strategy);
 	$budget = $input['budget_ore'];
-	$rank = static function ($items) use ($lower, $upper, $budget, $input, $weights) {
+	$rank = static function ($items) use ($lower, $upper, $budget, $weights) {
 		$spend = bagpicker_quick_build_spend($items);
 		$cost = array_sum($spend);
-		$outside = max(0, $lower * $budget - 100 * $cost, 100 * $cost - $upper * $budget);
-		return array($outside, bagpicker_quick_build_allocation_overrun($spend, $input, $weights), $cost);
+		$outside = max(0, $lower - 100 * $cost / $budget, 100 * $cost / $budget - $upper);
+		$allocation = bagpicker_quick_build_allocation_distance($spend, $weights);
+		// Both distances are in percentage points. Spending more only helps with a comparable fit.
+		return array(round($allocation + $outside, 4), $allocation, $cost);
 	};
 	$items = $selection['items'];
 	$prefix = bagpicker_quick_build_rank_prefix($items['tee'], $items['irons'], $items['bag'] ?? null, $input, $preferred);
@@ -575,12 +586,12 @@ function bagpicker_quick_build_long_options($tee, $iron, $candidates) {
 		}
 		$options[] = array('long' => $first);
 		$a = $first['loft'];
-		if ($a === null || $end === null || $a >= $end || (!$uses_driver && ($start === null || $a <= $start))) {
+		if ($a === null || $end === null || (!$uses_driver && ($start === null || $a <= $start))) {
 			continue;
 		}
 		foreach (array_slice($candidates, $index + 1) as $second) {
 			$b = $second['loft'];
-			if ($b === null || $b >= $end || $a == $b || (!$uses_driver && $b <= $start) || !bagpicker_quick_build_tee_pair($tee, $second)) {
+			if ($b === null || min($a, $b) >= $end || $a == $b || (!$uses_driver && ($b <= $start || max($a, $b) >= $end)) || !bagpicker_quick_build_tee_pair($tee, $second)) {
 				continue;
 			}
 			$low = min($a, $b);
@@ -723,23 +734,51 @@ function bagpicker_quick_build_rank_prefix($tee, $iron, $bag, $input, $preferred
 }
 
 function bagpicker_quick_build_rank_spacing($items, $input) {
-	$tee = $items['tee'];
-	$uses_driver = $tee['category'] === 'drivers';
-	$iron_lofts = array_filter(array_column($items['irons']['set_clubs'], 'loft'), static fn($loft) => $loft !== null);
-	$lofts = array_filter(array_merge($iron_lofts, array_column(array_intersect_key($items,
-		array_flip(array('long', 'extra_long', 'wedges', 'extra_wedge', 'high_wedge'))), 'loft'),
-		$uses_driver ? array() : array($tee['loft'])), static fn($loft) => $loft !== null);
-	return array_merge(bagpicker_quick_build_long_fit($tee, $items['long'], $iron_lofts, $input),
-		array(count($lofts) - count(array_unique($lofts))));
+	$iron_lofts = array_column($items['irons']['set_clubs'], 'loft');
+	$long = array_intersect_key($items, array('long' => true, 'extra_long' => true));
+	return array_merge(bagpicker_quick_build_long_fit($items['tee'], $long, $iron_lofts, $input),
+		array(bagpicker_quick_build_duplicate_lofts($items, $iron_lofts)));
 }
 
-function bagpicker_quick_build_long_fit($tee, $long, $iron_lofts, $input) {
+function bagpicker_quick_build_duplicate_lofts($items, $iron_lofts) {
+	$lofts = array_filter(array_merge($iron_lofts, array_column(array_intersect_key($items,
+		array_flip(array('long', 'extra_long', 'wedges', 'extra_wedge', 'high_wedge'))), 'loft'),
+		$items['tee']['category'] === 'drivers' ? array() : array($items['tee']['loft'])), static fn($loft) => $loft !== null);
+	return count($lofts) - count(array_unique($lofts));
+}
+
+function bagpicker_quick_build_long_fit($tee, $long_set, $iron_lofts, $input) {
 	$known = array_filter($iron_lofts, static fn($loft) => $loft !== null);
 	$iron_start = $known ? min($known) : null;
+	$long = $long_set['long'];
+	$extra = $long_set['extra_long'] ?? null;
+	$beginner = $input['group'] === 'over_36';
+	$clubs = $tee['category'] === 'drivers' ? $long_set : array('tee' => $tee) + $long_set;
+	$overlap = 0;
+	$clubs = array_values(array_filter($clubs, static fn($club) => $club['loft'] !== null));
+	// Project heuristic for near-identical nominal lofts. The research on loft analysis in
+	// research.md distinguishes possible overlap from fitting and from the Titleist/Vokey wedge reference.
+	foreach ($clubs as $index => $club) {
+		$hybrid = $club['category'] === 'hybrider';
+		// For beginners, prefer the higher-lofted fairwaywood options when otherwise comparable.
+		// Research.md lists 5W/7W as possible alternatives to a 3W in a simpler set.
+		if ($beginner && $club['category'] === 'fairwaywoods') {
+			$overlap += max(0, 15 - $club['loft']);
+		}
+		if ($iron_start !== null) {
+			$overlap += max(0, ($hybrid ? 3 : 2) - ($iron_start - $club['loft']));
+		}
+		foreach (array_slice($clubs, $index + 1) as $other) {
+			$reference = $hybrid || $other['category'] === 'hybrider' ? 3 : 2;
+			$overlap += max(0, $reference - abs($other['loft'] - $club['loft']));
+		}
+	}
 	return array(
 		(int) ($tee['category'] !== 'drivers' && $tee['loft'] !== null && $long['loft'] !== null && $tee['loft'] >= $long['loft']),
 		(int) ($iron_start !== null && $long['loft'] !== null && $long['loft'] >= $iron_start),
-		-(int) ($input['group'] === 'over_36' && $long['category'] === 'hybrider' && $long['loft'] !== null && $iron_start !== null && $long['loft'] < $iron_start),
+		-(int) ($beginner && ($long['category'] === 'hybrider' || ($extra['category'] ?? null) === 'hybrider')),
+		$overlap,
+		(int) (!$beginner && $extra && $extra['category'] === $long['category']),
 	);
 }
 
@@ -756,15 +795,17 @@ function bagpicker_quick_build_spend($items) {
 	return $spend;
 }
 
-function bagpicker_quick_build_allocation_overrun($spend, $input, $weights) {
-	$equipment = $input['budget_ore'] - $spend['bag'];
-	$overrun = 0;
-	foreach ($weights as $role => $weight) {
-		// Prefer a useful redistribution over overspending in several categories.
-		// Being under a target never favors a higher price for otherwise equivalent gear.
-		$overrun += max(0, 100 * $spend[$role] - $equipment * $weight);
+function bagpicker_quick_build_allocation_distance($spend, $weights) {
+	$equipment = array_sum($spend) - $spend['bag'];
+	if ($equipment === 0) {
+		return 0.0;
 	}
-	return $overrun;
+	$distance = 0;
+	foreach ($weights as $role => $weight) {
+		$distance += abs(100 * $spend[$role] / $equipment - $weight);
+	}
+	// Moving one percentage point between two categories corrects two deviations.
+	return round($distance / 2, 4);
 }
 
 function bagpicker_quick_build_stock_fits($items) {
@@ -786,6 +827,7 @@ function bagpicker_quick_build_result($items, $input, $strategy, $label, $weight
 	$total = array_sum($spend);
 	$club_budget = $input['budget_ore'] - $spend['bag'];
 	$loft = bagpicker_quick_build_loft($items);
+	$wedge_loss = bagpicker_quick_build_wedge_loss($items);
 	$reasons = array($reason);
 	$warnings = $loft['warnings'];
 	$iron = $items['irons']['iron_type'];
@@ -809,7 +851,9 @@ function bagpicker_quick_build_result($items, $input, $strategy, $label, $weight
 		$reasons[] = 'Hybriden ger ett alternativ till ett långt järn vid längre slag.';
 	}
 	if (isset($items['extra_long'])) {
-		$reasons[] = 'Två långa klubbor med olika loft ger fler klubbval före järnsetet.';
+		$reasons[] = $items['long']['category'] === $items['extra_long']['category']
+			? 'Två långa klubbor med olika loft ger fler klubbval.'
+			: 'En fairwaywood och en hybrid ger två olika klubbtyper för det långa spelet.';
 	}
 	if (isset($items['extra_wedge'])) {
 		$reasons[] = 'En extra wedge delar loftsteget mellan pitching wedge och sandwedge.';
@@ -852,6 +896,11 @@ function bagpicker_quick_build_result($items, $input, $strategy, $label, $weight
 		'club_budget_ore' => $club_budget,
 		'club_count' => array_sum(array_column($items, 'club_count')),
 		'iron_type' => $iron,
+		'ranking' => array(
+			'long_club_overlap' => bagpicker_quick_build_rank_spacing($items, $input)[3],
+			'wedge_gap_loss' => is_finite($wedge_loss) ? $wedge_loss : null,
+			'allocation_deviation_percent' => bagpicker_quick_build_allocation_distance($spend, $weights),
+		),
 		'loft_analysis' => $loft,
 		'reasons' => $reasons,
 		'warnings' => $warnings,
@@ -872,7 +921,7 @@ function bagpicker_quick_build_loft($items) {
 				$missing[] = $label;
 				continue;
 			}
-			$club = array('name' => $label, 'loft' => $row['loft'], 'role' => $role);
+			$club = array('name' => $label, 'loft' => $row['loft'], 'role' => $role, 'category' => $item['category']);
 			$clubs[] = $club;
 			if ($role === 'irons' && strtoupper($row['club']) === 'PW') {
 				$pitching = $club;

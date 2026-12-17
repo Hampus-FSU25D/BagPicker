@@ -59625,7 +59625,7 @@
           "slug": "loft",
           "name": "Loft",
           "values": [
-            "17",
+            "18",
             "20",
             "23"
           ],
@@ -59644,14 +59644,14 @@
       "variations": [
         {
           "sku": "BP500-HYBRIDER-CALLAWAY-MAVRIK-PRO-HYBRID-2020-4967B99B94-LOFT-17",
-          "label": "17 / Höger",
+          "label": "18 / Höger",
           "attributes": {
-            "loft": "17",
+            "loft": "18",
             "handedness": "Höger"
           },
           "regular_price": 1399,
           "stock_quantity": 4,
-          "configuration_origin": "generated_demo",
+          "configuration_origin": "source_documented",
           "club_number": "2H"
         },
         {
@@ -59663,7 +59663,7 @@
           },
           "regular_price": 1399,
           "stock_quantity": 9,
-          "configuration_origin": "generated_demo",
+          "configuration_origin": "source_documented",
           "club_number": "3H"
         },
         {
@@ -59675,20 +59675,8 @@
           },
           "regular_price": 1399,
           "stock_quantity": 22,
-          "configuration_origin": "generated_demo",
+          "configuration_origin": "source_documented",
           "club_number": "4H"
-        },
-        {
-          "sku": "BP500-HYBRIDER-CALLAWAY-MAVRIK-PRO-HYBRID-2020-4967B99B94-LOFT-17-LH",
-          "label": "17 / Vänster",
-          "attributes": {
-            "loft": "17",
-            "handedness": "Vänster"
-          },
-          "regular_price": 1399,
-          "stock_quantity": 23,
-          "configuration_origin": "generated_demo",
-          "club_number": "2H"
         },
         {
           "sku": "BP500-HYBRIDER-CALLAWAY-MAVRIK-PRO-HYBRID-2020-4967B99B94-LOFT-20-LH",
@@ -59699,7 +59687,7 @@
           },
           "regular_price": 1399,
           "stock_quantity": 18,
-          "configuration_origin": "generated_demo",
+          "configuration_origin": "source_documented",
           "club_number": "3H"
         },
         {
@@ -59711,7 +59699,7 @@
           },
           "regular_price": 1399,
           "stock_quantity": 24,
-          "configuration_origin": "generated_demo",
+          "configuration_origin": "source_documented",
           "club_number": "4H"
         }
       ],
@@ -59719,7 +59707,8 @@
         "_bagpicker_enabled": "yes",
         "_bagpicker_head_profile": [
           "neutral"
-        ]
+        ],
+        "_bagpicker_source_url": "https://www.callawaygolfpreowned.com/hybrids/hybrids-2020-mavrik-pro.html"
       },
       "technical_specifications": {},
       "provenance": {
@@ -59727,12 +59716,16 @@
         "source": "bagpicker-500",
         "identity_origin": "historical_model_candidate; identity_year_not_individually_verified",
         "head_profile_origin": "generated_demo",
-        "specification_origin": "generated_demo"
+        "specification_origin": "source_documented"
       },
       "demo_only": true,
-      "configuration_origin": "generated_demo",
+      "configuration_origin": "source_documented",
       "enable_on_migration": false,
-      "verified_store_copy": true
+      "verified_store_copy": true,
+      "retired_variations": {
+        "BP500-HYBRIDER-CALLAWAY-MAVRIK-PRO-HYBRID-2020-4967B99B94-LOFT-17-LH": "Callaway anger att 2H endast finns i högerfattning."
+      },
+      "configuration_source": "https://www.callawaygolfpreowned.com/hybrids/hybrids-2020-mavrik-pro.html"
     },
     {
       "candidate_id": "new-hybrider-ping-g425-hybrid-2021",
@@ -76624,7 +76617,7 @@
           },
           "regular_price": 9099,
           "stock_quantity": 8,
-          "configuration_origin": "generated_demo",
+          "configuration_origin": "source_documented",
           "bagpicker_set_clubs": [
             {
               "club": "4",
@@ -76640,19 +76633,19 @@
             },
             {
               "club": "7",
-              "loft": 32
+              "loft": 31
             },
             {
               "club": "8",
-              "loft": 36
+              "loft": 35
             },
             {
               "club": "9",
-              "loft": 41
+              "loft": 39
             },
             {
               "club": "PW",
-              "loft": 46
+              "loft": 43
             }
           ]
         },
@@ -76665,7 +76658,7 @@
           },
           "regular_price": 8499,
           "stock_quantity": 6,
-          "configuration_origin": "generated_demo",
+          "configuration_origin": "source_documented",
           "bagpicker_set_clubs": [
             {
               "club": "5",
@@ -76677,19 +76670,19 @@
             },
             {
               "club": "7",
-              "loft": 32
+              "loft": 31
             },
             {
               "club": "8",
-              "loft": 36
+              "loft": 35
             },
             {
               "club": "9",
-              "loft": 41
+              "loft": 39
             },
             {
               "club": "PW",
-              "loft": 46
+              "loft": 43
             }
           ]
         },
@@ -76702,7 +76695,7 @@
           },
           "regular_price": 7899,
           "stock_quantity": 10,
-          "configuration_origin": "generated_demo",
+          "configuration_origin": "source_documented",
           "bagpicker_set_clubs": [
             {
               "club": "6",
@@ -76710,19 +76703,19 @@
             },
             {
               "club": "7",
-              "loft": 32
+              "loft": 31
             },
             {
               "club": "8",
-              "loft": 36
+              "loft": 35
             },
             {
               "club": "9",
-              "loft": 41
+              "loft": 39
             },
             {
               "club": "PW",
-              "loft": 46
+              "loft": 43
             }
           ]
         },
@@ -76735,7 +76728,7 @@
           },
           "regular_price": 9099,
           "stock_quantity": 14,
-          "configuration_origin": "generated_demo",
+          "configuration_origin": "source_documented",
           "bagpicker_set_clubs": [
             {
               "club": "4",
@@ -76751,19 +76744,19 @@
             },
             {
               "club": "7",
-              "loft": 32
+              "loft": 31
             },
             {
               "club": "8",
-              "loft": 36
+              "loft": 35
             },
             {
               "club": "9",
-              "loft": 41
+              "loft": 39
             },
             {
               "club": "PW",
-              "loft": 46
+              "loft": 43
             }
           ]
         },
@@ -76776,7 +76769,7 @@
           },
           "regular_price": 8499,
           "stock_quantity": 25,
-          "configuration_origin": "generated_demo",
+          "configuration_origin": "source_documented",
           "bagpicker_set_clubs": [
             {
               "club": "5",
@@ -76788,19 +76781,19 @@
             },
             {
               "club": "7",
-              "loft": 32
+              "loft": 31
             },
             {
               "club": "8",
-              "loft": 36
+              "loft": 35
             },
             {
               "club": "9",
-              "loft": 41
+              "loft": 39
             },
             {
               "club": "PW",
-              "loft": 46
+              "loft": 43
             }
           ]
         },
@@ -76813,7 +76806,7 @@
           },
           "regular_price": 7899,
           "stock_quantity": 22,
-          "configuration_origin": "generated_demo",
+          "configuration_origin": "source_documented",
           "bagpicker_set_clubs": [
             {
               "club": "6",
@@ -76821,19 +76814,19 @@
             },
             {
               "club": "7",
-              "loft": 32
+              "loft": 31
             },
             {
               "club": "8",
-              "loft": 36
+              "loft": 35
             },
             {
               "club": "9",
-              "loft": 41
+              "loft": 39
             },
             {
               "club": "PW",
-              "loft": 46
+              "loft": 43
             }
           ]
         }
@@ -76856,21 +76849,23 @@
           },
           {
             "club": "7",
-            "loft": 32
+            "loft": 31
           },
           {
             "club": "8",
-            "loft": 36
+            "loft": 35
           },
           {
             "club": "9",
-            "loft": 41
+            "loft": 39
           },
           {
             "club": "PW",
-            "loft": 46
+            "loft": 43
           }
-        ]
+        ],
+        "_bagpicker_classification_source": "https://www.titleist.com/golf-clubs/irons/718-ap3",
+        "_bagpicker_source_url": "https://www.titleist.com/golf-clubs/irons/718-ap3"
       },
       "technical_specifications": {},
       "provenance": {
@@ -76878,21 +76873,22 @@
         "source": "bagpicker-500",
         "identity_origin": "historical_model_candidate; identity_year_not_individually_verified",
         "iron_loft_origins": {
-          "4": "generated_demo",
-          "5": "generated_demo",
-          "6": "generated_demo",
-          "7": "generated_demo",
-          "8": "generated_demo",
-          "9": "generated_demo",
-          "PW": "generated_demo"
+          "4": "source_documented",
+          "5": "source_documented",
+          "6": "source_documented",
+          "7": "source_documented",
+          "8": "source_documented",
+          "9": "source_documented",
+          "PW": "source_documented"
         },
-        "iron_type_origin": "generated_demo",
-        "specification_origin": "generated_demo"
+        "iron_type_origin": "source_documented",
+        "specification_origin": "source_documented"
       },
       "demo_only": true,
-      "configuration_origin": "generated_demo",
+      "configuration_origin": "source_documented",
       "enable_on_migration": false,
-      "verified_store_copy": true
+      "verified_store_copy": true,
+      "configuration_source": "https://www.titleist.com/golf-clubs/irons/718-ap3"
     },
     {
       "candidate_id": "new-jarnset-titleist-620-cb-2019",
