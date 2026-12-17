@@ -111,14 +111,16 @@
       "currency": "SEK",
       "stock_quantity": null,
       "stock_status": "instock",
-      "description_sv": "<p>TaylorMade Qi4D (2026) är en driver för utslag från tee.</p><h3>Produktinformation</h3><ul><li><strong>Loft:</strong> 9°, 10,5° och 12°</li><li><strong>Huvudvolym:</strong> 460 cm³</li><li><strong>Fattning:</strong> Höger, Vänster</li><li><strong>Justerbar loftinställning:</strong> Ja</li></ul>",
-      "short_description_sv": "Driver från TaylorMade med loft på 9°, 10,5° och 12°.",
+      "description_sv": "<p>TaylorMade Qi4D (2026) är en driver för utslag från tee.</p><h3>Produktinformation</h3><ul><li><strong>Loft:</strong> 8°, 9°, 10,5°, 12°</li><li><strong>Huvudvolym:</strong> 460 cm³</li><li><strong>Fattning:</strong> Höger, Vänster</li><li><strong>Justerbar loftinställning:</strong> Ja</li></ul>",
+      "short_description_sv": "TaylorMade Qi4D (2026) finns i loft på 8°, 9°, 10,5°, 12°. Välj fattning för att se de köpbara alternativen.",
       "attributes": [
         {
           "slug": "loft",
           "name": "Loft",
           "values": [
+            "8",
             "9",
+            "10.5",
             "12"
           ],
           "variation": true
@@ -130,37 +132,79 @@
             "Höger",
             "Vänster"
           ],
-          "variation": false
+          "variation": true
         }
       ],
       "variations": [
         {
-          "sku": "BP-TAYLORMADE-QI4D-DRV-LOFT-9",
-          "label": "9°",
+          "sku": "BP-TAYLORMADE-QI4D-DRV-LOFT-8",
+          "label": "8° / Höger",
           "attributes": {
-            "loft": "9"
+            "loft": "8",
+            "handedness": "Höger"
+          },
+          "regular_price": 6999,
+          "stock_quantity": 11
+        },
+        {
+          "sku": "BP-TAYLORMADE-QI4D-DRV-LOFT-9",
+          "label": "9° / Höger",
+          "attributes": {
+            "loft": "9",
+            "handedness": "Höger"
           },
           "regular_price": 6999,
           "stock_quantity": 18
         },
         {
-          "sku": "BP-TAYLORMADE-QI4D-DRV-LOFT-12",
-          "label": "12°",
+          "sku": "BP-TAYLORMADE-QI4D-DRV-LOFT-9-LH",
+          "label": "9° / Vänster",
           "attributes": {
-            "loft": "12"
+            "loft": "9",
+            "handedness": "Vänster"
+          },
+          "regular_price": 6999,
+          "stock_quantity": 14
+        },
+        {
+          "sku": "BP-TAYLORMADE-QI4D-DRV-LOFT-10-5",
+          "label": "10.5° / Höger",
+          "attributes": {
+            "loft": "10.5",
+            "handedness": "Höger"
+          },
+          "regular_price": 6999,
+          "stock_quantity": 14
+        },
+        {
+          "sku": "BP-TAYLORMADE-QI4D-DRV-LOFT-10-5-LH",
+          "label": "10.5° / Vänster",
+          "attributes": {
+            "loft": "10.5",
+            "handedness": "Vänster"
+          },
+          "regular_price": 6999,
+          "stock_quantity": 12
+        },
+        {
+          "sku": "BP-TAYLORMADE-QI4D-DRV-LOFT-12",
+          "label": "12° / Höger",
+          "attributes": {
+            "loft": "12",
+            "handedness": "Höger"
           },
           "regular_price": 6999,
           "stock_quantity": 6
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "no",
+        "_bagpicker_enabled": "yes",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "neutral"
         ],
         "_bagpicker_set_clubs": [],
-        "_bagpicker_source_url": "https://github.com/golferx/golf-equipment-database/blob/aa29809272b02ba7688153960347fd0e5d744a38/data/drivers.json",
+        "_bagpicker_source_url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-tmag-custom-catalog-us/default/v1664942713555/pdf/Custom_Shafts.pdf",
         "_bagpicker_classification_source": "Golf Equipment Database, family: versatile (taylormade-qi4d)."
       },
       "technical_specifications": {
@@ -207,7 +251,9 @@
         "source_license": "CC BY-SA 4.0",
         "field_level_citations_in_snapshot": false
       },
-      "demo_only": true
+      "demo_only": true,
+      "configuration_source": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-tmag-custom-catalog-us/default/v1664942713555/pdf/Custom_Shafts.pdf",
+      "verified_store_copy": true
     },
     {
       "candidate_id": "taylormade-qi4d-ls",
@@ -226,13 +272,14 @@
       "stock_quantity": null,
       "stock_status": "instock",
       "description_sv": "<p>TaylorMade Qi4D LS (2026) är en driver för utslag från tee.</p><h3>Produktinformation</h3><ul><li><strong>Loft:</strong> 8°, 9°, 10,5°</li><li><strong>Huvudvolym:</strong> 460 cm³</li><li><strong>Fattning:</strong> Höger, Vänster</li><li><strong>Justerbar loftinställning:</strong> Ja</li></ul>",
-      "short_description_sv": "Driver från TaylorMade med loft på 8°, 9°, 10,5°.",
+      "short_description_sv": "TaylorMade Qi4D LS (2026) finns i loft på 8°, 9°, 10,5°. Välj fattning för att se de köpbara alternativen.",
       "attributes": [
         {
           "slug": "loft",
           "name": "Loft",
           "values": [
             "8",
+            "9",
             "10.5"
           ],
           "variation": true
@@ -244,37 +291,69 @@
             "Höger",
             "Vänster"
           ],
-          "variation": false
+          "variation": true
         }
       ],
       "variations": [
         {
           "sku": "BP-TAYLORMADE-QI4D-LS-DRV-LOFT-8",
-          "label": "8°",
+          "label": "8° / Höger",
           "attributes": {
-            "loft": "8"
+            "loft": "8",
+            "handedness": "Höger"
           },
           "regular_price": 6999,
           "stock_quantity": 4
         },
         {
-          "sku": "BP-TAYLORMADE-QI4D-LS-DRV-LOFT-10-5",
-          "label": "10.5°",
+          "sku": "BP-TAYLORMADE-QI4D-LS-DRV-LOFT-9",
+          "label": "9° / Höger",
           "attributes": {
-            "loft": "10.5"
+            "loft": "9",
+            "handedness": "Höger"
+          },
+          "regular_price": 6999,
+          "stock_quantity": 20
+        },
+        {
+          "sku": "BP-TAYLORMADE-QI4D-LS-DRV-LOFT-9-LH",
+          "label": "9° / Vänster",
+          "attributes": {
+            "loft": "9",
+            "handedness": "Vänster"
           },
           "regular_price": 6999,
           "stock_quantity": 11
+        },
+        {
+          "sku": "BP-TAYLORMADE-QI4D-LS-DRV-LOFT-10-5",
+          "label": "10.5° / Höger",
+          "attributes": {
+            "loft": "10.5",
+            "handedness": "Höger"
+          },
+          "regular_price": 6999,
+          "stock_quantity": 11
+        },
+        {
+          "sku": "BP-TAYLORMADE-QI4D-LS-DRV-LOFT-10-5-LH",
+          "label": "10.5° / Vänster",
+          "attributes": {
+            "loft": "10.5",
+            "handedness": "Vänster"
+          },
+          "regular_price": 6999,
+          "stock_quantity": 15
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "no",
+        "_bagpicker_enabled": "yes",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "low_spin"
         ],
         "_bagpicker_set_clubs": [],
-        "_bagpicker_source_url": "https://github.com/golferx/golf-equipment-database/blob/aa29809272b02ba7688153960347fd0e5d744a38/data/drivers.json",
+        "_bagpicker_source_url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-tmag-custom-catalog-us/default/v1664942713555/pdf/Custom_Shafts.pdf",
         "_bagpicker_classification_source": "Golf Equipment Database, family: low-spin (taylormade-qi4d-ls)."
       },
       "technical_specifications": {
@@ -321,7 +400,9 @@
         "source_license": "CC BY-SA 4.0",
         "field_level_citations_in_snapshot": false
       },
-      "demo_only": true
+      "demo_only": true,
+      "configuration_source": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-tmag-custom-catalog-us/default/v1664942713555/pdf/Custom_Shafts.pdf",
+      "verified_store_copy": true
     },
     {
       "candidate_id": "taylormade-qi4d-max",
@@ -339,14 +420,15 @@
       "currency": "SEK",
       "stock_quantity": null,
       "stock_status": "instock",
-      "description_sv": "<p>TaylorMade Qi4D Max (2026) är en driver för utslag från tee.</p><h3>Produktinformation</h3><ul><li><strong>Loft:</strong> 9°, 10,5° och 12°</li><li><strong>Huvudvolym:</strong> 460 cm³</li><li><strong>Fattning:</strong> Höger, Vänster</li><li><strong>Justerbar loftinställning:</strong> Ja</li></ul>",
-      "short_description_sv": "Driver från TaylorMade med loft på 9°, 10,5° och 12°.",
+      "description_sv": "<p>TaylorMade Qi4D Max (2026) är en driver för utslag från tee.</p><h3>Produktinformation</h3><ul><li><strong>Loft:</strong> 9°, 10,5°, 12°</li><li><strong>Huvudvolym:</strong> 460 cm³</li><li><strong>Fattning:</strong> Höger, Vänster</li><li><strong>Justerbar loftinställning:</strong> Ja</li></ul>",
+      "short_description_sv": "TaylorMade Qi4D Max (2026) finns i loft på 9°, 10,5°, 12°. Välj fattning för att se de köpbara alternativen.",
       "attributes": [
         {
           "slug": "loft",
           "name": "Loft",
           "values": [
             "9",
+            "10.5",
             "12"
           ],
           "variation": true
@@ -358,37 +440,79 @@
             "Höger",
             "Vänster"
           ],
-          "variation": false
+          "variation": true
         }
       ],
       "variations": [
         {
           "sku": "BP-TAYLORMADE-QI4D-MAX-DRV-LOFT-9",
-          "label": "9°",
+          "label": "9° / Höger",
           "attributes": {
-            "loft": "9"
+            "loft": "9",
+            "handedness": "Höger"
           },
           "regular_price": 6999,
           "stock_quantity": 22
         },
         {
-          "sku": "BP-TAYLORMADE-QI4D-MAX-DRV-LOFT-12",
-          "label": "12°",
+          "sku": "BP-TAYLORMADE-QI4D-MAX-DRV-LOFT-9-LH",
+          "label": "9° / Vänster",
           "attributes": {
-            "loft": "12"
+            "loft": "9",
+            "handedness": "Vänster"
+          },
+          "regular_price": 6999,
+          "stock_quantity": 20
+        },
+        {
+          "sku": "BP-TAYLORMADE-QI4D-MAX-DRV-LOFT-10-5",
+          "label": "10.5° / Höger",
+          "attributes": {
+            "loft": "10.5",
+            "handedness": "Höger"
+          },
+          "regular_price": 6999,
+          "stock_quantity": 10
+        },
+        {
+          "sku": "BP-TAYLORMADE-QI4D-MAX-DRV-LOFT-10-5-LH",
+          "label": "10.5° / Vänster",
+          "attributes": {
+            "loft": "10.5",
+            "handedness": "Vänster"
+          },
+          "regular_price": 6999,
+          "stock_quantity": 18
+        },
+        {
+          "sku": "BP-TAYLORMADE-QI4D-MAX-DRV-LOFT-12",
+          "label": "12° / Höger",
+          "attributes": {
+            "loft": "12",
+            "handedness": "Höger"
           },
           "regular_price": 6999,
           "stock_quantity": 24
+        },
+        {
+          "sku": "BP-TAYLORMADE-QI4D-MAX-DRV-LOFT-12-LH",
+          "label": "12° / Vänster",
+          "attributes": {
+            "loft": "12",
+            "handedness": "Vänster"
+          },
+          "regular_price": 6999,
+          "stock_quantity": 7
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "no",
+        "_bagpicker_enabled": "yes",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "allround_forgiving"
         ],
         "_bagpicker_set_clubs": [],
-        "_bagpicker_source_url": "https://github.com/golferx/golf-equipment-database/blob/aa29809272b02ba7688153960347fd0e5d744a38/data/drivers.json",
+        "_bagpicker_source_url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-tmag-custom-catalog-us/default/v1664942713555/pdf/Custom_Shafts.pdf",
         "_bagpicker_classification_source": "Golf Equipment Database, family: max-forgiveness (taylormade-qi4d-max)."
       },
       "technical_specifications": {
@@ -435,7 +559,9 @@
         "source_license": "CC BY-SA 4.0",
         "field_level_citations_in_snapshot": false
       },
-      "demo_only": true
+      "demo_only": true,
+      "configuration_source": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-tmag-custom-catalog-us/default/v1664942713555/pdf/Custom_Shafts.pdf",
+      "verified_store_copy": true
     },
     {
       "candidate_id": "taylormade-qi4d-max-lite",
@@ -453,8 +579,8 @@
       "currency": "SEK",
       "stock_quantity": null,
       "stock_status": "instock",
-      "description_sv": "<p>TaylorMade Qi4D Max Lite (2026) är en driver för utslag från tee.</p><h3>Produktinformation</h3><ul><li><strong>Loft:</strong> 10,5° och 12°</li><li><strong>Huvudvolym:</strong> 460 cm³</li><li><strong>Fattning:</strong> Höger, Vänster</li><li><strong>Justerbar loftinställning:</strong> Ja</li></ul>",
-      "short_description_sv": "Driver från TaylorMade med loft på 10,5° och 12°.",
+      "description_sv": "<p>TaylorMade Qi4D Max Lite (2026) är en driver för utslag från tee.</p><h3>Produktinformation</h3><ul><li><strong>Loft:</strong> 10,5°, 12°</li><li><strong>Huvudvolym:</strong> 460 cm³</li><li><strong>Fattning:</strong> Höger, Vänster</li><li><strong>Justerbar loftinställning:</strong> Ja</li></ul>",
+      "short_description_sv": "TaylorMade Qi4D Max Lite (2026) finns i loft på 10,5°, 12°. Välj fattning för att se de köpbara alternativen.",
       "attributes": [
         {
           "slug": "loft",
@@ -472,37 +598,59 @@
             "Höger",
             "Vänster"
           ],
-          "variation": false
+          "variation": true
         }
       ],
       "variations": [
         {
           "sku": "BP-TAYLORMADE-QI4D-MAX-LITE-DRV-LOFT-10-5",
-          "label": "10.5°",
+          "label": "10.5° / Höger",
           "attributes": {
-            "loft": "10.5"
+            "loft": "10.5",
+            "handedness": "Höger"
           },
           "regular_price": 6999,
           "stock_quantity": 23
         },
         {
-          "sku": "BP-TAYLORMADE-QI4D-MAX-LITE-DRV-LOFT-12",
-          "label": "12°",
+          "sku": "BP-TAYLORMADE-QI4D-MAX-LITE-DRV-LOFT-10-5-LH",
+          "label": "10.5° / Vänster",
           "attributes": {
-            "loft": "12"
+            "loft": "10.5",
+            "handedness": "Vänster"
+          },
+          "regular_price": 6999,
+          "stock_quantity": 17
+        },
+        {
+          "sku": "BP-TAYLORMADE-QI4D-MAX-LITE-DRV-LOFT-12",
+          "label": "12° / Höger",
+          "attributes": {
+            "loft": "12",
+            "handedness": "Höger"
           },
           "regular_price": 6999,
           "stock_quantity": 23
+        },
+        {
+          "sku": "BP-TAYLORMADE-QI4D-MAX-LITE-DRV-LOFT-12-LH",
+          "label": "12° / Vänster",
+          "attributes": {
+            "loft": "12",
+            "handedness": "Vänster"
+          },
+          "regular_price": 6999,
+          "stock_quantity": 9
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "no",
+        "_bagpicker_enabled": "yes",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
-          "neutral"
+          "allround_forgiving"
         ],
         "_bagpicker_set_clubs": [],
-        "_bagpicker_source_url": "https://github.com/golferx/golf-equipment-database/blob/aa29809272b02ba7688153960347fd0e5d744a38/data/drivers.json",
+        "_bagpicker_source_url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-tmag-custom-catalog-us/default/v1664942713555/pdf/Custom_Shafts.pdf",
         "_bagpicker_classification_source": "Golf Equipment Database, family: versatile (taylormade-qi4d-max-lite)."
       },
       "technical_specifications": {
@@ -548,7 +696,9 @@
         "source_license": "CC BY-SA 4.0",
         "field_level_citations_in_snapshot": false
       },
-      "demo_only": true
+      "demo_only": true,
+      "configuration_source": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-tmag-custom-catalog-us/default/v1664942713555/pdf/Custom_Shafts.pdf",
+      "verified_store_copy": true
     },
     {
       "candidate_id": "callaway-quantum-max",
@@ -566,14 +716,15 @@
       "currency": "SEK",
       "stock_quantity": null,
       "stock_status": "instock",
-      "description_sv": "<p>Callaway Quantum Max (2026) är en driver för utslag från tee.</p><h3>Produktinformation</h3><ul><li><strong>Loft:</strong> 9°, 10,5° och 12°</li><li><strong>Huvudvolym:</strong> 460 cm³</li><li><strong>Fattning:</strong> Höger, Vänster</li><li><strong>Justerbar loftinställning:</strong> Ja</li></ul>",
-      "short_description_sv": "Driver från Callaway med loft på 9°, 10,5° och 12°.",
+      "description_sv": "<p>Callaway Quantum Max (2026) är en driver för utslag från tee.</p><h3>Produktinformation</h3><ul><li><strong>Loft:</strong> 9°, 10,5°, 12°</li><li><strong>Huvudvolym:</strong> 460 cm³</li><li><strong>Fattning:</strong> Höger, Vänster</li><li><strong>Justerbar loftinställning:</strong> Ja</li></ul>",
+      "short_description_sv": "Callaway Quantum Max (2026) finns i loft på 9°, 10,5°, 12°. Välj fattning för att se de köpbara alternativen.",
       "attributes": [
         {
           "slug": "loft",
           "name": "Loft",
           "values": [
             "9",
+            "10.5",
             "12"
           ],
           "variation": true
@@ -585,37 +736,79 @@
             "Höger",
             "Vänster"
           ],
-          "variation": false
+          "variation": true
         }
       ],
       "variations": [
         {
           "sku": "BP-CALLAWAY-QUANTUM-MAX-DRV-LOFT-9",
-          "label": "9°",
+          "label": "9° / Höger",
           "attributes": {
-            "loft": "9"
+            "loft": "9",
+            "handedness": "Höger"
           },
           "regular_price": 6999,
           "stock_quantity": 14
         },
         {
-          "sku": "BP-CALLAWAY-QUANTUM-MAX-DRV-LOFT-12",
-          "label": "12°",
+          "sku": "BP-CALLAWAY-QUANTUM-MAX-DRV-LOFT-9-LH",
+          "label": "9° / Vänster",
           "attributes": {
-            "loft": "12"
+            "loft": "9",
+            "handedness": "Vänster"
+          },
+          "regular_price": 6999,
+          "stock_quantity": 9
+        },
+        {
+          "sku": "BP-CALLAWAY-QUANTUM-MAX-DRV-LOFT-10-5",
+          "label": "10.5° / Höger",
+          "attributes": {
+            "loft": "10.5",
+            "handedness": "Höger"
+          },
+          "regular_price": 6999,
+          "stock_quantity": 8
+        },
+        {
+          "sku": "BP-CALLAWAY-QUANTUM-MAX-DRV-LOFT-10-5-LH",
+          "label": "10.5° / Vänster",
+          "attributes": {
+            "loft": "10.5",
+            "handedness": "Vänster"
+          },
+          "regular_price": 6999,
+          "stock_quantity": 18
+        },
+        {
+          "sku": "BP-CALLAWAY-QUANTUM-MAX-DRV-LOFT-12",
+          "label": "12° / Höger",
+          "attributes": {
+            "loft": "12",
+            "handedness": "Höger"
           },
           "regular_price": 6999,
           "stock_quantity": 6
+        },
+        {
+          "sku": "BP-CALLAWAY-QUANTUM-MAX-DRV-LOFT-12-LH",
+          "label": "12° / Vänster",
+          "attributes": {
+            "loft": "12",
+            "handedness": "Vänster"
+          },
+          "regular_price": 6999,
+          "stock_quantity": 14
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "no",
+        "_bagpicker_enabled": "yes",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
-          "neutral"
+          "allround_forgiving"
         ],
         "_bagpicker_set_clubs": [],
-        "_bagpicker_source_url": "https://github.com/golferx/golf-equipment-database/blob/aa29809272b02ba7688153960347fd0e5d744a38/data/drivers.json",
+        "_bagpicker_source_url": "https://www.callawaygolf.com/product/drivers-2026-quantum-max",
         "_bagpicker_classification_source": "Golf Equipment Database, family: versatile (callaway-quantum-max)."
       },
       "technical_specifications": {
@@ -660,9 +853,14 @@
         "source_file": "data/drivers.json",
         "source_commit": "aa29809272b02ba7688153960347fd0e5d744a38",
         "source_license": "CC BY-SA 4.0",
-        "field_level_citations_in_snapshot": false
+        "field_level_citations_in_snapshot": false,
+        "configuration_evidence": [
+          "https://www.callawaygolf.com/golf-clubs/drivers/spr6081394.html"
+        ]
       },
-      "demo_only": true
+      "demo_only": true,
+      "configuration_source": "https://www.callawaygolf.com/product/drivers-2026-quantum-max",
+      "verified_store_copy": true
     },
     {
       "candidate_id": "callaway-quantum-max-d",
@@ -680,14 +878,15 @@
       "currency": "SEK",
       "stock_quantity": null,
       "stock_status": "instock",
-      "description_sv": "<p>Callaway Quantum Max D (2026) är en driver för utslag från tee.</p><h3>Produktinformation</h3><ul><li><strong>Loft:</strong> 9°, 10,5° och 12°</li><li><strong>Huvudvolym:</strong> 460 cm³</li><li><strong>Fattning:</strong> Höger, Vänster</li><li><strong>Justerbar loftinställning:</strong> Ja</li></ul>",
-      "short_description_sv": "Driver från Callaway med loft på 9°, 10,5° och 12°.",
+      "description_sv": "<p>Callaway Quantum Max D (2026) är en driver för utslag från tee.</p><h3>Produktinformation</h3><ul><li><strong>Loft:</strong> 9°, 10,5°, 12°</li><li><strong>Huvudvolym:</strong> 460 cm³</li><li><strong>Fattning:</strong> Höger, Vänster</li><li><strong>Justerbar loftinställning:</strong> Ja</li></ul>",
+      "short_description_sv": "Callaway Quantum Max D (2026) finns i loft på 9°, 10,5°, 12°. Välj fattning för att se de köpbara alternativen.",
       "attributes": [
         {
           "slug": "loft",
           "name": "Loft",
           "values": [
             "9",
+            "10.5",
             "12"
           ],
           "variation": true
@@ -699,37 +898,69 @@
             "Höger",
             "Vänster"
           ],
-          "variation": false
+          "variation": true
         }
       ],
       "variations": [
         {
           "sku": "BP-CALLAWAY-QUANTUM-MAX-D-DRV-LOFT-9",
-          "label": "9°",
+          "label": "9° / Höger",
           "attributes": {
-            "loft": "9"
+            "loft": "9",
+            "handedness": "Höger"
           },
           "regular_price": 6999,
           "stock_quantity": 10
         },
         {
-          "sku": "BP-CALLAWAY-QUANTUM-MAX-D-DRV-LOFT-12",
-          "label": "12°",
+          "sku": "BP-CALLAWAY-QUANTUM-MAX-D-DRV-LOFT-9-LH",
+          "label": "9° / Vänster",
           "attributes": {
-            "loft": "12"
+            "loft": "9",
+            "handedness": "Vänster"
+          },
+          "regular_price": 6999,
+          "stock_quantity": 16
+        },
+        {
+          "sku": "BP-CALLAWAY-QUANTUM-MAX-D-DRV-LOFT-10-5",
+          "label": "10.5° / Höger",
+          "attributes": {
+            "loft": "10.5",
+            "handedness": "Höger"
+          },
+          "regular_price": 6999,
+          "stock_quantity": 10
+        },
+        {
+          "sku": "BP-CALLAWAY-QUANTUM-MAX-D-DRV-LOFT-10-5-LH",
+          "label": "10.5° / Vänster",
+          "attributes": {
+            "loft": "10.5",
+            "handedness": "Vänster"
+          },
+          "regular_price": 6999,
+          "stock_quantity": 19
+        },
+        {
+          "sku": "BP-CALLAWAY-QUANTUM-MAX-D-DRV-LOFT-12",
+          "label": "12° / Höger",
+          "attributes": {
+            "loft": "12",
+            "handedness": "Höger"
           },
           "regular_price": 6999,
           "stock_quantity": 15
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "no",
+        "_bagpicker_enabled": "yes",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "draw_bias"
         ],
         "_bagpicker_set_clubs": [],
-        "_bagpicker_source_url": "https://github.com/golferx/golf-equipment-database/blob/aa29809272b02ba7688153960347fd0e5d744a38/data/drivers.json",
+        "_bagpicker_source_url": "https://www.callawaygolf.com/product/drivers-2026-quantum-max",
         "_bagpicker_classification_source": "Golf Equipment Database, family: draw-bias (callaway-quantum-max-d)."
       },
       "technical_specifications": {
@@ -776,7 +1007,9 @@
         "source_license": "CC BY-SA 4.0",
         "field_level_citations_in_snapshot": false
       },
-      "demo_only": true
+      "demo_only": true,
+      "configuration_source": "https://www.callawaygolf.com/product/drivers-2026-quantum-max",
+      "verified_store_copy": true
     },
     {
       "candidate_id": "callaway-quantum-max-fast",
@@ -794,8 +1027,8 @@
       "currency": "SEK",
       "stock_quantity": null,
       "stock_status": "instock",
-      "description_sv": "<p>Callaway Quantum Max Fast (2026) är en driver för utslag från tee.</p><h3>Produktinformation</h3><ul><li><strong>Loft:</strong> 10,5° och 12°</li><li><strong>Huvudvolym:</strong> 460 cm³</li><li><strong>Fattning:</strong> Höger, Vänster</li><li><strong>Justerbar loftinställning:</strong> Ja</li></ul>",
-      "short_description_sv": "Driver från Callaway med loft på 10,5° och 12°.",
+      "description_sv": "<p>Callaway Quantum Max Fast (2026) är en driver för utslag från tee.</p><h3>Produktinformation</h3><ul><li><strong>Loft:</strong> 10,5°, 12°</li><li><strong>Huvudvolym:</strong> 460 cm³</li><li><strong>Fattning:</strong> Höger, Vänster</li><li><strong>Justerbar loftinställning:</strong> Ja</li></ul>",
+      "short_description_sv": "Callaway Quantum Max Fast (2026) finns i loft på 10,5°, 12°. Välj fattning för att se de köpbara alternativen.",
       "attributes": [
         {
           "slug": "loft",
@@ -813,37 +1046,59 @@
             "Höger",
             "Vänster"
           ],
-          "variation": false
+          "variation": true
         }
       ],
       "variations": [
         {
           "sku": "BP-CALLAWAY-QUANTUM-MAX-FAST-DRV-LOFT-10-5",
-          "label": "10.5°",
+          "label": "10.5° / Höger",
           "attributes": {
-            "loft": "10.5"
+            "loft": "10.5",
+            "handedness": "Höger"
           },
           "regular_price": 7499,
           "stock_quantity": 9
         },
         {
-          "sku": "BP-CALLAWAY-QUANTUM-MAX-FAST-DRV-LOFT-12",
-          "label": "12°",
+          "sku": "BP-CALLAWAY-QUANTUM-MAX-FAST-DRV-LOFT-10-5-LH",
+          "label": "10.5° / Vänster",
           "attributes": {
-            "loft": "12"
+            "loft": "10.5",
+            "handedness": "Vänster"
+          },
+          "regular_price": 7499,
+          "stock_quantity": 13
+        },
+        {
+          "sku": "BP-CALLAWAY-QUANTUM-MAX-FAST-DRV-LOFT-12",
+          "label": "12° / Höger",
+          "attributes": {
+            "loft": "12",
+            "handedness": "Höger"
           },
           "regular_price": 7499,
           "stock_quantity": 19
+        },
+        {
+          "sku": "BP-CALLAWAY-QUANTUM-MAX-FAST-DRV-LOFT-12-LH",
+          "label": "12° / Vänster",
+          "attributes": {
+            "loft": "12",
+            "handedness": "Vänster"
+          },
+          "regular_price": 7499,
+          "stock_quantity": 16
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "no",
+        "_bagpicker_enabled": "yes",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
-          "neutral"
+          "allround_forgiving"
         ],
         "_bagpicker_set_clubs": [],
-        "_bagpicker_source_url": "https://github.com/golferx/golf-equipment-database/blob/aa29809272b02ba7688153960347fd0e5d744a38/data/drivers.json",
+        "_bagpicker_source_url": "https://www.callawaygolf.com/product/drivers-2026-quantum-max",
         "_bagpicker_classification_source": "Golf Equipment Database, family: versatile (callaway-quantum-max-fast)."
       },
       "technical_specifications": {
@@ -889,7 +1144,9 @@
         "source_license": "CC BY-SA 4.0",
         "field_level_citations_in_snapshot": false
       },
-      "demo_only": true
+      "demo_only": true,
+      "configuration_source": "https://www.callawaygolf.com/product/drivers-2026-quantum-max",
+      "verified_store_copy": true
     },
     {
       "candidate_id": "callaway-quantum-triple-diamond",
@@ -908,13 +1165,14 @@
       "stock_quantity": null,
       "stock_status": "instock",
       "description_sv": "<p>Callaway Quantum Triple Diamond (2026) är en driver för utslag från tee.</p><h3>Produktinformation</h3><ul><li><strong>Loft:</strong> 8°, 9°, 10,5°</li><li><strong>Huvudvolym:</strong> 450 cm³</li><li><strong>Fattning:</strong> Höger, Vänster</li><li><strong>Justerbar loftinställning:</strong> Ja</li></ul>",
-      "short_description_sv": "Driver från Callaway med loft på 8°, 9°, 10,5°.",
+      "short_description_sv": "Callaway Quantum Triple Diamond (2026) finns i loft på 8°, 9°, 10,5°. Välj fattning för att se de köpbara alternativen.",
       "attributes": [
         {
           "slug": "loft",
           "name": "Loft",
           "values": [
             "8",
+            "9",
             "10.5"
           ],
           "variation": true
@@ -926,37 +1184,69 @@
             "Höger",
             "Vänster"
           ],
-          "variation": false
+          "variation": true
         }
       ],
       "variations": [
         {
           "sku": "BP-CALLAWAY-QUANTUM-TRIPLE-DIAMOND-DRV-LOFT-8",
-          "label": "8°",
+          "label": "8° / Höger",
           "attributes": {
-            "loft": "8"
+            "loft": "8",
+            "handedness": "Höger"
           },
           "regular_price": 7499,
           "stock_quantity": 21
         },
         {
-          "sku": "BP-CALLAWAY-QUANTUM-TRIPLE-DIAMOND-DRV-LOFT-10-5",
-          "label": "10.5°",
+          "sku": "BP-CALLAWAY-QUANTUM-TRIPLE-DIAMOND-DRV-LOFT-9",
+          "label": "9° / Höger",
           "attributes": {
-            "loft": "10.5"
+            "loft": "9",
+            "handedness": "Höger"
+          },
+          "regular_price": 7499,
+          "stock_quantity": 15
+        },
+        {
+          "sku": "BP-CALLAWAY-QUANTUM-TRIPLE-DIAMOND-DRV-LOFT-9-LH",
+          "label": "9° / Vänster",
+          "attributes": {
+            "loft": "9",
+            "handedness": "Vänster"
+          },
+          "regular_price": 7499,
+          "stock_quantity": 15
+        },
+        {
+          "sku": "BP-CALLAWAY-QUANTUM-TRIPLE-DIAMOND-DRV-LOFT-10-5",
+          "label": "10.5° / Höger",
+          "attributes": {
+            "loft": "10.5",
+            "handedness": "Höger"
           },
           "regular_price": 7499,
           "stock_quantity": 4
+        },
+        {
+          "sku": "BP-CALLAWAY-QUANTUM-TRIPLE-DIAMOND-DRV-LOFT-10-5-LH",
+          "label": "10.5° / Vänster",
+          "attributes": {
+            "loft": "10.5",
+            "handedness": "Vänster"
+          },
+          "regular_price": 7499,
+          "stock_quantity": 15
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "no",
+        "_bagpicker_enabled": "yes",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "low_spin"
         ],
         "_bagpicker_set_clubs": [],
-        "_bagpicker_source_url": "https://github.com/golferx/golf-equipment-database/blob/aa29809272b02ba7688153960347fd0e5d744a38/data/drivers.json",
+        "_bagpicker_source_url": "https://www.callawaygolf.com/product/drivers-2026-quantum-max",
         "_bagpicker_classification_source": "Golf Equipment Database, family: low-spin (callaway-quantum-triple-diamond)."
       },
       "technical_specifications": {
@@ -1003,7 +1293,9 @@
         "source_license": "CC BY-SA 4.0",
         "field_level_citations_in_snapshot": false
       },
-      "demo_only": true
+      "demo_only": true,
+      "configuration_source": "https://www.callawaygolf.com/product/drivers-2026-quantum-max",
+      "verified_store_copy": true
     },
     {
       "candidate_id": "callaway-quantum-triple-diamond-max",
@@ -1022,7 +1314,7 @@
       "stock_quantity": null,
       "stock_status": "instock",
       "description_sv": "<p>Callaway Quantum Triple Diamond Max (2026) är en driver för utslag från tee.</p><h3>Produktinformation</h3><ul><li><strong>Loft:</strong> 9°, 10,5°</li><li><strong>Huvudvolym:</strong> 460 cm³</li><li><strong>Fattning:</strong> Höger, Vänster</li><li><strong>Justerbar loftinställning:</strong> Ja</li></ul>",
-      "short_description_sv": "Driver från Callaway med loft på 9°, 10,5°.",
+      "short_description_sv": "Callaway Quantum Triple Diamond Max (2026) finns i loft på 9°, 10,5°. Välj fattning för att se de köpbara alternativen.",
       "attributes": [
         {
           "slug": "loft",
@@ -1040,37 +1332,59 @@
             "Höger",
             "Vänster"
           ],
-          "variation": false
+          "variation": true
         }
       ],
       "variations": [
         {
           "sku": "BP-CALLAWAY-QUANTUM-TRIPLE-DIAMOND-MAX-DRV-LOFT-9",
-          "label": "9°",
+          "label": "9° / Höger",
           "attributes": {
-            "loft": "9"
+            "loft": "9",
+            "handedness": "Höger"
           },
           "regular_price": 7499,
           "stock_quantity": 22
         },
         {
-          "sku": "BP-CALLAWAY-QUANTUM-TRIPLE-DIAMOND-MAX-DRV-LOFT-10-5",
-          "label": "10.5°",
+          "sku": "BP-CALLAWAY-QUANTUM-TRIPLE-DIAMOND-MAX-DRV-LOFT-9-LH",
+          "label": "9° / Vänster",
           "attributes": {
-            "loft": "10.5"
+            "loft": "9",
+            "handedness": "Vänster"
+          },
+          "regular_price": 7499,
+          "stock_quantity": 21
+        },
+        {
+          "sku": "BP-CALLAWAY-QUANTUM-TRIPLE-DIAMOND-MAX-DRV-LOFT-10-5",
+          "label": "10.5° / Höger",
+          "attributes": {
+            "loft": "10.5",
+            "handedness": "Höger"
           },
           "regular_price": 7499,
           "stock_quantity": 0
+        },
+        {
+          "sku": "BP-CALLAWAY-QUANTUM-TRIPLE-DIAMOND-MAX-DRV-LOFT-10-5-LH",
+          "label": "10.5° / Vänster",
+          "attributes": {
+            "loft": "10.5",
+            "handedness": "Vänster"
+          },
+          "regular_price": 7499,
+          "stock_quantity": 21
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "no",
+        "_bagpicker_enabled": "yes",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "low_spin"
         ],
         "_bagpicker_set_clubs": [],
-        "_bagpicker_source_url": "https://github.com/golferx/golf-equipment-database/blob/aa29809272b02ba7688153960347fd0e5d744a38/data/drivers.json",
+        "_bagpicker_source_url": "https://www.callawaygolf.com/product/drivers-2026-quantum-max",
         "_bagpicker_classification_source": "Golf Equipment Database, family: low-spin (callaway-quantum-triple-diamond-max)."
       },
       "technical_specifications": {
@@ -1116,7 +1430,9 @@
         "source_license": "CC BY-SA 4.0",
         "field_level_citations_in_snapshot": false
       },
-      "demo_only": true
+      "demo_only": true,
+      "configuration_source": "https://www.callawaygolf.com/product/drivers-2026-quantum-max",
+      "verified_store_copy": true
     },
     {
       "candidate_id": "ping-g440-k",
@@ -1747,7 +2063,7 @@
       "stock_quantity": null,
       "stock_status": "instock",
       "description_sv": "<p>Cobra OPTM X (2026) är en driver för utslag från tee.</p><h3>Produktinformation</h3><ul><li><strong>Loft:</strong> 9°, 10,5°</li><li><strong>Huvudvolym:</strong> 460 cm³</li><li><strong>Fattning:</strong> Höger, Vänster</li><li><strong>Justerbar loftinställning:</strong> Ja</li></ul>",
-      "short_description_sv": "Driver från Cobra med loft på 9°, 10,5°.",
+      "short_description_sv": "Cobra OPTM X (2026) finns i loft på 9°, 10,5°. Välj fattning för att se de köpbara alternativen.",
       "attributes": [
         {
           "slug": "loft",
@@ -1765,37 +2081,57 @@
             "Höger",
             "Vänster"
           ],
-          "variation": false
+          "variation": true
         }
       ],
       "variations": [
         {
           "sku": "BP-COBRA-OPTM-X-DRV-LOFT-9",
-          "label": "9°",
+          "label": "9° / Höger",
           "attributes": {
-            "loft": "9"
+            "loft": "9",
+            "handedness": "Höger"
           },
           "regular_price": 6499,
           "stock_quantity": 6
         },
         {
-          "sku": "BP-COBRA-OPTM-X-DRV-LOFT-10-5",
-          "label": "10.5°",
+          "sku": "BP-COBRA-OPTM-X-DRV-LOFT-9-LH",
+          "label": "9° / Vänster",
           "attributes": {
-            "loft": "10.5"
+            "loft": "9",
+            "handedness": "Vänster"
+          },
+          "regular_price": 6499,
+          "stock_quantity": 14
+        },
+        {
+          "sku": "BP-COBRA-OPTM-X-DRV-LOFT-10-5",
+          "label": "10.5° / Höger",
+          "attributes": {
+            "loft": "10.5",
+            "handedness": "Höger"
           },
           "regular_price": 6499,
           "stock_quantity": 15
+        },
+        {
+          "sku": "BP-COBRA-OPTM-X-DRV-LOFT-10-5-LH",
+          "label": "10.5° / Vänster",
+          "attributes": {
+            "loft": "10.5",
+            "handedness": "Vänster"
+          },
+          "regular_price": 6499,
+          "stock_quantity": 17
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "no",
+        "_bagpicker_enabled": "yes",
         "_bagpicker_iron_type": null,
-        "_bagpicker_head_profile": [
-          "neutral"
-        ],
+        "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
-        "_bagpicker_source_url": "https://github.com/golferx/golf-equipment-database/blob/aa29809272b02ba7688153960347fd0e5d744a38/data/drivers.json",
+        "_bagpicker_source_url": "https://www.cobragolf.com/products/optm-x-driver",
         "_bagpicker_classification_source": "Golf Equipment Database, family: versatile (cobra-optm-x)."
       },
       "technical_specifications": {
@@ -1841,7 +2177,9 @@
         "source_license": "CC BY-SA 4.0",
         "field_level_citations_in_snapshot": false
       },
-      "demo_only": true
+      "demo_only": true,
+      "configuration_source": "https://www.cobragolf.com/products/optm-x-driver",
+      "verified_store_copy": true
     },
     {
       "candidate_id": "cobra-optm-ls",
@@ -1859,14 +2197,14 @@
       "currency": "SEK",
       "stock_quantity": null,
       "stock_status": "instock",
-      "description_sv": "<p>Cobra OPTM LS (2026) är en driver för utslag från tee.</p><h3>Produktinformation</h3><ul><li><strong>Loft:</strong> 8°, 9°, 10,5°</li><li><strong>Huvudvolym:</strong> 460 cm³</li><li><strong>Fattning:</strong> Höger, Vänster</li><li><strong>Justerbar loftinställning:</strong> Ja</li></ul>",
-      "short_description_sv": "Driver från Cobra med loft på 8°, 9°, 10,5°.",
+      "description_sv": "<p>Cobra OPTM LS (2026) är en driver för utslag från tee.</p><h3>Produktinformation</h3><ul><li><strong>Loft:</strong> 9°, 10,5°</li><li><strong>Huvudvolym:</strong> 460 cm³</li><li><strong>Fattning:</strong> Höger, Vänster</li><li><strong>Justerbar loftinställning:</strong> Ja</li></ul>",
+      "short_description_sv": "Cobra OPTM LS (2026) finns i loft på 9°, 10,5°. Välj fattning för att se de köpbara alternativen.",
       "attributes": [
         {
           "slug": "loft",
           "name": "Loft",
           "values": [
-            "8",
+            "9",
             "10.5"
           ],
           "variation": true
@@ -1878,37 +2216,59 @@
             "Höger",
             "Vänster"
           ],
-          "variation": false
+          "variation": true
         }
       ],
       "variations": [
         {
-          "sku": "BP-COBRA-OPTM-LS-DRV-LOFT-8",
-          "label": "8°",
+          "sku": "BP-COBRA-OPTM-LS-DRV-LOFT-9",
+          "label": "9° / Höger",
           "attributes": {
-            "loft": "8"
+            "loft": "9",
+            "handedness": "Höger"
           },
           "regular_price": 6499,
-          "stock_quantity": 23
+          "stock_quantity": 10
+        },
+        {
+          "sku": "BP-COBRA-OPTM-LS-DRV-LOFT-9-LH",
+          "label": "9° / Vänster",
+          "attributes": {
+            "loft": "9",
+            "handedness": "Vänster"
+          },
+          "regular_price": 6499,
+          "stock_quantity": 20
         },
         {
           "sku": "BP-COBRA-OPTM-LS-DRV-LOFT-10-5",
-          "label": "10.5°",
+          "label": "10.5° / Höger",
           "attributes": {
-            "loft": "10.5"
+            "loft": "10.5",
+            "handedness": "Höger"
           },
           "regular_price": 6499,
           "stock_quantity": 8
+        },
+        {
+          "sku": "BP-COBRA-OPTM-LS-DRV-LOFT-10-5-LH",
+          "label": "10.5° / Vänster",
+          "attributes": {
+            "loft": "10.5",
+            "handedness": "Vänster"
+          },
+          "regular_price": 6499,
+          "stock_quantity": 16
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "no",
+        "_bagpicker_enabled": "yes",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "low_spin"
         ],
         "_bagpicker_set_clubs": [],
-        "_bagpicker_source_url": "https://github.com/golferx/golf-equipment-database/blob/aa29809272b02ba7688153960347fd0e5d744a38/data/drivers.json",
+        "_bagpicker_source_url": "https://www.cobragolf.com/products/optm-ls-driver",
         "_bagpicker_classification_source": "Golf Equipment Database, family: low-spin (cobra-optm-ls)."
       },
       "technical_specifications": {
@@ -1955,7 +2315,12 @@
         "source_license": "CC BY-SA 4.0",
         "field_level_citations_in_snapshot": false
       },
-      "demo_only": true
+      "demo_only": true,
+      "retired_variations": {
+        "BP-COBRA-OPTM-LS-DRV-LOFT-8": "Nominellt loft 8° saknas i tillverkarens konfigurationstabell (https://www.cobragolf.com/products/optm-ls-driver)."
+      },
+      "configuration_source": "https://www.cobragolf.com/products/optm-ls-driver",
+      "verified_store_copy": true
     },
     {
       "candidate_id": "cobra-optm-max-k",
@@ -1973,14 +2338,15 @@
       "currency": "SEK",
       "stock_quantity": null,
       "stock_status": "instock",
-      "description_sv": "<p>Cobra OPTM Max-K (2026) är en driver för utslag från tee.</p><h3>Produktinformation</h3><ul><li><strong>Loft:</strong> 9°, 10,5° och 12°</li><li><strong>Huvudvolym:</strong> 460 cm³</li><li><strong>Fattning:</strong> Höger, Vänster</li><li><strong>Justerbar loftinställning:</strong> Ja</li></ul>",
-      "short_description_sv": "Driver från Cobra med loft på 9°, 10,5° och 12°.",
+      "description_sv": "<p>Cobra OPTM Max-K (2026) är en driver för utslag från tee.</p><h3>Produktinformation</h3><ul><li><strong>Loft:</strong> 9°, 10,5°, 12°</li><li><strong>Huvudvolym:</strong> 460 cm³</li><li><strong>Fattning:</strong> Höger, Vänster</li><li><strong>Justerbar loftinställning:</strong> Ja</li></ul>",
+      "short_description_sv": "Cobra OPTM Max-K (2026) finns i loft på 9°, 10,5°, 12°. Välj fattning för att se de köpbara alternativen.",
       "attributes": [
         {
           "slug": "loft",
           "name": "Loft",
           "values": [
             "9",
+            "10.5",
             "12"
           ],
           "variation": true
@@ -1992,37 +2358,79 @@
             "Höger",
             "Vänster"
           ],
-          "variation": false
+          "variation": true
         }
       ],
       "variations": [
         {
           "sku": "BP-COBRA-OPTM-MAX-K-DRV-LOFT-9",
-          "label": "9°",
+          "label": "9° / Höger",
           "attributes": {
-            "loft": "9"
+            "loft": "9",
+            "handedness": "Höger"
           },
           "regular_price": 6499,
           "stock_quantity": 20
         },
         {
-          "sku": "BP-COBRA-OPTM-MAX-K-DRV-LOFT-12",
-          "label": "12°",
+          "sku": "BP-COBRA-OPTM-MAX-K-DRV-LOFT-9-LH",
+          "label": "9° / Vänster",
           "attributes": {
-            "loft": "12"
+            "loft": "9",
+            "handedness": "Vänster"
+          },
+          "regular_price": 6499,
+          "stock_quantity": 13
+        },
+        {
+          "sku": "BP-COBRA-OPTM-MAX-K-DRV-LOFT-10-5",
+          "label": "10.5° / Höger",
+          "attributes": {
+            "loft": "10.5",
+            "handedness": "Höger"
+          },
+          "regular_price": 6499,
+          "stock_quantity": 14
+        },
+        {
+          "sku": "BP-COBRA-OPTM-MAX-K-DRV-LOFT-10-5-LH",
+          "label": "10.5° / Vänster",
+          "attributes": {
+            "loft": "10.5",
+            "handedness": "Vänster"
+          },
+          "regular_price": 6499,
+          "stock_quantity": 17
+        },
+        {
+          "sku": "BP-COBRA-OPTM-MAX-K-DRV-LOFT-12",
+          "label": "12° / Höger",
+          "attributes": {
+            "loft": "12",
+            "handedness": "Höger"
           },
           "regular_price": 6499,
           "stock_quantity": 11
+        },
+        {
+          "sku": "BP-COBRA-OPTM-MAX-K-DRV-LOFT-12-LH",
+          "label": "12° / Vänster",
+          "attributes": {
+            "loft": "12",
+            "handedness": "Vänster"
+          },
+          "regular_price": 6499,
+          "stock_quantity": 7
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "no",
+        "_bagpicker_enabled": "yes",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "allround_forgiving"
         ],
         "_bagpicker_set_clubs": [],
-        "_bagpicker_source_url": "https://github.com/golferx/golf-equipment-database/blob/aa29809272b02ba7688153960347fd0e5d744a38/data/drivers.json",
+        "_bagpicker_source_url": "https://www.cobragolf.com/products/optm-max-k-driver",
         "_bagpicker_classification_source": "Golf Equipment Database, family: max-forgiveness (cobra-optm-max-k)."
       },
       "technical_specifications": {
@@ -2069,7 +2477,9 @@
         "source_license": "CC BY-SA 4.0",
         "field_level_citations_in_snapshot": false
       },
-      "demo_only": true
+      "demo_only": true,
+      "configuration_source": "https://www.cobragolf.com/products/optm-max-k-driver",
+      "verified_store_copy": true
     },
     {
       "candidate_id": "cobra-optm-max-d",
@@ -2087,14 +2497,14 @@
       "currency": "SEK",
       "stock_quantity": null,
       "stock_status": "instock",
-      "description_sv": "<p>Cobra OPTM Max-D (2026) är en driver för utslag från tee.</p><h3>Produktinformation</h3><ul><li><strong>Loft:</strong> 9°, 10,5° och 12°</li><li><strong>Huvudvolym:</strong> 460 cm³</li><li><strong>Fattning:</strong> Höger, Vänster</li><li><strong>Justerbar loftinställning:</strong> Ja</li></ul>",
-      "short_description_sv": "Driver från Cobra med loft på 9°, 10,5° och 12°.",
+      "description_sv": "<p>Cobra OPTM Max-D (2026) är en driver för utslag från tee.</p><h3>Produktinformation</h3><ul><li><strong>Loft:</strong> 10,5°, 12°</li><li><strong>Huvudvolym:</strong> 460 cm³</li><li><strong>Fattning:</strong> Höger, Vänster</li><li><strong>Justerbar loftinställning:</strong> Ja</li></ul>",
+      "short_description_sv": "Cobra OPTM Max-D (2026) finns i loft på 10,5°, 12°. Välj fattning för att se de köpbara alternativen.",
       "attributes": [
         {
           "slug": "loft",
           "name": "Loft",
           "values": [
-            "9",
+            "10.5",
             "12"
           ],
           "variation": true
@@ -2106,37 +2516,59 @@
             "Höger",
             "Vänster"
           ],
-          "variation": false
+          "variation": true
         }
       ],
       "variations": [
         {
-          "sku": "BP-COBRA-OPTM-MAX-D-DRV-LOFT-9",
-          "label": "9°",
+          "sku": "BP-COBRA-OPTM-MAX-D-DRV-LOFT-10-5",
+          "label": "10.5° / Höger",
           "attributes": {
-            "loft": "9"
+            "loft": "10.5",
+            "handedness": "Höger"
           },
           "regular_price": 6499,
-          "stock_quantity": 23
+          "stock_quantity": 18
+        },
+        {
+          "sku": "BP-COBRA-OPTM-MAX-D-DRV-LOFT-10-5-LH",
+          "label": "10.5° / Vänster",
+          "attributes": {
+            "loft": "10.5",
+            "handedness": "Vänster"
+          },
+          "regular_price": 6499,
+          "stock_quantity": 21
         },
         {
           "sku": "BP-COBRA-OPTM-MAX-D-DRV-LOFT-12",
-          "label": "12°",
+          "label": "12° / Höger",
           "attributes": {
-            "loft": "12"
+            "loft": "12",
+            "handedness": "Höger"
           },
           "regular_price": 6499,
           "stock_quantity": 3
+        },
+        {
+          "sku": "BP-COBRA-OPTM-MAX-D-DRV-LOFT-12-LH",
+          "label": "12° / Vänster",
+          "attributes": {
+            "loft": "12",
+            "handedness": "Vänster"
+          },
+          "regular_price": 6499,
+          "stock_quantity": 11
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "no",
+        "_bagpicker_enabled": "yes",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "draw_bias"
         ],
         "_bagpicker_set_clubs": [],
-        "_bagpicker_source_url": "https://github.com/golferx/golf-equipment-database/blob/aa29809272b02ba7688153960347fd0e5d744a38/data/drivers.json",
+        "_bagpicker_source_url": "https://www.cobragolf.com/products/optm-max-d-driver",
         "_bagpicker_classification_source": "Golf Equipment Database, family: draw-bias (cobra-optm-max-d)."
       },
       "technical_specifications": {
@@ -2183,7 +2615,12 @@
         "source_license": "CC BY-SA 4.0",
         "field_level_citations_in_snapshot": false
       },
-      "demo_only": true
+      "demo_only": true,
+      "retired_variations": {
+        "BP-COBRA-OPTM-MAX-D-DRV-LOFT-9": "Nominellt loft 9° saknas i tillverkarens konfigurationstabell (https://www.cobragolf.com/products/optm-max-d-driver)."
+      },
+      "configuration_source": "https://www.cobragolf.com/products/optm-max-d-driver",
+      "verified_store_copy": true
     },
     {
       "candidate_id": "titleist-gt1",
@@ -2881,14 +3318,15 @@
       "currency": "SEK",
       "stock_quantity": null,
       "stock_status": "instock",
-      "description_sv": "<p>TaylorMade Qi10 Max (2024) är en driver för utslag från tee.</p><h3>Produktinformation</h3><ul><li><strong>Loft:</strong> 9°, 10,5° och 12°</li><li><strong>Huvudvolym:</strong> 460 cm³</li><li><strong>Fattning:</strong> Höger, Vänster</li><li><strong>Justerbar loftinställning:</strong> Ja</li></ul>",
-      "short_description_sv": "Driver från TaylorMade med loft på 9°, 10,5° och 12°.",
+      "description_sv": "<p>TaylorMade Qi10 Max (2024) är en driver för utslag från tee.</p><h3>Produktinformation</h3><ul><li><strong>Loft:</strong> 9°, 10,5°, 12°</li><li><strong>Huvudvolym:</strong> 460 cm³</li><li><strong>Fattning:</strong> Höger, Vänster</li><li><strong>Justerbar loftinställning:</strong> Ja</li></ul>",
+      "short_description_sv": "TaylorMade Qi10 Max (2024) finns i loft på 9°, 10,5°, 12°. Välj fattning för att se de köpbara alternativen.",
       "attributes": [
         {
           "slug": "loft",
           "name": "Loft",
           "values": [
             "9",
+            "10.5",
             "12"
           ],
           "variation": true
@@ -2900,37 +3338,79 @@
             "Höger",
             "Vänster"
           ],
-          "variation": false
+          "variation": true
         }
       ],
       "variations": [
         {
           "sku": "BP-TAYLORMADE-QI10-MAX-DRV-LOFT-9",
-          "label": "9°",
+          "label": "9° / Höger",
           "attributes": {
-            "loft": "9"
+            "loft": "9",
+            "handedness": "Höger"
+          },
+          "regular_price": 4499,
+          "stock_quantity": 18
+        },
+        {
+          "sku": "BP-TAYLORMADE-QI10-MAX-DRV-LOFT-9-LH",
+          "label": "9° / Vänster",
+          "attributes": {
+            "loft": "9",
+            "handedness": "Vänster"
+          },
+          "regular_price": 4499,
+          "stock_quantity": 12
+        },
+        {
+          "sku": "BP-TAYLORMADE-QI10-MAX-DRV-LOFT-10-5",
+          "label": "10.5° / Höger",
+          "attributes": {
+            "loft": "10.5",
+            "handedness": "Höger"
+          },
+          "regular_price": 4499,
+          "stock_quantity": 21
+        },
+        {
+          "sku": "BP-TAYLORMADE-QI10-MAX-DRV-LOFT-10-5-LH",
+          "label": "10.5° / Vänster",
+          "attributes": {
+            "loft": "10.5",
+            "handedness": "Vänster"
           },
           "regular_price": 4499,
           "stock_quantity": 18
         },
         {
           "sku": "BP-TAYLORMADE-QI10-MAX-DRV-LOFT-12",
-          "label": "12°",
+          "label": "12° / Höger",
           "attributes": {
-            "loft": "12"
+            "loft": "12",
+            "handedness": "Höger"
           },
           "regular_price": 4499,
           "stock_quantity": 19
+        },
+        {
+          "sku": "BP-TAYLORMADE-QI10-MAX-DRV-LOFT-12-LH",
+          "label": "12° / Vänster",
+          "attributes": {
+            "loft": "12",
+            "handedness": "Vänster"
+          },
+          "regular_price": 4499,
+          "stock_quantity": 21
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "no",
+        "_bagpicker_enabled": "yes",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "allround_forgiving"
         ],
         "_bagpicker_set_clubs": [],
-        "_bagpicker_source_url": "https://github.com/golferx/golf-equipment-database/blob/aa29809272b02ba7688153960347fd0e5d744a38/data/drivers.json",
+        "_bagpicker_source_url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1653883834371/TaylorMade/plp/2021/custom/pdf/Custom_Shafts.pdf",
         "_bagpicker_classification_source": "Golf Equipment Database, family: max-forgiveness (taylormade-qi10-max)."
       },
       "technical_specifications": {
@@ -2976,7 +3456,9 @@
         "source_license": "CC BY-SA 4.0",
         "field_level_citations_in_snapshot": false
       },
-      "demo_only": true
+      "demo_only": true,
+      "configuration_source": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1653883834371/TaylorMade/plp/2021/custom/pdf/Custom_Shafts.pdf",
+      "verified_store_copy": true
     },
     {
       "candidate_id": "taylormade-qi10",
@@ -2994,14 +3476,15 @@
       "currency": "SEK",
       "stock_quantity": null,
       "stock_status": "instock",
-      "description_sv": "<p>TaylorMade Qi10 (2024) är en driver för utslag från tee.</p><h3>Produktinformation</h3><ul><li><strong>Loft:</strong> 9°, 10,5° och 12°</li><li><strong>Huvudvolym:</strong> 460 cm³</li><li><strong>Fattning:</strong> Höger, Vänster</li><li><strong>Justerbar loftinställning:</strong> Ja</li></ul>",
-      "short_description_sv": "Driver från TaylorMade med loft på 9°, 10,5° och 12°.",
+      "description_sv": "<p>TaylorMade Qi10 (2024) är en driver för utslag från tee.</p><h3>Produktinformation</h3><ul><li><strong>Loft:</strong> 9°, 10,5°, 12°</li><li><strong>Huvudvolym:</strong> 460 cm³</li><li><strong>Fattning:</strong> Höger, Vänster</li><li><strong>Justerbar loftinställning:</strong> Ja</li></ul>",
+      "short_description_sv": "TaylorMade Qi10 (2024) finns i loft på 9°, 10,5°, 12°. Välj fattning för att se de köpbara alternativen.",
       "attributes": [
         {
           "slug": "loft",
           "name": "Loft",
           "values": [
             "9",
+            "10.5",
             "12"
           ],
           "variation": true
@@ -3013,37 +3496,69 @@
             "Höger",
             "Vänster"
           ],
-          "variation": false
+          "variation": true
         }
       ],
       "variations": [
         {
           "sku": "BP-TAYLORMADE-QI10-DRV-LOFT-9",
-          "label": "9°",
+          "label": "9° / Höger",
           "attributes": {
-            "loft": "9"
+            "loft": "9",
+            "handedness": "Höger"
           },
           "regular_price": 4499,
           "stock_quantity": 9
         },
         {
-          "sku": "BP-TAYLORMADE-QI10-DRV-LOFT-12",
-          "label": "12°",
+          "sku": "BP-TAYLORMADE-QI10-DRV-LOFT-9-LH",
+          "label": "9° / Vänster",
           "attributes": {
-            "loft": "12"
+            "loft": "9",
+            "handedness": "Vänster"
+          },
+          "regular_price": 4499,
+          "stock_quantity": 17
+        },
+        {
+          "sku": "BP-TAYLORMADE-QI10-DRV-LOFT-10-5",
+          "label": "10.5° / Höger",
+          "attributes": {
+            "loft": "10.5",
+            "handedness": "Höger"
+          },
+          "regular_price": 4499,
+          "stock_quantity": 11
+        },
+        {
+          "sku": "BP-TAYLORMADE-QI10-DRV-LOFT-10-5-LH",
+          "label": "10.5° / Vänster",
+          "attributes": {
+            "loft": "10.5",
+            "handedness": "Vänster"
+          },
+          "regular_price": 4499,
+          "stock_quantity": 7
+        },
+        {
+          "sku": "BP-TAYLORMADE-QI10-DRV-LOFT-12",
+          "label": "12° / Höger",
+          "attributes": {
+            "loft": "12",
+            "handedness": "Höger"
           },
           "regular_price": 4499,
           "stock_quantity": 20
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "no",
+        "_bagpicker_enabled": "yes",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "neutral"
         ],
         "_bagpicker_set_clubs": [],
-        "_bagpicker_source_url": "https://github.com/golferx/golf-equipment-database/blob/aa29809272b02ba7688153960347fd0e5d744a38/data/drivers.json",
+        "_bagpicker_source_url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1653883834371/TaylorMade/plp/2021/custom/pdf/Custom_Shafts.pdf",
         "_bagpicker_classification_source": "Golf Equipment Database, family: versatile (taylormade-qi10)."
       },
       "technical_specifications": {
@@ -3089,7 +3604,9 @@
         "source_license": "CC BY-SA 4.0",
         "field_level_citations_in_snapshot": false
       },
-      "demo_only": true
+      "demo_only": true,
+      "configuration_source": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1653883834371/TaylorMade/plp/2021/custom/pdf/Custom_Shafts.pdf",
+      "verified_store_copy": true
     },
     {
       "candidate_id": "taylormade-qi10-ls",
@@ -3108,13 +3625,14 @@
       "stock_quantity": null,
       "stock_status": "instock",
       "description_sv": "<p>TaylorMade Qi10 LS (2024) är en driver för utslag från tee.</p><h3>Produktinformation</h3><ul><li><strong>Loft:</strong> 8°, 9°, 10,5°</li><li><strong>Huvudvolym:</strong> 460 cm³</li><li><strong>Fattning:</strong> Höger, Vänster</li><li><strong>Justerbar loftinställning:</strong> Ja</li></ul>",
-      "short_description_sv": "Driver från TaylorMade med loft på 8°, 9°, 10,5°.",
+      "short_description_sv": "TaylorMade Qi10 LS (2024) finns i loft på 8°, 9°, 10,5°. Välj fattning för att se de köpbara alternativen.",
       "attributes": [
         {
           "slug": "loft",
           "name": "Loft",
           "values": [
             "8",
+            "9",
             "10.5"
           ],
           "variation": true
@@ -3126,37 +3644,69 @@
             "Höger",
             "Vänster"
           ],
-          "variation": false
+          "variation": true
         }
       ],
       "variations": [
         {
           "sku": "BP-TAYLORMADE-QI10-LS-DRV-LOFT-8",
-          "label": "8°",
+          "label": "8° / Höger",
           "attributes": {
-            "loft": "8"
+            "loft": "8",
+            "handedness": "Höger"
           },
           "regular_price": 4499,
           "stock_quantity": 16
         },
         {
-          "sku": "BP-TAYLORMADE-QI10-LS-DRV-LOFT-10-5",
-          "label": "10.5°",
+          "sku": "BP-TAYLORMADE-QI10-LS-DRV-LOFT-9",
+          "label": "9° / Höger",
           "attributes": {
-            "loft": "10.5"
+            "loft": "9",
+            "handedness": "Höger"
+          },
+          "regular_price": 4499,
+          "stock_quantity": 16
+        },
+        {
+          "sku": "BP-TAYLORMADE-QI10-LS-DRV-LOFT-9-LH",
+          "label": "9° / Vänster",
+          "attributes": {
+            "loft": "9",
+            "handedness": "Vänster"
+          },
+          "regular_price": 4499,
+          "stock_quantity": 7
+        },
+        {
+          "sku": "BP-TAYLORMADE-QI10-LS-DRV-LOFT-10-5",
+          "label": "10.5° / Höger",
+          "attributes": {
+            "loft": "10.5",
+            "handedness": "Höger"
           },
           "regular_price": 4499,
           "stock_quantity": 17
+        },
+        {
+          "sku": "BP-TAYLORMADE-QI10-LS-DRV-LOFT-10-5-LH",
+          "label": "10.5° / Vänster",
+          "attributes": {
+            "loft": "10.5",
+            "handedness": "Vänster"
+          },
+          "regular_price": 4499,
+          "stock_quantity": 20
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "no",
+        "_bagpicker_enabled": "yes",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "low_spin"
         ],
         "_bagpicker_set_clubs": [],
-        "_bagpicker_source_url": "https://github.com/golferx/golf-equipment-database/blob/aa29809272b02ba7688153960347fd0e5d744a38/data/drivers.json",
+        "_bagpicker_source_url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1653883834371/TaylorMade/plp/2021/custom/pdf/Custom_Shafts.pdf",
         "_bagpicker_classification_source": "Golf Equipment Database, family: low-spin (taylormade-qi10-ls)."
       },
       "technical_specifications": {
@@ -3202,7 +3752,9 @@
         "source_license": "CC BY-SA 4.0",
         "field_level_citations_in_snapshot": false
       },
-      "demo_only": true
+      "demo_only": true,
+      "configuration_source": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1653883834371/TaylorMade/plp/2021/custom/pdf/Custom_Shafts.pdf",
+      "verified_store_copy": true
     },
     {
       "candidate_id": "callaway-ai-smoke-max",
@@ -3220,14 +3772,15 @@
       "currency": "SEK",
       "stock_quantity": null,
       "stock_status": "instock",
-      "description_sv": "<p>Callaway Paradym Ai Smoke Max (2024) är en driver för utslag från tee.</p><h3>Produktinformation</h3><ul><li><strong>Loft:</strong> 9°, 10,5° och 12°</li><li><strong>Huvudvolym:</strong> 460 cm³</li><li><strong>Fattning:</strong> Höger, Vänster</li><li><strong>Justerbar loftinställning:</strong> Ja</li></ul>",
-      "short_description_sv": "Driver från Callaway med loft på 9°, 10,5° och 12°.",
+      "description_sv": "<p>Callaway Paradym Ai Smoke Max (2024) är en driver för utslag från tee.</p><h3>Produktinformation</h3><ul><li><strong>Loft:</strong> 9°, 10,5°, 12°</li><li><strong>Huvudvolym:</strong> 460 cm³</li><li><strong>Fattning:</strong> Höger, Vänster</li><li><strong>Justerbar loftinställning:</strong> Ja</li></ul>",
+      "short_description_sv": "Callaway Paradym Ai Smoke Max (2024) finns i loft på 9°, 10,5°, 12°. Välj fattning för att se de köpbara alternativen.",
       "attributes": [
         {
           "slug": "loft",
           "name": "Loft",
           "values": [
             "9",
+            "10.5",
             "12"
           ],
           "variation": true
@@ -3239,37 +3792,79 @@
             "Höger",
             "Vänster"
           ],
-          "variation": false
+          "variation": true
         }
       ],
       "variations": [
         {
           "sku": "BP-CALLAWAY-PARADYM-AI-SMOKE-MAX-DRV-LOFT-9",
-          "label": "9°",
+          "label": "9° / Höger",
           "attributes": {
-            "loft": "9"
+            "loft": "9",
+            "handedness": "Höger"
           },
           "regular_price": 4499,
           "stock_quantity": 5
         },
         {
-          "sku": "BP-CALLAWAY-PARADYM-AI-SMOKE-MAX-DRV-LOFT-12",
-          "label": "12°",
+          "sku": "BP-CALLAWAY-PARADYM-AI-SMOKE-MAX-DRV-LOFT-9-LH",
+          "label": "9° / Vänster",
           "attributes": {
-            "loft": "12"
+            "loft": "9",
+            "handedness": "Vänster"
+          },
+          "regular_price": 4499,
+          "stock_quantity": 11
+        },
+        {
+          "sku": "BP-CALLAWAY-PARADYM-AI-SMOKE-MAX-DRV-LOFT-10-5",
+          "label": "10.5° / Höger",
+          "attributes": {
+            "loft": "10.5",
+            "handedness": "Höger"
+          },
+          "regular_price": 4499,
+          "stock_quantity": 11
+        },
+        {
+          "sku": "BP-CALLAWAY-PARADYM-AI-SMOKE-MAX-DRV-LOFT-10-5-LH",
+          "label": "10.5° / Vänster",
+          "attributes": {
+            "loft": "10.5",
+            "handedness": "Vänster"
+          },
+          "regular_price": 4499,
+          "stock_quantity": 15
+        },
+        {
+          "sku": "BP-CALLAWAY-PARADYM-AI-SMOKE-MAX-DRV-LOFT-12",
+          "label": "12° / Höger",
+          "attributes": {
+            "loft": "12",
+            "handedness": "Höger"
           },
           "regular_price": 4499,
           "stock_quantity": 24
+        },
+        {
+          "sku": "BP-CALLAWAY-PARADYM-AI-SMOKE-MAX-DRV-LOFT-12-LH",
+          "label": "12° / Vänster",
+          "attributes": {
+            "loft": "12",
+            "handedness": "Vänster"
+          },
+          "regular_price": 4499,
+          "stock_quantity": 10
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "no",
+        "_bagpicker_enabled": "yes",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "allround_forgiving"
         ],
         "_bagpicker_set_clubs": [],
-        "_bagpicker_source_url": "https://github.com/golferx/golf-equipment-database/blob/aa29809272b02ba7688153960347fd0e5d744a38/data/drivers.json",
+        "_bagpicker_source_url": "https://odyssey.callawaygolf.com/drivers/drivers-2024-paradym-ai-smoke-max.html",
         "_bagpicker_classification_source": "Golf Equipment Database, family: max-forgiveness (callaway-ai-smoke-max)."
       },
       "technical_specifications": {
@@ -3315,7 +3910,9 @@
         "source_license": "CC BY-SA 4.0",
         "field_level_citations_in_snapshot": false
       },
-      "demo_only": true
+      "demo_only": true,
+      "configuration_source": "https://odyssey.callawaygolf.com/drivers/drivers-2024-paradym-ai-smoke-max.html",
+      "verified_store_copy": true
     },
     {
       "candidate_id": "callaway-ai-smoke-triple-diamond",
@@ -3697,7 +4294,7 @@
       "stock_quantity": null,
       "stock_status": "instock",
       "description_sv": "<p>PING G430 LST (2023) är en driver för utslag från tee.</p><h3>Produktinformation</h3><ul><li><strong>Loft:</strong> 9°, 10,5°</li><li><strong>Huvudvolym:</strong> 440 cm³</li><li><strong>Fattning:</strong> Höger, Vänster</li><li><strong>Justerbar loftinställning:</strong> Ja</li></ul>",
-      "short_description_sv": "Driver från PING med loft på 9°, 10,5°.",
+      "short_description_sv": "PING G430 LST (2023) finns i loft på 9°, 10,5°. Välj fattning för att se de köpbara alternativen.",
       "attributes": [
         {
           "slug": "loft",
@@ -3715,37 +4312,59 @@
             "Höger",
             "Vänster"
           ],
-          "variation": false
+          "variation": true
         }
       ],
       "variations": [
         {
           "sku": "BP-PING-G430-LST-DRV-LOFT-9",
-          "label": "9°",
+          "label": "9° / Höger",
           "attributes": {
-            "loft": "9"
+            "loft": "9",
+            "handedness": "Höger"
           },
           "regular_price": 3999,
           "stock_quantity": 24
         },
         {
-          "sku": "BP-PING-G430-LST-DRV-LOFT-10-5",
-          "label": "10.5°",
+          "sku": "BP-PING-G430-LST-DRV-LOFT-9-LH",
+          "label": "9° / Vänster",
           "attributes": {
-            "loft": "10.5"
+            "loft": "9",
+            "handedness": "Vänster"
+          },
+          "regular_price": 3999,
+          "stock_quantity": 7
+        },
+        {
+          "sku": "BP-PING-G430-LST-DRV-LOFT-10-5",
+          "label": "10.5° / Höger",
+          "attributes": {
+            "loft": "10.5",
+            "handedness": "Höger"
+          },
+          "regular_price": 3999,
+          "stock_quantity": 9
+        },
+        {
+          "sku": "BP-PING-G430-LST-DRV-LOFT-10-5-LH",
+          "label": "10.5° / Vänster",
+          "attributes": {
+            "loft": "10.5",
+            "handedness": "Vänster"
           },
           "regular_price": 3999,
           "stock_quantity": 9
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "no",
+        "_bagpicker_enabled": "yes",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "low_spin"
         ],
         "_bagpicker_set_clubs": [],
-        "_bagpicker_source_url": "https://github.com/golferx/golf-equipment-database/blob/aa29809272b02ba7688153960347fd0e5d744a38/data/drivers.json",
+        "_bagpicker_source_url": "https://www.clubping.jp/product/product2022_g430_d.html",
         "_bagpicker_classification_source": "Golf Equipment Database, family: low-spin (ping-g430-lst)."
       },
       "technical_specifications": {
@@ -3788,13 +4407,18 @@
         "source_file": "data/drivers.json",
         "source_commit": "aa29809272b02ba7688153960347fd0e5d744a38",
         "source_license": "CC BY-SA 4.0",
-        "field_level_citations_in_snapshot": false
+        "field_level_citations_in_snapshot": false,
+        "configuration_evidence": [
+          "https://zommagolf.com/clubs/ping-g430-lst-driver"
+        ]
       },
-      "demo_only": true
+      "demo_only": true,
+      "configuration_source": "https://www.clubping.jp/product/product2022_g430_d.html",
+      "verified_store_copy": true
     },
     {
       "candidate_id": "ping-g430-sft",
-      "type": "simple",
+      "type": "variable",
       "name": "PING G430 SFT (2023)",
       "brand": "PING",
       "model": "G430 SFT",
@@ -3826,18 +4450,37 @@
             "Höger",
             "Vänster"
           ],
-          "variation": false
+          "variation": true
         }
       ],
-      "variations": [],
+      "variations": [
+        {
+          "sku": "BP-PING-G430-SFT-DRV-HAND",
+          "label": "Höger",
+          "attributes": {
+            "handedness": "Höger"
+          },
+          "regular_price": 3499,
+          "stock_quantity": 6
+        },
+        {
+          "sku": "BP-PING-G430-SFT-DRV-HAND-LH",
+          "label": "Vänster",
+          "attributes": {
+            "handedness": "Vänster"
+          },
+          "regular_price": 3499,
+          "stock_quantity": 13
+        }
+      ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "no",
+        "_bagpicker_enabled": "yes",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "draw_bias"
         ],
         "_bagpicker_set_clubs": [],
-        "_bagpicker_source_url": "https://github.com/golferx/golf-equipment-database/blob/aa29809272b02ba7688153960347fd0e5d744a38/data/drivers.json",
+        "_bagpicker_source_url": "https://eu.ping.com/en-gb/golf-clubs/drivers/g430-sft-driver",
         "_bagpicker_classification_source": "Golf Equipment Database, family: draw-bias (ping-g430-sft)."
       },
       "technical_specifications": {
@@ -3880,9 +4523,14 @@
         "source_file": "data/drivers.json",
         "source_commit": "aa29809272b02ba7688153960347fd0e5d744a38",
         "source_license": "CC BY-SA 4.0",
-        "field_level_citations_in_snapshot": false
+        "field_level_citations_in_snapshot": false,
+        "configuration_evidence": [
+          "https://shop.clubping.jp/shop/g/g881978847992/"
+        ]
       },
-      "demo_only": true
+      "demo_only": true,
+      "configuration_source": "https://eu.ping.com/en-gb/golf-clubs/drivers/g430-sft-driver",
+      "verified_store_copy": true
     },
     {
       "candidate_id": "ping-g430-max-10k",
@@ -3900,14 +4548,15 @@
       "currency": "SEK",
       "stock_quantity": null,
       "stock_status": "instock",
-      "description_sv": "<p>PING G430 Max 10K (2024) är en driver för utslag från tee.</p><h3>Produktinformation</h3><ul><li><strong>Loft:</strong> 9°, 10,5° och 12°</li><li><strong>Huvudvolym:</strong> 460 cm³</li><li><strong>Fattning:</strong> Höger, Vänster</li><li><strong>Justerbar loftinställning:</strong> Ja</li></ul>",
-      "short_description_sv": "Driver från PING med loft på 9°, 10,5° och 12°.",
+      "description_sv": "<p>PING G430 Max 10K (2024) är en driver för utslag från tee.</p><h3>Produktinformation</h3><ul><li><strong>Loft:</strong> 9°, 10,5°, 12°</li><li><strong>Huvudvolym:</strong> 460 cm³</li><li><strong>Fattning:</strong> Höger, Vänster</li><li><strong>Justerbar loftinställning:</strong> Ja</li></ul>",
+      "short_description_sv": "PING G430 Max 10K (2024) finns i loft på 9°, 10,5°, 12°. Välj fattning för att se de köpbara alternativen.",
       "attributes": [
         {
           "slug": "loft",
           "name": "Loft",
           "values": [
             "9",
+            "10.5",
             "12"
           ],
           "variation": true
@@ -3919,37 +4568,79 @@
             "Höger",
             "Vänster"
           ],
-          "variation": false
+          "variation": true
         }
       ],
       "variations": [
         {
           "sku": "BP-PING-G430-MAX-10K-DRV-LOFT-9",
-          "label": "9°",
+          "label": "9° / Höger",
           "attributes": {
-            "loft": "9"
+            "loft": "9",
+            "handedness": "Höger"
+          },
+          "regular_price": 4499,
+          "stock_quantity": 13
+        },
+        {
+          "sku": "BP-PING-G430-MAX-10K-DRV-LOFT-9-LH",
+          "label": "9° / Vänster",
+          "attributes": {
+            "loft": "9",
+            "handedness": "Vänster"
+          },
+          "regular_price": 4499,
+          "stock_quantity": 9
+        },
+        {
+          "sku": "BP-PING-G430-MAX-10K-DRV-LOFT-10-5",
+          "label": "10.5° / Höger",
+          "attributes": {
+            "loft": "10.5",
+            "handedness": "Höger"
+          },
+          "regular_price": 4499,
+          "stock_quantity": 19
+        },
+        {
+          "sku": "BP-PING-G430-MAX-10K-DRV-LOFT-10-5-LH",
+          "label": "10.5° / Vänster",
+          "attributes": {
+            "loft": "10.5",
+            "handedness": "Vänster"
           },
           "regular_price": 4499,
           "stock_quantity": 13
         },
         {
           "sku": "BP-PING-G430-MAX-10K-DRV-LOFT-12",
-          "label": "12°",
+          "label": "12° / Höger",
           "attributes": {
-            "loft": "12"
+            "loft": "12",
+            "handedness": "Höger"
           },
           "regular_price": 4499,
           "stock_quantity": 22
+        },
+        {
+          "sku": "BP-PING-G430-MAX-10K-DRV-LOFT-12-LH",
+          "label": "12° / Vänster",
+          "attributes": {
+            "loft": "12",
+            "handedness": "Vänster"
+          },
+          "regular_price": 4499,
+          "stock_quantity": 11
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "no",
+        "_bagpicker_enabled": "yes",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "allround_forgiving"
         ],
         "_bagpicker_set_clubs": [],
-        "_bagpicker_source_url": "https://github.com/golferx/golf-equipment-database/blob/aa29809272b02ba7688153960347fd0e5d744a38/data/drivers.json",
+        "_bagpicker_source_url": "https://ping.com/en-us/golf-clubs/drivers/g430-max-10k-driver",
         "_bagpicker_classification_source": "Golf Equipment Database, family: max-forgiveness (ping-g430-max-10k)."
       },
       "technical_specifications": {
@@ -3993,9 +4684,14 @@
         "source_file": "data/drivers.json",
         "source_commit": "aa29809272b02ba7688153960347fd0e5d744a38",
         "source_license": "CC BY-SA 4.0",
-        "field_level_citations_in_snapshot": false
+        "field_level_citations_in_snapshot": false,
+        "configuration_evidence": [
+          "https://www.2ndswing.com/golf-clubs/drivers/ping-g430-max-10k-driver/right-handed-stiff-graphite-45dot75in-d-d2650463549"
+        ]
       },
-      "demo_only": true
+      "demo_only": true,
+      "configuration_source": "https://ping.com/en-us/golf-clubs/drivers/g430-max-10k-driver",
+      "verified_store_copy": true
     },
     {
       "candidate_id": "titleist-tsr2",
@@ -5269,8 +5965,8 @@
       "currency": "SEK",
       "stock_quantity": null,
       "stock_status": "instock",
-      "description_sv": "<p>TaylorMade R7 Quad Mini (2025) är en fairwaywood för slag från tee och fairway.</p><h3>Produktinformation</h3><ul><li><strong>Loft:</strong> 11,5°, 13,5°</li><li><strong>Huvudvolym:</strong> 307 cm³</li><li><strong>Fattning:</strong> Höger, Vänster</li><li><strong>Justerbar loftinställning:</strong> Ja</li></ul>",
-      "short_description_sv": "Fairwaywood från TaylorMade med loft på 11,5°, 13,5°.",
+      "description_sv": "<p>TaylorMade R7 Quad Mini (2025) är en minidriver för utslag från tee och slag från fairway.</p><h3>Produktinformation</h3><ul><li><strong>Loft:</strong> 11,5°, 13,5°</li><li><strong>Fattning:</strong> Höger, Vänster</li><li><strong>Justerbar loftinställning:</strong> Ja</li></ul>",
+      "short_description_sv": "TaylorMade R7 Quad Mini (2025) finns i loft på 11,5°, 13,5°. Välj fattning för att se de köpbara alternativen.",
       "attributes": [
         {
           "slug": "loft",
@@ -5288,37 +5984,57 @@
             "Höger",
             "Vänster"
           ],
-          "variation": false
+          "variation": true
         }
       ],
       "variations": [
         {
           "sku": "BP-TAYLORMADE-R7-QUAD-MINI-FW-LOFT-11-5",
-          "label": "11.5°",
+          "label": "11.5° / Höger",
           "attributes": {
-            "loft": "11.5"
+            "loft": "11.5",
+            "handedness": "Höger"
           },
           "regular_price": 3499,
           "stock_quantity": 9
         },
         {
-          "sku": "BP-TAYLORMADE-R7-QUAD-MINI-FW-LOFT-13-5",
-          "label": "13.5°",
+          "sku": "BP-TAYLORMADE-R7-QUAD-MINI-FW-LOFT-11-5-LH",
+          "label": "11.5° / Vänster",
           "attributes": {
-            "loft": "13.5"
+            "loft": "11.5",
+            "handedness": "Vänster"
+          },
+          "regular_price": 3499,
+          "stock_quantity": 18
+        },
+        {
+          "sku": "BP-TAYLORMADE-R7-QUAD-MINI-FW-LOFT-13-5",
+          "label": "13.5° / Höger",
+          "attributes": {
+            "loft": "13.5",
+            "handedness": "Höger"
           },
           "regular_price": 3499,
           "stock_quantity": 10
+        },
+        {
+          "sku": "BP-TAYLORMADE-R7-QUAD-MINI-FW-LOFT-13-5-LH",
+          "label": "13.5° / Vänster",
+          "attributes": {
+            "loft": "13.5",
+            "handedness": "Vänster"
+          },
+          "regular_price": 3499,
+          "stock_quantity": 18
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "no",
+        "_bagpicker_enabled": "yes",
         "_bagpicker_iron_type": null,
-        "_bagpicker_head_profile": [
-          "neutral"
-        ],
+        "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
-        "_bagpicker_source_url": "https://github.com/golferx/golf-equipment-database/blob/aa29809272b02ba7688153960347fd0e5d744a38/data/fairway-woods.json",
+        "_bagpicker_source_url": "https://www.taylormadegolf.com/R7-Quad-Mini-Driver/M1458307.html?lang=en_US",
         "_bagpicker_classification_source": "Golf Equipment Database, family: versatile (tm-r7-quad-mini)."
       },
       "technical_specifications": {
@@ -5363,7 +6079,9 @@
         "source_license": "CC BY-SA 4.0",
         "field_level_citations_in_snapshot": false
       },
-      "demo_only": true
+      "demo_only": true,
+      "configuration_source": "https://www.taylormadegolf.com/R7-Quad-Mini-Driver/M1458307.html?lang=en_US",
+      "verified_store_copy": true
     },
     {
       "candidate_id": "callaway-quantum-mini",
@@ -5611,15 +6329,18 @@
       "currency": "SEK",
       "stock_quantity": null,
       "stock_status": "instock",
-      "description_sv": "<p>TaylorMade Qi4D Fairway (2026) är en fairwaywood för slag från tee och fairway.</p><h3>Produktinformation</h3><ul><li><strong>Loft:</strong> 15°, 16,5°, 18° och 21°</li><li><strong>Huvudvolym:</strong> 180 cm³</li><li><strong>Fattning:</strong> Höger, Vänster</li><li><strong>Justerbar loftinställning:</strong> Ja</li></ul>",
-      "short_description_sv": "Fairwaywood från TaylorMade med loft på 15°, 16,5°, 18° och 21°.",
+      "description_sv": "<p>TaylorMade Qi4D Fairway (2026) är en fairwaywood för slag från tee och fairway.</p><h3>Produktinformation</h3><ul><li><strong>Loft:</strong> 15°, 16,5°, 18°, 21°, 24°</li><li><strong>Fattning:</strong> Höger, Vänster</li><li><strong>Justerbar loftinställning:</strong> Ja</li></ul>",
+      "short_description_sv": "TaylorMade Qi4D Fairway (2026) finns i loft på 15°, 16,5°, 18°, 21°, 24°. Välj fattning för att se de köpbara alternativen.",
       "attributes": [
         {
           "slug": "loft",
           "name": "Loft",
           "values": [
             "15",
-            "21"
+            "16.5",
+            "18",
+            "21",
+            "24"
           ],
           "variation": true
         },
@@ -5630,37 +6351,105 @@
             "Höger",
             "Vänster"
           ],
-          "variation": false
+          "variation": true
         }
       ],
       "variations": [
         {
           "sku": "BP-TAYLORMADE-QI4D-FAIRWAY-FW-LOFT-15",
-          "label": "15°",
+          "label": "15° / Höger",
           "attributes": {
-            "loft": "15"
+            "loft": "15",
+            "handedness": "Höger"
           },
           "regular_price": 3999,
-          "stock_quantity": 19
+          "stock_quantity": 19,
+          "club_number": "3"
+        },
+        {
+          "sku": "BP-TAYLORMADE-QI4D-FAIRWAY-FW-LOFT-15-LH",
+          "label": "15° / Vänster",
+          "attributes": {
+            "loft": "15",
+            "handedness": "Vänster"
+          },
+          "regular_price": 3999,
+          "stock_quantity": 12,
+          "club_number": "3"
+        },
+        {
+          "sku": "BP-TAYLORMADE-QI4D-FAIRWAY-FW-LOFT-16-5",
+          "label": "16.5° / Höger",
+          "attributes": {
+            "loft": "16.5",
+            "handedness": "Höger"
+          },
+          "regular_price": 3999,
+          "stock_quantity": 16,
+          "club_number": "3HL"
+        },
+        {
+          "sku": "BP-TAYLORMADE-QI4D-FAIRWAY-FW-LOFT-18",
+          "label": "18° / Höger",
+          "attributes": {
+            "loft": "18",
+            "handedness": "Höger"
+          },
+          "regular_price": 3999,
+          "stock_quantity": 7,
+          "club_number": "5"
+        },
+        {
+          "sku": "BP-TAYLORMADE-QI4D-FAIRWAY-FW-LOFT-18-LH",
+          "label": "18° / Vänster",
+          "attributes": {
+            "loft": "18",
+            "handedness": "Vänster"
+          },
+          "regular_price": 3999,
+          "stock_quantity": 20,
+          "club_number": "5"
         },
         {
           "sku": "BP-TAYLORMADE-QI4D-FAIRWAY-FW-LOFT-21",
-          "label": "21°",
+          "label": "21° / Höger",
           "attributes": {
-            "loft": "21"
+            "loft": "21",
+            "handedness": "Höger"
           },
           "regular_price": 3999,
-          "stock_quantity": 13
+          "stock_quantity": 13,
+          "club_number": "7"
+        },
+        {
+          "sku": "BP-TAYLORMADE-QI4D-FAIRWAY-FW-LOFT-21-LH",
+          "label": "21° / Vänster",
+          "attributes": {
+            "loft": "21",
+            "handedness": "Vänster"
+          },
+          "regular_price": 3999,
+          "stock_quantity": 19,
+          "club_number": "7"
+        },
+        {
+          "sku": "BP-TAYLORMADE-QI4D-FAIRWAY-FW-LOFT-24",
+          "label": "24° / Höger",
+          "attributes": {
+            "loft": "24",
+            "handedness": "Höger"
+          },
+          "regular_price": 3999,
+          "stock_quantity": 18,
+          "club_number": "9"
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "no",
+        "_bagpicker_enabled": "yes",
         "_bagpicker_iron_type": null,
-        "_bagpicker_head_profile": [
-          "neutral"
-        ],
+        "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
-        "_bagpicker_source_url": "https://github.com/golferx/golf-equipment-database/blob/aa29809272b02ba7688153960347fd0e5d744a38/data/fairway-woods.json",
+        "_bagpicker_source_url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-tmag-custom-catalog-us/default/v1664942713555/pdf/Custom_Shafts.pdf",
         "_bagpicker_classification_source": "Golf Equipment Database, family: versatile (tm-qi4d-fairway)."
       },
       "technical_specifications": {
@@ -5707,7 +6496,9 @@
         "source_license": "CC BY-SA 4.0",
         "field_level_citations_in_snapshot": false
       },
-      "demo_only": true
+      "demo_only": true,
+      "configuration_source": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-tmag-custom-catalog-us/default/v1664942713555/pdf/Custom_Shafts.pdf",
+      "verified_store_copy": true
     },
     {
       "candidate_id": "tm-qi4d-max-fairway",
@@ -5725,14 +6516,16 @@
       "currency": "SEK",
       "stock_quantity": null,
       "stock_status": "instock",
-      "description_sv": "<p>TaylorMade Qi4D Max Fairway (2026) är en fairwaywood för slag från tee och fairway.</p><h3>Produktinformation</h3><ul><li><strong>Loft:</strong> 16,5°, 18°, 21° och 24°</li><li><strong>Huvudvolym:</strong> 180 cm³</li><li><strong>Fattning:</strong> Höger, Vänster</li><li><strong>Justerbar loftinställning:</strong> Ja</li></ul>",
-      "short_description_sv": "Fairwaywood från TaylorMade med loft på 16,5°, 18°, 21° och 24°.",
+      "description_sv": "<p>TaylorMade Qi4D Max Fairway (2026) är en fairwaywood för slag från tee och fairway.</p><h3>Produktinformation</h3><ul><li><strong>Loft:</strong> 15°, 18°, 21°, 24°</li><li><strong>Fattning:</strong> Höger, Vänster</li><li><strong>Justerbar loftinställning:</strong> Ja</li></ul>",
+      "short_description_sv": "TaylorMade Qi4D Max Fairway (2026) finns i loft på 15°, 18°, 21°, 24°. Välj fattning för att se de köpbara alternativen.",
       "attributes": [
         {
           "slug": "loft",
           "name": "Loft",
           "values": [
-            "16.5",
+            "15",
+            "18",
+            "21",
             "24"
           ],
           "variation": true
@@ -5744,37 +6537,96 @@
             "Höger",
             "Vänster"
           ],
-          "variation": false
+          "variation": true
         }
       ],
       "variations": [
         {
-          "sku": "BP-TAYLORMADE-QI4D-MAX-FAIRWAY-FW-LOFT-16-5",
-          "label": "16.5°",
+          "sku": "BP-TAYLORMADE-QI4D-MAX-FAIRWAY-FW-LOFT-15",
+          "label": "15° / Höger",
           "attributes": {
-            "loft": "16.5"
+            "loft": "15",
+            "handedness": "Höger"
           },
           "regular_price": 3999,
-          "stock_quantity": 4
+          "stock_quantity": 14,
+          "club_number": "3"
+        },
+        {
+          "sku": "BP-TAYLORMADE-QI4D-MAX-FAIRWAY-FW-LOFT-15-LH",
+          "label": "15° / Vänster",
+          "attributes": {
+            "loft": "15",
+            "handedness": "Vänster"
+          },
+          "regular_price": 3999,
+          "stock_quantity": 12,
+          "club_number": "3"
+        },
+        {
+          "sku": "BP-TAYLORMADE-QI4D-MAX-FAIRWAY-FW-LOFT-18",
+          "label": "18° / Höger",
+          "attributes": {
+            "loft": "18",
+            "handedness": "Höger"
+          },
+          "regular_price": 3999,
+          "stock_quantity": 18,
+          "club_number": "5"
+        },
+        {
+          "sku": "BP-TAYLORMADE-QI4D-MAX-FAIRWAY-FW-LOFT-18-LH",
+          "label": "18° / Vänster",
+          "attributes": {
+            "loft": "18",
+            "handedness": "Vänster"
+          },
+          "regular_price": 3999,
+          "stock_quantity": 10,
+          "club_number": "5"
+        },
+        {
+          "sku": "BP-TAYLORMADE-QI4D-MAX-FAIRWAY-FW-LOFT-21",
+          "label": "21° / Höger",
+          "attributes": {
+            "loft": "21",
+            "handedness": "Höger"
+          },
+          "regular_price": 3999,
+          "stock_quantity": 19,
+          "club_number": "7"
+        },
+        {
+          "sku": "BP-TAYLORMADE-QI4D-MAX-FAIRWAY-FW-LOFT-21-LH",
+          "label": "21° / Vänster",
+          "attributes": {
+            "loft": "21",
+            "handedness": "Vänster"
+          },
+          "regular_price": 3999,
+          "stock_quantity": 11,
+          "club_number": "7"
         },
         {
           "sku": "BP-TAYLORMADE-QI4D-MAX-FAIRWAY-FW-LOFT-24",
-          "label": "24°",
+          "label": "24° / Höger",
           "attributes": {
-            "loft": "24"
+            "loft": "24",
+            "handedness": "Höger"
           },
           "regular_price": 3999,
-          "stock_quantity": 6
+          "stock_quantity": 6,
+          "club_number": "9"
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "no",
+        "_bagpicker_enabled": "yes",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "allround_forgiving"
         ],
         "_bagpicker_set_clubs": [],
-        "_bagpicker_source_url": "https://github.com/golferx/golf-equipment-database/blob/aa29809272b02ba7688153960347fd0e5d744a38/data/fairway-woods.json",
+        "_bagpicker_source_url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-tmag-custom-catalog-us/default/v1664942713555/pdf/Custom_Shafts.pdf",
         "_bagpicker_classification_source": "Golf Equipment Database, family: max-forgiveness (tm-qi4d-max-fairway)."
       },
       "technical_specifications": {
@@ -5822,7 +6674,12 @@
         "source_license": "CC BY-SA 4.0",
         "field_level_citations_in_snapshot": false
       },
-      "demo_only": true
+      "demo_only": true,
+      "retired_variations": {
+        "BP-TAYLORMADE-QI4D-MAX-FAIRWAY-FW-LOFT-16-5": "Nominellt loft 16.5° saknas i tillverkarens konfigurationstabell (https://www.taylormadegolf.com/on/demandware.static/-/Sites-tmag-custom-catalog-us/default/v1664942713555/pdf/Custom_Shafts.pdf)."
+      },
+      "configuration_source": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-tmag-custom-catalog-us/default/v1664942713555/pdf/Custom_Shafts.pdf",
+      "verified_store_copy": true
     },
     {
       "candidate_id": "tm-qi4d-ls-fairway",
@@ -7521,14 +8378,17 @@
       "currency": "SEK",
       "stock_quantity": null,
       "stock_status": "instock",
-      "description_sv": "<p>TaylorMade Qi10 Fairway (2024) är en fairwaywood för slag från tee och fairway.</p><h3>Produktinformation</h3><ul><li><strong>Loft:</strong> 15°, 18°, 21° och 24°</li><li><strong>Huvudvolym:</strong> 180 cm³</li><li><strong>Fattning:</strong> Höger, Vänster</li><li><strong>Justerbar loftinställning:</strong> Ja</li></ul>",
-      "short_description_sv": "Fairwaywood från TaylorMade med loft på 15°, 18°, 21° och 24°.",
+      "description_sv": "<p>TaylorMade Qi10 Fairway (2024) är en fairwaywood för slag från tee och fairway.</p><h3>Produktinformation</h3><ul><li><strong>Loft:</strong> 15°, 16,5°, 18°, 21°, 24°</li><li><strong>Fattning:</strong> Höger, Vänster</li><li><strong>Justerbar loftinställning:</strong> Ja</li></ul>",
+      "short_description_sv": "TaylorMade Qi10 Fairway (2024) finns i loft på 15°, 16,5°, 18°, 21°, 24°. Välj fattning för att se de köpbara alternativen.",
       "attributes": [
         {
           "slug": "loft",
           "name": "Loft",
           "values": [
             "15",
+            "16.5",
+            "18",
+            "21",
             "24"
           ],
           "variation": true
@@ -7540,37 +8400,105 @@
             "Höger",
             "Vänster"
           ],
-          "variation": false
+          "variation": true
         }
       ],
       "variations": [
         {
           "sku": "BP-TAYLORMADE-QI10-FAIRWAY-FW-LOFT-15",
-          "label": "15°",
+          "label": "15° / Höger",
           "attributes": {
-            "loft": "15"
+            "loft": "15",
+            "handedness": "Höger"
           },
           "regular_price": 2499,
-          "stock_quantity": 10
+          "stock_quantity": 10,
+          "club_number": "3"
+        },
+        {
+          "sku": "BP-TAYLORMADE-QI10-FAIRWAY-FW-LOFT-15-LH",
+          "label": "15° / Vänster",
+          "attributes": {
+            "loft": "15",
+            "handedness": "Vänster"
+          },
+          "regular_price": 2499,
+          "stock_quantity": 15,
+          "club_number": "3"
+        },
+        {
+          "sku": "BP-TAYLORMADE-QI10-FAIRWAY-FW-LOFT-16-5",
+          "label": "16.5° / Höger",
+          "attributes": {
+            "loft": "16.5",
+            "handedness": "Höger"
+          },
+          "regular_price": 2499,
+          "stock_quantity": 13,
+          "club_number": "3HL"
+        },
+        {
+          "sku": "BP-TAYLORMADE-QI10-FAIRWAY-FW-LOFT-18",
+          "label": "18° / Höger",
+          "attributes": {
+            "loft": "18",
+            "handedness": "Höger"
+          },
+          "regular_price": 2499,
+          "stock_quantity": 17,
+          "club_number": "5"
+        },
+        {
+          "sku": "BP-TAYLORMADE-QI10-FAIRWAY-FW-LOFT-18-LH",
+          "label": "18° / Vänster",
+          "attributes": {
+            "loft": "18",
+            "handedness": "Vänster"
+          },
+          "regular_price": 2499,
+          "stock_quantity": 20,
+          "club_number": "5"
+        },
+        {
+          "sku": "BP-TAYLORMADE-QI10-FAIRWAY-FW-LOFT-21",
+          "label": "21° / Höger",
+          "attributes": {
+            "loft": "21",
+            "handedness": "Höger"
+          },
+          "regular_price": 2499,
+          "stock_quantity": 11,
+          "club_number": "7"
+        },
+        {
+          "sku": "BP-TAYLORMADE-QI10-FAIRWAY-FW-LOFT-21-LH",
+          "label": "21° / Vänster",
+          "attributes": {
+            "loft": "21",
+            "handedness": "Vänster"
+          },
+          "regular_price": 2499,
+          "stock_quantity": 11,
+          "club_number": "7"
         },
         {
           "sku": "BP-TAYLORMADE-QI10-FAIRWAY-FW-LOFT-24",
-          "label": "24°",
+          "label": "24° / Höger",
           "attributes": {
-            "loft": "24"
+            "loft": "24",
+            "handedness": "Höger"
           },
           "regular_price": 2499,
-          "stock_quantity": 22
+          "stock_quantity": 22,
+          "club_number": "9"
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "no",
+        "_bagpicker_enabled": "yes",
         "_bagpicker_iron_type": null,
-        "_bagpicker_head_profile": [
-          "neutral"
-        ],
+        "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
-        "_bagpicker_source_url": "https://github.com/golferx/golf-equipment-database/blob/aa29809272b02ba7688153960347fd0e5d744a38/data/fairway-woods.json",
+        "_bagpicker_source_url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1653883834371/TaylorMade/plp/2021/custom/pdf/Custom_Shafts.pdf",
         "_bagpicker_classification_source": "Golf Equipment Database, family: versatile (tm-qi10-fairway)."
       },
       "technical_specifications": {
@@ -7617,7 +8545,9 @@
         "source_license": "CC BY-SA 4.0",
         "field_level_citations_in_snapshot": false
       },
-      "demo_only": true
+      "demo_only": true,
+      "configuration_source": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1653883834371/TaylorMade/plp/2021/custom/pdf/Custom_Shafts.pdf",
+      "verified_store_copy": true
     },
     {
       "candidate_id": "tm-qi10-max-fairway",
@@ -7635,15 +8565,16 @@
       "currency": "SEK",
       "stock_quantity": null,
       "stock_status": "instock",
-      "description_sv": "<p>TaylorMade Qi10 Max Fairway (2024) är en fairwaywood för slag från tee och fairway.</p><h3>Produktinformation</h3><ul><li><strong>Loft:</strong> 16°, 18°, 21°, 24° och 27°</li><li><strong>Huvudvolym:</strong> 180 cm³</li><li><strong>Fattning:</strong> Höger, Vänster</li><li><strong>Justerbar loftinställning:</strong> Nej</li></ul>",
-      "short_description_sv": "Fairwaywood från TaylorMade med loft på 16°, 18°, 21°, 24° och 27°.",
+      "description_sv": "<p>TaylorMade Qi10 Max Fairway (2024) är en fairwaywood för slag från tee och fairway.</p><h3>Produktinformation</h3><ul><li><strong>Loft:</strong> 16°, 19°, 22°</li><li><strong>Fattning:</strong> Höger, Vänster</li><li><strong>Justerbar loftinställning:</strong> Nej</li></ul>",
+      "short_description_sv": "TaylorMade Qi10 Max Fairway (2024) finns i loft på 16°, 19°, 22°. Välj fattning för att se de köpbara alternativen.",
       "attributes": [
         {
           "slug": "loft",
           "name": "Loft",
           "values": [
             "16",
-            "27"
+            "19",
+            "22"
           ],
           "variation": true
         },
@@ -7654,37 +8585,85 @@
             "Höger",
             "Vänster"
           ],
-          "variation": false
+          "variation": true
         }
       ],
       "variations": [
         {
           "sku": "BP-TAYLORMADE-QI10-MAX-FAIRWAY-FW-LOFT-16",
-          "label": "16°",
+          "label": "16° / Höger",
           "attributes": {
-            "loft": "16"
+            "loft": "16",
+            "handedness": "Höger"
           },
           "regular_price": 2499,
-          "stock_quantity": 17
+          "stock_quantity": 17,
+          "club_number": "3"
         },
         {
-          "sku": "BP-TAYLORMADE-QI10-MAX-FAIRWAY-FW-LOFT-27",
-          "label": "27°",
+          "sku": "BP-TAYLORMADE-QI10-MAX-FAIRWAY-FW-LOFT-16-LH",
+          "label": "16° / Vänster",
           "attributes": {
-            "loft": "27"
+            "loft": "16",
+            "handedness": "Vänster"
           },
           "regular_price": 2499,
-          "stock_quantity": 22
+          "stock_quantity": 20,
+          "club_number": "3"
+        },
+        {
+          "sku": "BP-TAYLORMADE-QI10-MAX-FAIRWAY-FW-LOFT-19",
+          "label": "19° / Höger",
+          "attributes": {
+            "loft": "19",
+            "handedness": "Höger"
+          },
+          "regular_price": 2499,
+          "stock_quantity": 21,
+          "club_number": "5"
+        },
+        {
+          "sku": "BP-TAYLORMADE-QI10-MAX-FAIRWAY-FW-LOFT-19-LH",
+          "label": "19° / Vänster",
+          "attributes": {
+            "loft": "19",
+            "handedness": "Vänster"
+          },
+          "regular_price": 2499,
+          "stock_quantity": 8,
+          "club_number": "5"
+        },
+        {
+          "sku": "BP-TAYLORMADE-QI10-MAX-FAIRWAY-FW-LOFT-22",
+          "label": "22° / Höger",
+          "attributes": {
+            "loft": "22",
+            "handedness": "Höger"
+          },
+          "regular_price": 2499,
+          "stock_quantity": 11,
+          "club_number": "7"
+        },
+        {
+          "sku": "BP-TAYLORMADE-QI10-MAX-FAIRWAY-FW-LOFT-22-LH",
+          "label": "22° / Vänster",
+          "attributes": {
+            "loft": "22",
+            "handedness": "Vänster"
+          },
+          "regular_price": 2499,
+          "stock_quantity": 20,
+          "club_number": "7"
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "no",
+        "_bagpicker_enabled": "yes",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "allround_forgiving"
         ],
         "_bagpicker_set_clubs": [],
-        "_bagpicker_source_url": "https://github.com/golferx/golf-equipment-database/blob/aa29809272b02ba7688153960347fd0e5d744a38/data/fairway-woods.json",
+        "_bagpicker_source_url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1653883834371/TaylorMade/plp/2021/custom/pdf/Custom_Shafts.pdf",
         "_bagpicker_classification_source": "Golf Equipment Database, family: max-forgiveness (tm-qi10-max-fairway)."
       },
       "technical_specifications": {
@@ -7732,7 +8711,12 @@
         "source_license": "CC BY-SA 4.0",
         "field_level_citations_in_snapshot": false
       },
-      "demo_only": true
+      "demo_only": true,
+      "retired_variations": {
+        "BP-TAYLORMADE-QI10-MAX-FAIRWAY-FW-LOFT-27": "Nominellt loft 27° saknas i tillverkarens konfigurationstabell (https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1653883834371/TaylorMade/plp/2021/custom/pdf/Custom_Shafts.pdf)."
+      },
+      "configuration_source": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1653883834371/TaylorMade/plp/2021/custom/pdf/Custom_Shafts.pdf",
+      "verified_store_copy": true
     },
     {
       "candidate_id": "callaway-ai-smoke-fairway",
@@ -8114,7 +9098,7 @@
     },
     {
       "candidate_id": "ping-g430-lst-fairway",
-      "type": "simple",
+      "type": "variable",
       "name": "PING G430 LST Fairway (2023)",
       "brand": "PING",
       "model": "G430 LST Fairway",
@@ -8128,7 +9112,7 @@
       "currency": "SEK",
       "stock_quantity": 23,
       "stock_status": "instock",
-      "description_sv": "<p>PING G430 LST Fairway (2023) är en fairwaywood för slag från tee och fairway.</p><h3>Produktinformation</h3><ul><li><strong>Loft:</strong> 15°</li><li><strong>Huvudvolym:</strong> 180 cm³</li><li><strong>Fattning:</strong> Höger, Vänster</li><li><strong>Justerbar loftinställning:</strong> Ja</li></ul>",
+      "description_sv": "<p>PING G430 LST Fairway (2023) är en fairwaywood för slag från tee och fairway.</p><h3>Produktinformation</h3><ul><li><strong>Loft:</strong> 15°</li><li><strong>Huvudvolym:</strong> 169 cm³</li><li><strong>Fattning:</strong> Höger, Vänster</li><li><strong>Justerbar loftinställning:</strong> Ja</li></ul>",
       "short_description_sv": "Fairwaywood från PING med loft på 15°.",
       "attributes": [
         {
@@ -8146,18 +9130,39 @@
             "Höger",
             "Vänster"
           ],
-          "variation": false
+          "variation": true
         }
       ],
-      "variations": [],
+      "variations": [
+        {
+          "sku": "BP-PING-G430-LST-FAIRWAY-FW-HAND",
+          "label": "Höger",
+          "attributes": {
+            "handedness": "Höger"
+          },
+          "regular_price": 2499,
+          "stock_quantity": 23,
+          "club_number": "3"
+        },
+        {
+          "sku": "BP-PING-G430-LST-FAIRWAY-FW-HAND-LH",
+          "label": "Vänster",
+          "attributes": {
+            "handedness": "Vänster"
+          },
+          "regular_price": 2499,
+          "stock_quantity": 12,
+          "club_number": "3"
+        }
+      ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "no",
+        "_bagpicker_enabled": "yes",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "low_spin"
         ],
         "_bagpicker_set_clubs": [],
-        "_bagpicker_source_url": "https://github.com/golferx/golf-equipment-database/blob/aa29809272b02ba7688153960347fd0e5d744a38/data/fairway-woods.json",
+        "_bagpicker_source_url": "https://www.clubping.jp/product/product2022_g430_f.html",
         "_bagpicker_classification_source": "Golf Equipment Database, family: low-spin (ping-g430-lst-fairway)."
       },
       "technical_specifications": {
@@ -8199,9 +9204,14 @@
         "source_file": "data/fairway-woods.json",
         "source_commit": "aa29809272b02ba7688153960347fd0e5d744a38",
         "source_license": "CC BY-SA 4.0",
-        "field_level_citations_in_snapshot": false
+        "field_level_citations_in_snapshot": false,
+        "configuration_evidence": [
+          "https://shop.clubping.jp/shop/g/g881978849620/?color=%EF%BC%93W%E3%80%80%E3%83%AD%E3%83%95%E3%83%88%EF%BC%91%EF%BC%95"
+        ]
       },
-      "demo_only": true
+      "demo_only": true,
+      "configuration_source": "https://www.clubping.jp/product/product2022_g430_f.html",
+      "verified_store_copy": true
     },
     {
       "candidate_id": "titleist-tsr2-fairway",
@@ -9026,14 +10036,16 @@
       "currency": "SEK",
       "stock_quantity": null,
       "stock_status": "instock",
-      "description_sv": "<p>TaylorMade Qi4D Rescue (2026) är en hybridklubba som alternativ mellan träklubba och järn.</p><h3>Produktinformation</h3><ul><li><strong>Loft:</strong> 19°, 22° och 25°</li><li><strong>Huvudvolym:</strong> 115 cm³</li><li><strong>Fattning:</strong> Höger, Vänster</li><li><strong>Justerbar loftinställning:</strong> Ja</li></ul>",
-      "short_description_sv": "Hybridklubba från TaylorMade med loft på 19°, 22° och 25°.",
+      "description_sv": "<p>TaylorMade Qi4D Rescue (2026) är en hybridklubba som alternativ mellan träklubba och järn.</p><h3>Produktinformation</h3><ul><li><strong>Loft:</strong> 17°, 19°, 22°, 25°</li><li><strong>Fattning:</strong> Höger, Vänster</li><li><strong>Justerbar loftinställning:</strong> Ja</li></ul>",
+      "short_description_sv": "TaylorMade Qi4D Rescue (2026) finns i loft på 17°, 19°, 22°, 25°. Välj fattning för att se de köpbara alternativen.",
       "attributes": [
         {
           "slug": "loft",
           "name": "Loft",
           "values": [
+            "17",
             "19",
+            "22",
             "25"
           ],
           "variation": true
@@ -9045,37 +10057,94 @@
             "Höger",
             "Vänster"
           ],
-          "variation": false
+          "variation": true
         }
       ],
       "variations": [
         {
-          "sku": "BP-TAYLORMADE-QI4D-RESCUE-HYB-LOFT-19",
-          "label": "19°",
+          "sku": "BP-TAYLORMADE-QI4D-RESCUE-HYB-LOFT-17",
+          "label": "17° / Höger",
           "attributes": {
-            "loft": "19"
+            "loft": "17",
+            "handedness": "Höger"
           },
           "regular_price": 2499,
-          "stock_quantity": 0
+          "stock_quantity": 14,
+          "club_number": "2"
+        },
+        {
+          "sku": "BP-TAYLORMADE-QI4D-RESCUE-HYB-LOFT-19",
+          "label": "19° / Höger",
+          "attributes": {
+            "loft": "19",
+            "handedness": "Höger"
+          },
+          "regular_price": 2499,
+          "stock_quantity": 0,
+          "club_number": "3"
+        },
+        {
+          "sku": "BP-TAYLORMADE-QI4D-RESCUE-HYB-LOFT-19-LH",
+          "label": "19° / Vänster",
+          "attributes": {
+            "loft": "19",
+            "handedness": "Vänster"
+          },
+          "regular_price": 2499,
+          "stock_quantity": 21,
+          "club_number": "3"
+        },
+        {
+          "sku": "BP-TAYLORMADE-QI4D-RESCUE-HYB-LOFT-22",
+          "label": "22° / Höger",
+          "attributes": {
+            "loft": "22",
+            "handedness": "Höger"
+          },
+          "regular_price": 2499,
+          "stock_quantity": 21,
+          "club_number": "4"
+        },
+        {
+          "sku": "BP-TAYLORMADE-QI4D-RESCUE-HYB-LOFT-22-LH",
+          "label": "22° / Vänster",
+          "attributes": {
+            "loft": "22",
+            "handedness": "Vänster"
+          },
+          "regular_price": 2499,
+          "stock_quantity": 20,
+          "club_number": "4"
         },
         {
           "sku": "BP-TAYLORMADE-QI4D-RESCUE-HYB-LOFT-25",
-          "label": "25°",
+          "label": "25° / Höger",
           "attributes": {
-            "loft": "25"
+            "loft": "25",
+            "handedness": "Höger"
           },
           "regular_price": 2499,
-          "stock_quantity": 12
+          "stock_quantity": 12,
+          "club_number": "5"
+        },
+        {
+          "sku": "BP-TAYLORMADE-QI4D-RESCUE-HYB-LOFT-25-LH",
+          "label": "25° / Vänster",
+          "attributes": {
+            "loft": "25",
+            "handedness": "Vänster"
+          },
+          "regular_price": 2499,
+          "stock_quantity": 19,
+          "club_number": "5"
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "no",
+        "_bagpicker_enabled": "yes",
         "_bagpicker_iron_type": null,
-        "_bagpicker_head_profile": [
-          "neutral"
-        ],
+        "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
-        "_bagpicker_source_url": "https://github.com/golferx/golf-equipment-database/blob/aa29809272b02ba7688153960347fd0e5d744a38/data/hybrids.json",
+        "_bagpicker_source_url": "https://www.taylormadegolf.com/Qi4D-Rescue/DW-TC449.html?lang=en_US",
         "_bagpicker_classification_source": "Golf Equipment Database, family: versatile (tm-qi4d-rescue)."
       },
       "technical_specifications": {
@@ -9120,7 +10189,9 @@
         "source_license": "CC BY-SA 4.0",
         "field_level_citations_in_snapshot": false
       },
-      "demo_only": true
+      "demo_only": true,
+      "configuration_source": "https://www.taylormadegolf.com/Qi4D-Rescue/DW-TC449.html?lang=en_US",
+      "verified_store_copy": true
     },
     {
       "candidate_id": "callaway-quantum-hybrid",
@@ -10363,14 +11434,17 @@
       "currency": "SEK",
       "stock_quantity": null,
       "stock_status": "instock",
-      "description_sv": "<p>TaylorMade Qi10 Rescue (2024) är en hybridklubba som alternativ mellan träklubba och järn.</p><h3>Produktinformation</h3><ul><li><strong>Loft:</strong> 19°, 22°, 25°, 28° och 31°</li><li><strong>Huvudvolym:</strong> 115 cm³</li><li><strong>Fattning:</strong> Höger, Vänster</li><li><strong>Justerbar loftinställning:</strong> Nej</li></ul>",
-      "short_description_sv": "Hybridklubba från TaylorMade med loft på 19°, 22°, 25°, 28° och 31°.",
+      "description_sv": "<p>TaylorMade Qi10 Rescue (2024) är en hybridklubba som alternativ mellan träklubba och järn.</p><h3>Produktinformation</h3><ul><li><strong>Loft:</strong> 19°, 22°, 25°, 28°, 31°</li><li><strong>Fattning:</strong> Höger, Vänster</li><li><strong>Justerbar loftinställning:</strong> Nej</li></ul>",
+      "short_description_sv": "TaylorMade Qi10 Rescue (2024) finns i loft på 19°, 22°, 25°, 28°, 31°. Välj fattning för att se de köpbara alternativen.",
       "attributes": [
         {
           "slug": "loft",
           "name": "Loft",
           "values": [
             "19",
+            "22",
+            "25",
+            "28",
             "31"
           ],
           "variation": true
@@ -10382,37 +11456,105 @@
             "Höger",
             "Vänster"
           ],
-          "variation": false
+          "variation": true
         }
       ],
       "variations": [
         {
           "sku": "BP-TAYLORMADE-QI10-RESCUE-HYB-LOFT-19",
-          "label": "19°",
+          "label": "19° / Höger",
           "attributes": {
-            "loft": "19"
+            "loft": "19",
+            "handedness": "Höger"
           },
           "regular_price": 1999,
-          "stock_quantity": 12
+          "stock_quantity": 12,
+          "club_number": "3"
+        },
+        {
+          "sku": "BP-TAYLORMADE-QI10-RESCUE-HYB-LOFT-19-LH",
+          "label": "19° / Vänster",
+          "attributes": {
+            "loft": "19",
+            "handedness": "Vänster"
+          },
+          "regular_price": 1999,
+          "stock_quantity": 8,
+          "club_number": "3"
+        },
+        {
+          "sku": "BP-TAYLORMADE-QI10-RESCUE-HYB-LOFT-22",
+          "label": "22° / Höger",
+          "attributes": {
+            "loft": "22",
+            "handedness": "Höger"
+          },
+          "regular_price": 1999,
+          "stock_quantity": 11,
+          "club_number": "4"
+        },
+        {
+          "sku": "BP-TAYLORMADE-QI10-RESCUE-HYB-LOFT-22-LH",
+          "label": "22° / Vänster",
+          "attributes": {
+            "loft": "22",
+            "handedness": "Vänster"
+          },
+          "regular_price": 1999,
+          "stock_quantity": 14,
+          "club_number": "4"
+        },
+        {
+          "sku": "BP-TAYLORMADE-QI10-RESCUE-HYB-LOFT-25",
+          "label": "25° / Höger",
+          "attributes": {
+            "loft": "25",
+            "handedness": "Höger"
+          },
+          "regular_price": 1999,
+          "stock_quantity": 12,
+          "club_number": "5"
+        },
+        {
+          "sku": "BP-TAYLORMADE-QI10-RESCUE-HYB-LOFT-25-LH",
+          "label": "25° / Vänster",
+          "attributes": {
+            "loft": "25",
+            "handedness": "Vänster"
+          },
+          "regular_price": 1999,
+          "stock_quantity": 16,
+          "club_number": "5"
+        },
+        {
+          "sku": "BP-TAYLORMADE-QI10-RESCUE-HYB-LOFT-28",
+          "label": "28° / Höger",
+          "attributes": {
+            "loft": "28",
+            "handedness": "Höger"
+          },
+          "regular_price": 1999,
+          "stock_quantity": 9,
+          "club_number": "6"
         },
         {
           "sku": "BP-TAYLORMADE-QI10-RESCUE-HYB-LOFT-31",
-          "label": "31°",
+          "label": "31° / Höger",
           "attributes": {
-            "loft": "31"
+            "loft": "31",
+            "handedness": "Höger"
           },
           "regular_price": 1999,
-          "stock_quantity": 11
+          "stock_quantity": 11,
+          "club_number": "7"
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "no",
+        "_bagpicker_enabled": "yes",
         "_bagpicker_iron_type": null,
-        "_bagpicker_head_profile": [
-          "neutral"
-        ],
+        "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
-        "_bagpicker_source_url": "https://github.com/golferx/golf-equipment-database/blob/aa29809272b02ba7688153960347fd0e5d744a38/data/hybrids.json",
+        "_bagpicker_source_url": "https://www.taylormadegolf.com/Qi10-Rescue/M1404107.html?lang=en_US",
         "_bagpicker_classification_source": "Golf Equipment Database, family: versatile (tm-qi10-rescue)."
       },
       "technical_specifications": {
@@ -10460,7 +11602,9 @@
         "source_license": "CC BY-SA 4.0",
         "field_level_citations_in_snapshot": false
       },
-      "demo_only": true
+      "demo_only": true,
+      "configuration_source": "https://www.taylormadegolf.com/Qi10-Rescue/M1404107.html?lang=en_US",
+      "verified_store_copy": true
     },
     {
       "candidate_id": "tm-qi10-max-rescue",
@@ -10478,14 +11622,17 @@
       "currency": "SEK",
       "stock_quantity": null,
       "stock_status": "instock",
-      "description_sv": "<p>TaylorMade Qi10 Max Rescue (2024) är en hybridklubba som alternativ mellan träklubba och järn.</p><h3>Produktinformation</h3><ul><li><strong>Loft:</strong> 20°, 23°, 27°, 31° och 35°</li><li><strong>Huvudvolym:</strong> 115 cm³</li><li><strong>Fattning:</strong> Höger, Vänster</li><li><strong>Justerbar loftinställning:</strong> Nej</li></ul>",
-      "short_description_sv": "Hybridklubba från TaylorMade med loft på 20°, 23°, 27°, 31° och 35°.",
+      "description_sv": "<p>TaylorMade Qi10 Max Rescue (2024) är en hybridklubba som alternativ mellan träklubba och järn.</p><h3>Produktinformation</h3><ul><li><strong>Loft:</strong> 20°, 23°, 27°, 31°, 35°</li><li><strong>Fattning:</strong> Höger, Vänster</li><li><strong>Justerbar loftinställning:</strong> Nej</li></ul>",
+      "short_description_sv": "TaylorMade Qi10 Max Rescue (2024) finns i loft på 20°, 23°, 27°, 31°, 35°. Välj fattning för att se de köpbara alternativen.",
       "attributes": [
         {
           "slug": "loft",
           "name": "Loft",
           "values": [
             "20",
+            "23",
+            "27",
+            "31",
             "35"
           ],
           "variation": true
@@ -10497,37 +11644,107 @@
             "Höger",
             "Vänster"
           ],
-          "variation": false
+          "variation": true
         }
       ],
       "variations": [
         {
           "sku": "BP-TAYLORMADE-QI10-MAX-RESCUE-HYB-LOFT-20",
-          "label": "20°",
+          "label": "20° / Höger",
           "attributes": {
-            "loft": "20"
+            "loft": "20",
+            "handedness": "Höger"
           },
           "regular_price": 1999,
-          "stock_quantity": 10
+          "stock_quantity": 10,
+          "club_number": "3"
+        },
+        {
+          "sku": "BP-TAYLORMADE-QI10-MAX-RESCUE-HYB-LOFT-20-LH",
+          "label": "20° / Vänster",
+          "attributes": {
+            "loft": "20",
+            "handedness": "Vänster"
+          },
+          "regular_price": 1999,
+          "stock_quantity": 20,
+          "club_number": "3"
+        },
+        {
+          "sku": "BP-TAYLORMADE-QI10-MAX-RESCUE-HYB-LOFT-23",
+          "label": "23° / Höger",
+          "attributes": {
+            "loft": "23",
+            "handedness": "Höger"
+          },
+          "regular_price": 1999,
+          "stock_quantity": 17,
+          "club_number": "4"
+        },
+        {
+          "sku": "BP-TAYLORMADE-QI10-MAX-RESCUE-HYB-LOFT-23-LH",
+          "label": "23° / Vänster",
+          "attributes": {
+            "loft": "23",
+            "handedness": "Vänster"
+          },
+          "regular_price": 1999,
+          "stock_quantity": 9,
+          "club_number": "4"
+        },
+        {
+          "sku": "BP-TAYLORMADE-QI10-MAX-RESCUE-HYB-LOFT-27",
+          "label": "27° / Höger",
+          "attributes": {
+            "loft": "27",
+            "handedness": "Höger"
+          },
+          "regular_price": 1999,
+          "stock_quantity": 7,
+          "club_number": "5"
+        },
+        {
+          "sku": "BP-TAYLORMADE-QI10-MAX-RESCUE-HYB-LOFT-27-LH",
+          "label": "27° / Vänster",
+          "attributes": {
+            "loft": "27",
+            "handedness": "Vänster"
+          },
+          "regular_price": 1999,
+          "stock_quantity": 7,
+          "club_number": "5"
+        },
+        {
+          "sku": "BP-TAYLORMADE-QI10-MAX-RESCUE-HYB-LOFT-31",
+          "label": "31° / Höger",
+          "attributes": {
+            "loft": "31",
+            "handedness": "Höger"
+          },
+          "regular_price": 1999,
+          "stock_quantity": 10,
+          "club_number": "6"
         },
         {
           "sku": "BP-TAYLORMADE-QI10-MAX-RESCUE-HYB-LOFT-35",
-          "label": "35°",
+          "label": "35° / Höger",
           "attributes": {
-            "loft": "35"
+            "loft": "35",
+            "handedness": "Höger"
           },
           "regular_price": 1999,
-          "stock_quantity": 15
+          "stock_quantity": 15,
+          "club_number": "7"
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "no",
+        "_bagpicker_enabled": "yes",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [
           "allround_forgiving"
         ],
         "_bagpicker_set_clubs": [],
-        "_bagpicker_source_url": "https://github.com/golferx/golf-equipment-database/blob/aa29809272b02ba7688153960347fd0e5d744a38/data/hybrids.json",
+        "_bagpicker_source_url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1653883834371/TaylorMade/plp/2021/custom/pdf/Custom_Shafts.pdf",
         "_bagpicker_classification_source": "Golf Equipment Database, family: max-forgiveness (tm-qi10-max-rescue)."
       },
       "technical_specifications": {
@@ -10575,7 +11792,9 @@
         "source_license": "CC BY-SA 4.0",
         "field_level_citations_in_snapshot": false
       },
-      "demo_only": true
+      "demo_only": true,
+      "configuration_source": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1653883834371/TaylorMade/plp/2021/custom/pdf/Custom_Shafts.pdf",
+      "verified_store_copy": true
     },
     {
       "candidate_id": "callaway-ai-smoke-hybrid",
@@ -12899,8 +14118,8 @@
       "currency": "SEK",
       "stock_quantity": null,
       "stock_status": "instock",
-      "description_sv": "<p>PING i230 (2023) är en järnset för slag mot green.</p><h3>Produktinformation</h3><ul><li><strong>Loft per klubba:</strong> 3: 19°, 4: 22,5°, 5: 26°, 6: 29,5°, 7: 33°, 8: 37°, 9: 41°, PW: 45°, UW: 50°</li><li><strong>Konstruktion:</strong> smidd konstruktion i kolstål</li></ul>",
-      "short_description_sv": "Järnset från PING med angivna loft från 19° till 50°.",
+      "description_sv": "<p>PING i230 (2023) är ett järnset för slag mot green.</p><h3>Produktinformation</h3><ul><li><strong>Loft per klubba:</strong> 4: 22,5°, 5: 26°, 6: 29,5°, 7: 33°, 8: 37°, 9: 41°, PW: 45°</li></ul>",
+      "short_description_sv": "PING i230 (2023) finns som 5–PW eller 4–PW i båda fattningarna.",
       "attributes": [
         {
           "slug": "club-number",
@@ -12918,15 +14137,16 @@
             "Höger",
             "Vänster"
           ],
-          "variation": false
+          "variation": true
         }
       ],
       "variations": [
         {
           "sku": "BP-PING-I230-IRN-SET-5-PW",
-          "label": "5–PW (6 klubbor)",
+          "label": "5-PW / Höger",
           "attributes": {
-            "club-number": "5-PW"
+            "club-number": "5-PW",
+            "handedness": "Höger"
           },
           "regular_price": 5999,
           "stock_quantity": 8,
@@ -12958,10 +14178,47 @@
           ]
         },
         {
-          "sku": "BP-PING-I230-IRN-SET-4-PW",
-          "label": "4–PW (7 klubbor)",
+          "sku": "BP-PING-I230-IRN-SET-5-PW-LH",
+          "label": "5-PW / Vänster",
           "attributes": {
-            "club-number": "4-PW"
+            "club-number": "5-PW",
+            "handedness": "Vänster"
+          },
+          "regular_price": 5999,
+          "stock_quantity": 18,
+          "bagpicker_set_clubs": [
+            {
+              "club": "5",
+              "loft": 26
+            },
+            {
+              "club": "6",
+              "loft": 29.5
+            },
+            {
+              "club": "7",
+              "loft": 33
+            },
+            {
+              "club": "8",
+              "loft": 37
+            },
+            {
+              "club": "9",
+              "loft": 41
+            },
+            {
+              "club": "PW",
+              "loft": 45
+            }
+          ]
+        },
+        {
+          "sku": "BP-PING-I230-IRN-SET-4-PW",
+          "label": "4-PW / Höger",
+          "attributes": {
+            "club-number": "4-PW",
+            "handedness": "Höger"
           },
           "regular_price": 6499,
           "stock_quantity": 11,
@@ -12995,10 +14252,50 @@
               "loft": 45
             }
           ]
+        },
+        {
+          "sku": "BP-PING-I230-IRN-SET-4-PW-LH",
+          "label": "4-PW / Vänster",
+          "attributes": {
+            "club-number": "4-PW",
+            "handedness": "Vänster"
+          },
+          "regular_price": 6499,
+          "stock_quantity": 17,
+          "bagpicker_set_clubs": [
+            {
+              "club": "4",
+              "loft": 22.5
+            },
+            {
+              "club": "5",
+              "loft": 26
+            },
+            {
+              "club": "6",
+              "loft": 29.5
+            },
+            {
+              "club": "7",
+              "loft": 33
+            },
+            {
+              "club": "8",
+              "loft": 37
+            },
+            {
+              "club": "9",
+              "loft": 41
+            },
+            {
+              "club": "PW",
+              "loft": 45
+            }
+          ]
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "no",
+        "_bagpicker_enabled": "yes",
         "_bagpicker_iron_type": "players",
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [
@@ -13027,7 +14324,7 @@
             "loft": 45
           }
         ],
-        "_bagpicker_source_url": "https://github.com/golferx/golf-equipment-database/blob/aa29809272b02ba7688153960347fd0e5d744a38/data/iron-sets.json",
+        "_bagpicker_source_url": "https://www.clubping.jp/product/product2022_i230.html",
         "_bagpicker_classification_source": "Golf Equipment Database, ironCategory: players-cb (ping-i230-2023)."
       },
       "technical_specifications": {
@@ -13151,9 +14448,15 @@
         "source_file": "data/iron-sets.json",
         "source_commit": "aa29809272b02ba7688153960347fd0e5d744a38",
         "source_license": "CC BY-SA 4.0",
-        "field_level_citations_in_snapshot": false
+        "field_level_citations_in_snapshot": false,
+        "configuration_evidence": [
+          "https://www.2ndswing.com/golf-clubs/iron-sets/ping-i230-iron-set?g2_subcategory=4-PW&new_used_filter=Used",
+          "https://thebagbuilder.com/uk/price-check/ping-i230-irons-mens-s-5-pw-steel-lh/"
+        ]
       },
-      "demo_only": true
+      "demo_only": true,
+      "configuration_source": "https://www.clubping.jp/product/product2022_i230.html",
+      "verified_store_copy": true
     },
     {
       "candidate_id": "ping-g440-irons-2024",
@@ -22423,14 +23726,20 @@
       "currency": "SEK",
       "stock_quantity": null,
       "stock_status": "instock",
-      "description_sv": "<p>Cleveland RTX 6 ZipCore (2023) är en wedge för inspel och närspel.</p><h3>Produktinformation</h3><ul><li><strong>Loftalternativ:</strong> 6° till 60°</li><li><strong>Utföranden:</strong> Flera kombinationer av bounce och sulslipning</li></ul>",
-      "short_description_sv": "Wedge från Cleveland med loftalternativ från 6° till 60°.",
+      "description_sv": "<p>Cleveland RTX 6 ZipCore (2023) är en wedge för inspel och närspel.</p><h3>Produktinformation</h3><ul><li><strong>Loftalternativ:</strong> 46°, 48°, 50°, 52°, 54°, 56°, 58°, 60°</li><li><strong>Utföranden:</strong> Tour Satin med MID-sula och 10° bounce.</li></ul>",
+      "short_description_sv": "Cleveland RTX 6 ZipCore (2023) finns i loft på 46°, 48°, 50°, 52°, 54°, 56°, 58°, 60°. Välj fattning för att se de köpbara alternativen. Utförandet är Tour Satin med MID-sula.",
       "attributes": [
         {
           "slug": "loft",
           "name": "Loft",
           "values": [
             "46",
+            "48",
+            "50",
+            "52",
+            "54",
+            "56",
+            "58",
             "60"
           ],
           "variation": true
@@ -22442,35 +23751,177 @@
             "Höger",
             "Vänster"
           ],
-          "variation": false
+          "variation": true
         }
       ],
       "variations": [
         {
           "sku": "BP-CLEVELAND-RTX-6-ZIPCORE-WED-LOFT-46",
-          "label": "46°",
+          "label": "46° / Höger",
           "attributes": {
-            "loft": "46"
+            "loft": "46",
+            "handedness": "Höger"
           },
           "regular_price": 999,
           "stock_quantity": 12
         },
         {
-          "sku": "BP-CLEVELAND-RTX-6-ZIPCORE-WED-LOFT-60",
-          "label": "60°",
+          "sku": "BP-CLEVELAND-RTX-6-ZIPCORE-WED-LOFT-46-LH",
+          "label": "46° / Vänster",
           "attributes": {
-            "loft": "60"
+            "loft": "46",
+            "handedness": "Vänster"
+          },
+          "regular_price": 999,
+          "stock_quantity": 10
+        },
+        {
+          "sku": "BP-CLEVELAND-RTX-6-ZIPCORE-WED-LOFT-48",
+          "label": "48° / Höger",
+          "attributes": {
+            "loft": "48",
+            "handedness": "Höger"
+          },
+          "regular_price": 999,
+          "stock_quantity": 21
+        },
+        {
+          "sku": "BP-CLEVELAND-RTX-6-ZIPCORE-WED-LOFT-48-LH",
+          "label": "48° / Vänster",
+          "attributes": {
+            "loft": "48",
+            "handedness": "Vänster"
+          },
+          "regular_price": 999,
+          "stock_quantity": 18
+        },
+        {
+          "sku": "BP-CLEVELAND-RTX-6-ZIPCORE-WED-LOFT-50",
+          "label": "50° / Höger",
+          "attributes": {
+            "loft": "50",
+            "handedness": "Höger"
+          },
+          "regular_price": 999,
+          "stock_quantity": 15
+        },
+        {
+          "sku": "BP-CLEVELAND-RTX-6-ZIPCORE-WED-LOFT-50-LH",
+          "label": "50° / Vänster",
+          "attributes": {
+            "loft": "50",
+            "handedness": "Vänster"
+          },
+          "regular_price": 999,
+          "stock_quantity": 13
+        },
+        {
+          "sku": "BP-CLEVELAND-RTX-6-ZIPCORE-WED-LOFT-52",
+          "label": "52° / Höger",
+          "attributes": {
+            "loft": "52",
+            "handedness": "Höger"
+          },
+          "regular_price": 999,
+          "stock_quantity": 12
+        },
+        {
+          "sku": "BP-CLEVELAND-RTX-6-ZIPCORE-WED-LOFT-52-LH",
+          "label": "52° / Vänster",
+          "attributes": {
+            "loft": "52",
+            "handedness": "Vänster"
+          },
+          "regular_price": 999,
+          "stock_quantity": 13
+        },
+        {
+          "sku": "BP-CLEVELAND-RTX-6-ZIPCORE-WED-LOFT-54",
+          "label": "54° / Höger",
+          "attributes": {
+            "loft": "54",
+            "handedness": "Höger"
+          },
+          "regular_price": 999,
+          "stock_quantity": 7
+        },
+        {
+          "sku": "BP-CLEVELAND-RTX-6-ZIPCORE-WED-LOFT-54-LH",
+          "label": "54° / Vänster",
+          "attributes": {
+            "loft": "54",
+            "handedness": "Vänster"
+          },
+          "regular_price": 999,
+          "stock_quantity": 8
+        },
+        {
+          "sku": "BP-CLEVELAND-RTX-6-ZIPCORE-WED-LOFT-56",
+          "label": "56° / Höger",
+          "attributes": {
+            "loft": "56",
+            "handedness": "Höger"
+          },
+          "regular_price": 999,
+          "stock_quantity": 17
+        },
+        {
+          "sku": "BP-CLEVELAND-RTX-6-ZIPCORE-WED-LOFT-56-LH",
+          "label": "56° / Vänster",
+          "attributes": {
+            "loft": "56",
+            "handedness": "Vänster"
+          },
+          "regular_price": 999,
+          "stock_quantity": 17
+        },
+        {
+          "sku": "BP-CLEVELAND-RTX-6-ZIPCORE-WED-LOFT-58",
+          "label": "58° / Höger",
+          "attributes": {
+            "loft": "58",
+            "handedness": "Höger"
+          },
+          "regular_price": 999,
+          "stock_quantity": 13
+        },
+        {
+          "sku": "BP-CLEVELAND-RTX-6-ZIPCORE-WED-LOFT-58-LH",
+          "label": "58° / Vänster",
+          "attributes": {
+            "loft": "58",
+            "handedness": "Vänster"
+          },
+          "regular_price": 999,
+          "stock_quantity": 17
+        },
+        {
+          "sku": "BP-CLEVELAND-RTX-6-ZIPCORE-WED-LOFT-60",
+          "label": "60° / Höger",
+          "attributes": {
+            "loft": "60",
+            "handedness": "Höger"
           },
           "regular_price": 999,
           "stock_quantity": 3
+        },
+        {
+          "sku": "BP-CLEVELAND-RTX-6-ZIPCORE-WED-LOFT-60-LH",
+          "label": "60° / Vänster",
+          "attributes": {
+            "loft": "60",
+            "handedness": "Vänster"
+          },
+          "regular_price": 999,
+          "stock_quantity": 10
         }
       ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "no",
+        "_bagpicker_enabled": "yes",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
-        "_bagpicker_source_url": "https://github.com/golferx/golf-equipment-database/blob/aa29809272b02ba7688153960347fd0e5d744a38/data/wedges.json",
+        "_bagpicker_source_url": "https://us.dunlopsports.com/cleveland-golf/clubs/wedges/rtx-6-zipcore/rtx-6-zipcore-tour-satin-wedge/30227314.html",
         "_bagpicker_classification_source": ""
       },
       "technical_specifications": {
@@ -22637,7 +24088,9 @@
         "source_license": "CC BY-SA 4.0",
         "field_level_citations_in_snapshot": false
       },
-      "demo_only": true
+      "demo_only": true,
+      "configuration_source": "https://us.dunlopsports.com/cleveland-golf/clubs/wedges/rtx-6-zipcore/rtx-6-zipcore-tour-satin-wedge/30227314.html",
+      "verified_store_copy": true
     },
     {
       "candidate_id": "cleveland-cbx-4-zipcore",
@@ -27847,7 +29300,7 @@
     },
     {
       "candidate_id": "taylormade-spider-tour-x-2024",
-      "type": "simple",
+      "type": "variable",
       "name": "TaylorMade Spider Tour X (2024) (2024)",
       "brand": "TaylorMade",
       "model": "Spider Tour X (2024)",
@@ -27861,8 +29314,8 @@
       "currency": "SEK",
       "stock_quantity": 15,
       "stock_status": "instock",
-      "description_sv": "<p>TaylorMade Spider Tour X (2024) är en putter för spel på greenen.</p><h3>Produktinformation</h3><ul><li><strong>Huvudform:</strong> mallet</li><li><strong>Konstruktion:</strong> multi-material</li><li><strong>Loft:</strong> 3°</li><li><strong>Lie-vinkel:</strong> 70°</li><li><strong>Längder:</strong> 33, 34, 35 tum tum</li><li><strong>Fattning:</strong> Höger, Vänster</li></ul>",
-      "short_description_sv": "Putter från TaylorMade med mallet-huvud.",
+      "description_sv": "<p>TaylorMade Spider Tour X (2024) är en putter för spel på greenen.</p><h3>Produktinformation</h3><ul><li><strong>Huvudform:</strong> mallet</li><li><strong>Konstruktion:</strong> multi-material</li><li><strong>Loft:</strong> 3°</li><li><strong>Lie-vinkel:</strong> 70°</li><li><strong>Längder:</strong> 34, 35 tum</li><li><strong>Fattning:</strong> Höger, Vänster</li><li><strong>Hals:</strong> Small Slant #3</li></ul>",
+      "short_description_sv": "TaylorMade Spider Tour X (2024) (2024) är en malletputter med Small Slant-hals i höger- och vänsterfattning.",
       "attributes": [
         {
           "slug": "loft",
@@ -27887,16 +29340,35 @@
             "Höger",
             "Vänster"
           ],
-          "variation": false
+          "variation": true
         }
       ],
-      "variations": [],
+      "variations": [
+        {
+          "sku": "BP-TAYLORMADE-SPIDER-TOUR-X-2024-PUT-HAND",
+          "label": "Höger",
+          "attributes": {
+            "handedness": "Höger"
+          },
+          "regular_price": 2499,
+          "stock_quantity": 15
+        },
+        {
+          "sku": "BP-TAYLORMADE-SPIDER-TOUR-X-2024-PUT-HAND-LH",
+          "label": "Vänster",
+          "attributes": {
+            "handedness": "Vänster"
+          },
+          "regular_price": 2499,
+          "stock_quantity": 10
+        }
+      ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "no",
+        "_bagpicker_enabled": "yes",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
-        "_bagpicker_source_url": "https://github.com/golferx/golf-equipment-database/blob/aa29809272b02ba7688153960347fd0e5d744a38/data/putters.json",
+        "_bagpicker_source_url": "https://www.taylormadegolf.com/Spider-Tour-X/M3607827.html?lang=en_US",
         "_bagpicker_classification_source": ""
       },
       "technical_specifications": {
@@ -27974,9 +29446,14 @@
         "source_file": "data/putters.json",
         "source_commit": "aa29809272b02ba7688153960347fd0e5d744a38",
         "source_license": "CC BY-SA 4.0",
-        "field_level_citations_in_snapshot": false
+        "field_level_citations_in_snapshot": false,
+        "configuration_evidence": [
+          "https://www.taylormadegolf.com/Spider-Tour-X/N7529327.html?lang=en_US"
+        ]
       },
-      "demo_only": true
+      "demo_only": true,
+      "configuration_source": "https://www.taylormadegolf.com/Spider-Tour-X/M3607827.html?lang=en_US",
+      "verified_store_copy": true
     },
     {
       "candidate_id": "taylormade-spider-tour-x-arm-lock-2024",
@@ -29011,7 +30488,7 @@
     },
     {
       "candidate_id": "taylormade-spider-tour-2024",
-      "type": "simple",
+      "type": "variable",
       "name": "TaylorMade Spider Tour (2024) (2024)",
       "brand": "TaylorMade",
       "model": "Spider Tour (2024)",
@@ -29025,8 +30502,8 @@
       "currency": "SEK",
       "stock_quantity": 6,
       "stock_status": "instock",
-      "description_sv": "<p>TaylorMade Spider Tour (2024) är en putter för spel på greenen.</p><h3>Produktinformation</h3><ul><li><strong>Huvudform:</strong> mallet</li><li><strong>Konstruktion:</strong> multi-material</li><li><strong>Loft:</strong> 3°</li><li><strong>Lie-vinkel:</strong> 70°</li><li><strong>Längder:</strong> 33, 34, 35 tum tum</li><li><strong>Fattning:</strong> Höger, Vänster</li></ul>",
-      "short_description_sv": "Putter från TaylorMade med mallet-huvud.",
+      "description_sv": "<p>TaylorMade Spider Tour (2024) är en putter för spel på greenen.</p><h3>Produktinformation</h3><ul><li><strong>Huvudform:</strong> mallet</li><li><strong>Konstruktion:</strong> multi-material</li><li><strong>Loft:</strong> 3°</li><li><strong>Lie-vinkel:</strong> 70°</li><li><strong>Längder:</strong> 34, 35 tum</li><li><strong>Fattning:</strong> Höger, Vänster</li><li><strong>Hals:</strong> Small Slant #3</li></ul>",
+      "short_description_sv": "TaylorMade Spider Tour (2024) (2024) är en malletputter med Small Slant-hals i höger- och vänsterfattning.",
       "attributes": [
         {
           "slug": "loft",
@@ -29051,16 +30528,35 @@
             "Höger",
             "Vänster"
           ],
-          "variation": false
+          "variation": true
         }
       ],
-      "variations": [],
+      "variations": [
+        {
+          "sku": "BP-TAYLORMADE-SPIDER-TOUR-2024-PUT-HAND",
+          "label": "Höger",
+          "attributes": {
+            "handedness": "Höger"
+          },
+          "regular_price": 2499,
+          "stock_quantity": 6
+        },
+        {
+          "sku": "BP-TAYLORMADE-SPIDER-TOUR-2024-PUT-HAND-LH",
+          "label": "Vänster",
+          "attributes": {
+            "handedness": "Vänster"
+          },
+          "regular_price": 2499,
+          "stock_quantity": 9
+        }
+      ],
       "bagpicker_metadata": {
-        "_bagpicker_enabled": "no",
+        "_bagpicker_enabled": "yes",
         "_bagpicker_iron_type": null,
         "_bagpicker_head_profile": [],
         "_bagpicker_set_clubs": [],
-        "_bagpicker_source_url": "https://github.com/golferx/golf-equipment-database/blob/aa29809272b02ba7688153960347fd0e5d744a38/data/putters.json",
+        "_bagpicker_source_url": "https://www.taylormadegolf.com/Spider-Tour/N7531727.html",
         "_bagpicker_classification_source": ""
       },
       "technical_specifications": {
@@ -29138,7 +30634,9 @@
         "source_license": "CC BY-SA 4.0",
         "field_level_citations_in_snapshot": false
       },
-      "demo_only": true
+      "demo_only": true,
+      "configuration_source": "https://www.taylormadegolf.com/Spider-Tour/N7531727.html",
+      "verified_store_copy": true
     },
     {
       "candidate_id": "taylormade-tp-reserve-b11-2023",
