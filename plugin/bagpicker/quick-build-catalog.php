@@ -22,7 +22,7 @@ function bagpicker_quick_build_attribute($parent, $unit, $taxonomy) {
 
 function bagpicker_quick_build_wedge_role($unit, $source_url, $loft) {
 	$role = $unit->get_meta('_bagpicker_wedge_role');
-	if (in_array($role, array('sand', 'other'), true)) {
+	if (in_array($role, array('sand', 'other', 'chipper'), true)) {
 		return $role;
 	}
 	// Compatibility with the audited catalog. Use the already stored specification URL
@@ -33,7 +33,7 @@ function bagpicker_quick_build_wedge_role($unit, $source_url, $loft) {
 	return null;
 }
 
-function bagpicker_quick_build_candidate($parent, $unit, $category, $input) {
+function bagpicker_quick_build_candidate($parent, $unit, $category, $input, $check_reservations = true) {
 	if ($unit->get_status() !== 'publish') {
 		return 'unpublished';
 	}
@@ -59,7 +59,10 @@ function bagpicker_quick_build_candidate($parent, $unit, $category, $input) {
 	if ($unit->is_on_backorder(1) || $unit->get_stock_status() === 'onbackorder') {
 		return 'backorder';
 	}
-	$available = $unit->managing_stock() ? (float) $unit->get_stock_quantity() - wc_get_held_stock_quantity($unit) : null;
+	$available = $unit->managing_stock() ? (float) $unit->get_stock_quantity() : null;
+	if ($available !== null && $check_reservations) {
+		$available -= wc_get_held_stock_quantity($unit);
+	}
 	if (!$unit->is_in_stock() || !$unit->has_enough_stock(1) || ($available !== null && $available < 1)) {
 		return 'out_of_stock';
 	}
@@ -71,8 +74,9 @@ function bagpicker_quick_build_candidate($parent, $unit, $category, $input) {
 		return 'unknown_price';
 	}
 	$data = bagpicker_get_product_data($unit, $parent);
+	$origin = $unit->get_meta('_bagpicker_configuration_origin') ?: $parent->get_meta('_bagpicker_configuration_origin');
 	$source = is_string($data['source_url']) ? wp_parse_url($data['source_url']) : false;
-	if (empty($source['host']) || !in_array($source['scheme'] ?? '', array('https', 'http'), true)) {
+	if ($origin !== 'generated_demo' && (empty($source['host']) || !in_array($source['scheme'] ?? '', array('https', 'http'), true))) {
 		return 'missing_source';
 	}
 	$loft = $data['loft'];
@@ -105,9 +109,25 @@ function bagpicker_quick_build_candidate($parent, $unit, $category, $input) {
 		'loft' => $loft,
 		'set_clubs' => $set,
 		'wedge_role' => $category === 'wedgar' ? bagpicker_quick_build_wedge_role($unit, $data['source_url'], $loft) : null,
+		'equipment_role' => $parent->get_meta('_bagpicker_equipment_role'),
+		'configuration_origin' => $origin ?: 'existing_native',
 		'bag_type' => $category === 'golfbagar' ? bagpicker_quick_build_attribute($parent, $unit, 'pa_bag-type') : null,
-		'source_url' => $data['source_url'],
+		'source_url' => $origin === 'generated_demo' ? '' : $data['source_url'],
 	);
+}
+
+/** Use WooCommerce's per-product check whenever there may be an active hold. */
+function bagpicker_quick_build_has_stock_holds() {
+	global $wpdb;
+	if (has_filter('woocommerce_query_for_reserved_stock') || empty($wpdb->wc_reserved_stock)) {
+		return true;
+	}
+	$found = $wpdb->get_var($wpdb->prepare(
+		"SELECT 1 FROM %i WHERE expires > %s LIMIT 1",
+		$wpdb->wc_reserved_stock,
+		gmdate('Y-m-d H:i:s')
+	));
+	return $found !== null || $wpdb->last_error !== '';
 }
 
 function bagpicker_quick_build_catalog($input) {
@@ -115,37 +135,65 @@ function bagpicker_quick_build_catalog($input) {
 	$catalog = array_fill_keys(array_keys($categories), array());
 	$excluded = array();
 	$eligible = array();
-	$products = wc_get_products(array(
+	$origins = array();
+	$check_reservations = bagpicker_quick_build_has_stock_holds();
+	$product_ids = wc_get_products(array(
 		'status' => 'publish',
 		'category' => array_keys($categories),
 		'type' => array('simple', 'variable'),
+		'return' => 'ids',
 		'limit' => -1,
 		'orderby' => 'ID',
 		'order' => 'ASC',
 	));
-	foreach ($products as $parent) {
-		$slugs = wp_get_post_terms($parent->get_id(), 'product_cat', array('fields' => 'slugs'));
-		$types = is_wp_error($slugs) ? array() : array_intersect($slugs, array_keys($categories));
-		if (count($types) !== 1) {
-			$excluded['ambiguous_category'][] = $parent->get_id();
-			continue;
-		}
-		$category = reset($types);
-		$units = $parent->is_type('variable') ? array_map('wc_get_product', $parent->get_children()) : array($parent);
-		foreach (array_filter($units) as $unit) {
-			$candidate = bagpicker_quick_build_candidate($parent, $unit, $category, $input);
-			if (is_string($candidate)) {
-				$excluded[$candidate][] = $unit->get_id();
+	foreach (array_chunk($product_ids, 40) as $batch) {
+		_prime_post_caches($batch, true, true);
+		foreach ($batch as $id) {
+			$parent = wc_get_product($id);
+			$terms = get_the_terms($id, 'product_cat');
+			$types = is_array($terms) ? array_intersect(array_column($terms, 'slug'), array_keys($categories)) : array();
+			if (!$parent || count($types) !== 1) {
+				$excluded['ambiguous_category'][] = $id;
 				continue;
 			}
-			$eligible[$category][] = $unit->get_id();
-			$catalog[$category][] = $candidate;
+			$category = reset($types);
+			$children = $parent->is_type('variable') ? $parent->get_children() : array();
+			if ($children) {
+				_prime_post_caches($children, false, true);
+			}
+			$units = $parent->is_type('variable') ? $children : array($id);
+			$hand_varies = ($parent->get_attributes()['pa_handedness'] ?? null)?->get_variation();
+			foreach ($units as $unit_id) {
+				if ($hand_varies && $category !== 'golfbagar') {
+					$slug = get_post_meta($unit_id, 'attribute_pa_handedness', true);
+					$hand = array('hoger' => 'right', 'vanster' => 'left')[$slug] ?? $slug;
+					if (in_array($hand, array('right', 'left'), true) && $hand !== $input['handedness']) {
+						$excluded['other_handedness'][] = $unit_id;
+						continue;
+					}
+				}
+				$unit = $unit_id === $id ? $parent : wc_get_product($unit_id);
+				if (!$unit) {
+					continue;
+				}
+				$candidate = bagpicker_quick_build_candidate($parent, $unit, $category, $input, $check_reservations);
+				if (is_string($candidate)) {
+					$excluded[$candidate][] = $unit_id;
+					continue;
+				}
+				$eligible[$category][] = $unit_id;
+				$catalog[$category][] = $candidate;
+				$origin = $candidate['configuration_origin'];
+				$origins[$origin] = ($origins[$origin] ?? 0) + 1;
+			}
 		}
+		// Recommendation data is already extracted. Release request-local WordPress objects.
+		wp_cache_flush_runtime();
 	}
 	foreach ($catalog as &$candidates) {
 		usort($candidates, static fn($a, $b) => array($a['price_ore'], $a['product_id'], $a['variation_id'])
 			<=> array($b['price_ore'], $b['product_id'], $b['variation_id']));
 	}
 	unset($candidates);
-	return array($catalog, array('eligible' => $eligible, 'excluded' => $excluded));
+	return array($catalog, array('eligible' => $eligible, 'excluded' => $excluded, 'configuration_origins' => $origins));
 }

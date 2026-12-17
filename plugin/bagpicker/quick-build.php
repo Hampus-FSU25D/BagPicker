@@ -8,7 +8,7 @@ require_once __DIR__ . '/quick-build-catalog.php';
 require_once __DIR__ . '/recommendation-log.php';
 require_once __DIR__ . '/quick-build-cart.php';
 
-const BAGPICKER_QUICK_BUILD_RULES = '1.4.0';
+const BAGPICKER_QUICK_BUILD_RULES = '1.5.0';
 
 function bagpicker_quick_build_strategies() {
 	return array('value' => 'Prisvärd', 'balanced' => 'Balanserad', 'complete' => 'Komplett');
@@ -121,8 +121,7 @@ function bagpicker_quick_build_iron_priorities($input, $preferred) {
 	};
 }
 
-/** Lower price dominates only if the searchable specifications and stock constraints are equivalent. */
-function bagpicker_quick_build_distinct_candidates($catalog) {
+function bagpicker_quick_build_shared_stock_pools($catalog) {
 	$pools = array();
 	foreach ($catalog as $candidates) {
 		foreach ($candidates as $item) {
@@ -131,6 +130,11 @@ function bagpicker_quick_build_distinct_candidates($catalog) {
 			}
 		}
 	}
+	return array_filter($pools, static fn($count) => $count > 1);
+}
+
+/** Lower price dominates only if the searchable specifications and stock constraints are equivalent. */
+function bagpicker_quick_build_distinct_candidates($catalog, $shared_pools, $long_only = false) {
 	foreach ($catalog as $category => &$candidates) {
 		if (!in_array($category, array('drivers', 'fairwaywoods', 'hybrider', 'jarnset', 'wedgar'), true)) {
 			continue;
@@ -140,12 +144,19 @@ function bagpicker_quick_build_distinct_candidates($catalog) {
 		foreach ($candidates as $item) {
 			$pool = $item['stock_pool'];
 			$key = serialize(array($category === 'drivers' ? null : $item['loft'], $item['iron_type'],
-				$item['head_profiles'], $item['set_clubs'], $item['club_count'], $item['wedge_role']));
-			if ($pool !== null && $pools[$pool] > 1) {
+				$long_only ? array() : $item['head_profiles'], $item['set_clubs'], $item['club_count'], $item['wedge_role'], $item['equipment_role'] ?? ''));
+			if ($pool !== null && isset($shared_pools[$pool])) {
 				$distinct[] = $item;
 			} elseif (!isset($seen[$key])) {
+				$seen[$key] = count($distinct);
 				$distinct[] = $item;
-				$seen[$key] = true;
+			} elseif ($long_only) {
+				$index = $seen[$key];
+				$previous = $distinct[$index];
+				if ($item['price_ore'] === $previous['price_ore']
+					&& ($item['variation_id'] ?? $item['product_id']) < ($previous['variation_id'] ?? $previous['product_id'])) {
+					$distinct[$index] = $item;
+				}
 			}
 		}
 		$candidates = $distinct;
@@ -155,11 +166,16 @@ function bagpicker_quick_build_distinct_candidates($catalog) {
 }
 
 function bagpicker_quick_build_search($input, $catalog, $audit = array()) {
-	$search_catalog = bagpicker_quick_build_distinct_candidates($catalog);
+	$shared_pools = bagpicker_quick_build_shared_stock_pools($catalog);
+	$search_catalog = bagpicker_quick_build_distinct_candidates($catalog, $shared_pools);
 	[$preferred, $base_weights] = bagpicker_quick_build_rules($input['group']);
 	$preferred = bagpicker_quick_build_iron_priorities($input, $preferred);
-	$long_clubs = array_merge($search_catalog['fairwaywoods'], $search_catalog['hybrider']);
-	$tee_clubs = array_merge($search_catalog['drivers'], $long_clubs);
+	$woods_and_hybrids = array_merge($search_catalog['fairwaywoods'], $search_catalog['hybrider']);
+	$long_catalog = bagpicker_quick_build_distinct_candidates(array_intersect_key($search_catalog,
+		array('fairwaywoods' => true, 'hybrider' => true)), $shared_pools, true);
+	$long_clubs = array_values(array_filter(array_merge($long_catalog['fairwaywoods'], $long_catalog['hybrider']),
+		static fn($item) => ($item['equipment_role'] ?? '') !== 'mini_driver'));
+	$tee_clubs = array_merge($search_catalog['drivers'], $woods_and_hybrids);
 	$irons = array_values(array_filter($search_catalog['jarnset'], static fn($item) => $item['club_count'] <= 10));
 	$sand = array_values(array_filter($search_catalog['wedgar'], static fn($item) => $item['wedge_role'] === 'sand'));
 	// Putter and bag prices are not measures of suitability. Only bag type is a stated preference.
@@ -182,8 +198,8 @@ function bagpicker_quick_build_search($input, $catalog, $audit = array()) {
 	foreach (array(
 		'tee' => array($tee_clubs, 'Det saknas en lämplig tee-klubba i vald fattning.'),
 		'long' => array($long_clubs, 'Det saknas en separat fairwaywood eller hybrid i vald fattning.'),
-		'irons' => array($irons, 'Det saknas ett järnset med verifierat innehåll som ryms inom 14 klubbor.'),
-		'wedges' => array($sand, 'Det saknas en dokumenterad sandwedge i vald fattning.'),
+		'irons' => array($irons, 'Det saknas ett järnset med känt innehåll som ryms inom 14 klubbor.'),
+		'wedges' => array($sand, 'Det saknas en köpbar sandwedge i vald fattning.'),
 		'putter' => array($putter, 'Det saknas en köpbar putter i vald fattning.'),
 		'bag' => array($bags, 'Det saknas en köpbar fysisk golfbag.'),
 	) as $role => [$available, $message]) {
@@ -211,9 +227,19 @@ function bagpicker_quick_build_search($input, $catalog, $audit = array()) {
 		}
 		if ($minimum !== null && $minimum <= $input['budget_ore']) {
 			$driver_feasible = $driver_minimum !== null && $driver_minimum <= $input['budget_ore'];
+			$wedges_by_pw = array();
 			foreach ($irons as $iron) {
 				$profile_match = (int) in_array($iron['iron_type'], $preferred, true);
-				$wedge_options = bagpicker_quick_build_wedge_options($iron, $sand, $search_catalog['wedgar']);
+				$pw = array_column($iron['set_clubs'], 'loft', 'club')['PW'] ?? null;
+				$wedge_options = $wedges_by_pw[(string) $pw] ??= bagpicker_quick_build_wedge_options($iron, $sand, $search_catalog['wedgar']);
+				$wedge_minimums = array();
+				if (!$shared_pools) {
+					foreach ($wedge_options as [$short_set]) {
+						$count = count($short_set);
+						$cost = array_sum(array_column($short_set, 'price_ore'));
+						$wedge_minimums[$count] = min($wedge_minimums[$count] ?? $cost, $cost);
+					}
+				}
 				$driver_long_options = null;
 				foreach ($tee_clubs as $tee) {
 					// Value and Balanced keep the usual driver preference. Complete can use a documented substitute to fit more clubs.
@@ -225,25 +251,43 @@ function bagpicker_quick_build_search($input, $catalog, $audit = array()) {
 					$core_cost = $tee['price_ore'] + $iron['price_ore'] + $putter['price_ore'];
 					foreach ($long_options as $long_set) {
 						$long_cost = $core_cost + array_sum(array_column($long_set, 'price_ore'));
+						$base_club_count = 2 + $iron['club_count'] + count($long_set);
+						if (!$shared_pools) {
+							// The shortest legal wedge chain of this size determines the price floor.
+							$needed = 14 - $base_club_count;
+							if (isset($wedge_minimums[$needed])) {
+								$floor = $long_cost + $wedge_minimums[$needed] + ($bags[0]['price_ore'] ?? 0);
+								$full_minimum[$profile_match] = min($full_minimum[$profile_match] ?? $floor, $floor);
+							}
+							$could_rank = false;
+							foreach ($prefixes as $prefix) {
+								$could_rank = $could_rank || bagpicker_quick_build_prefix_can_win(
+									array_merge(array(-$profile_match, -14), $prefix), $best['complete']['key'] ?? null
+								) || ($standard_tee && (bagpicker_quick_build_prefix_can_win($prefix, $best['balanced']['key'] ?? null)
+									|| (!isset($long_set['extra_long']) && bagpicker_quick_build_prefix_can_win($prefix, $best['value']['key'] ?? null))));
+							}
+							if (!$could_rank) {
+								continue;
+							}
+						}
 						foreach ($wedge_options as [$short_set, $wedge_loss]) {
-							$club_count = 2 + $iron['club_count'] + count($long_set) + count($short_set);
+							$club_count = $base_club_count + count($short_set);
 							$club_cost = $long_cost + array_sum(array_column($short_set, 'price_ore'));
 							if ($club_count > 14 || ($club_count < 14 && $club_cost + ($bags[0]['price_ore'] ?? 0) > $input['budget_ore'])) {
 								continue;
 							}
-							$clubs = array('tee' => $tee, 'irons' => $iron, 'putter' => $putter) + $long_set + $short_set;
 							foreach ($bags as $bag_index => $bag) {
-								$items = $bag ? $clubs + array('bag' => $bag) : $clubs;
 								$cost = $club_cost + ($bag['price_ore'] ?? 0);
-								$ids = bagpicker_quick_build_ids($items);
-								if (count(array_unique($ids)) !== count($items)) {
-									continue;
+								$items = null;
+								if ($shared_pools) {
+									$items = array('tee' => $tee, 'irons' => $iron, 'putter' => $putter) + $long_set + $short_set;
+									$items += $bag ? array('bag' => $bag) : array();
+									if (!bagpicker_quick_build_stock_fits($items)) {
+										$full_stock_limited = $full_stock_limited || $club_count === 14;
+										continue;
+									}
 								}
-								if (!bagpicker_quick_build_stock_fits($items)) {
-									$full_stock_limited = $full_stock_limited || $club_count === 14;
-									continue;
-								}
-								if ($club_count === 14) {
+								if ($shared_pools && $club_count === 14) {
 									$full_minimum[$profile_match] = min($full_minimum[$profile_match] ?? $cost, $cost);
 								}
 								if ($cost > $input['budget_ore']) {
@@ -251,12 +295,20 @@ function bagpicker_quick_build_search($input, $catalog, $audit = array()) {
 								}
 								$prefix = $prefixes[$bag_index];
 								$complete_prefix = array_merge(array(-$profile_match, -$club_count), $prefix);
-								$extra_long = isset($items['extra_long']);
+								$extra_long = isset($long_set['extra_long']);
 								$score_complete = bagpicker_quick_build_prefix_can_win($complete_prefix, $best['complete']['key'] ?? null);
 								$score_balanced = $standard_tee && bagpicker_quick_build_prefix_can_win($prefix, $best['balanced']['key'] ?? null);
-								$score_value = $standard_tee && !$extra_long && !isset($items['extra_wedge']) && !isset($items['high_wedge'])
+								$score_value = $standard_tee && !$extra_long && !isset($short_set['extra_wedge']) && !isset($short_set['high_wedge'])
 									&& bagpicker_quick_build_prefix_can_win($prefix, $best['value']['key'] ?? null);
 								if (!$score_complete && !$score_balanced && !$score_value) {
+									continue;
+								}
+								if ($items === null) {
+									$items = array('tee' => $tee, 'irons' => $iron, 'putter' => $putter) + $long_set + $short_set;
+									$items += $bag ? array('bag' => $bag) : array();
+								}
+								$ids = bagpicker_quick_build_ids($items);
+								if (count(array_unique($ids)) !== count($items)) {
 									continue;
 								}
 								$fit = bagpicker_quick_build_rank_spacing($items, $input);
@@ -323,7 +375,7 @@ function bagpicker_quick_build_search($input, $catalog, $audit = array()) {
 		if ($duplicate === null) {
 			$seen[$key] = $strategy;
 			$result = bagpicker_quick_build_result($items, $input, $strategy, $label, $weights, $reason, $driver_feasible);
-			$result['budget_explanation'] = bagpicker_quick_build_budget_explanation($result, $input, $catalog, $audit);
+			$result['budget_explanation'] = bagpicker_quick_build_budget_explanation($result, $input, $catalog, $audit, $long_clubs);
 			$recommendations[] = $result;
 		}
 	}
@@ -395,7 +447,7 @@ function bagpicker_quick_build_wedge_options($iron, $sand_options, $wedges) {
 		if (is_finite($baseline_loss) && $baseline_loss > 0) {
 			foreach ($wedges as $wedge) {
 				$loft = $wedge['loft'];
-				if ($loft === null || $loft - $pw < 4 || $sw - $loft < 4) {
+				if ($wedge['wedge_role'] === 'chipper' || $loft === null || $loft - $pw < 4 || $sw - $loft < 4) {
 					continue;
 				}
 				$split_loss = $loss($loft - $pw) + $loss($sw - $loft);
@@ -408,7 +460,7 @@ function bagpicker_quick_build_wedge_options($iron, $sand_options, $wedges) {
 			$options[] = array($chain, $wedge_loss);
 			if ($wedge_loss === 0.0) {
 				foreach ($wedges as $wedge) {
-					if ($wedge['loft'] !== null && $wedge['wedge_role'] !== 'sand' && $loss($wedge['loft'] - $sw) === 0.0) {
+					if ($wedge['loft'] !== null && !in_array($wedge['wedge_role'], array('sand', 'chipper'), true) && $loss($wedge['loft'] - $sw) === 0.0) {
 						$options[] = array($chain + array('high_wedge' => $wedge), $wedge_loss);
 					}
 				}
@@ -418,7 +470,7 @@ function bagpicker_quick_build_wedge_options($iron, $sand_options, $wedges) {
 	return $options;
 }
 
-function bagpicker_quick_build_budget_explanation($result, $input, $catalog, $audit) {
+function bagpicker_quick_build_budget_explanation($result, $input, $catalog, $audit, $long_clubs) {
 	if (100 * $result['total_ore'] >= 80 * $input['budget_ore']) {
 		return array();
 	}
@@ -434,7 +486,7 @@ function bagpicker_quick_build_budget_explanation($result, $input, $catalog, $au
 	}
 	$items = array_column($result['items'], null, 'role');
 	if (!isset($items['extra_long']) && !array_filter(
-		bagpicker_quick_build_long_options($items['tee'], $items['irons'], array_merge($catalog['fairwaywoods'], $catalog['hybrider'])),
+		bagpicker_quick_build_long_options($items['tee'], $items['irons'], $long_clubs),
 		static fn($option) => isset($option['extra_long'])
 	)) {
 		$messages['no_compatible_long'] = 'Med den här drivern eller utslagsklubban och järnsetet finns ingen köpbar extra lång klubba som ger tydligare loftsteg.';
@@ -569,7 +621,7 @@ function bagpicker_quick_build_result($items, $input, $strategy, $label, $weight
 		$reasons[] = 'Hybriden ger ett alternativ till ett långt järn vid längre slag.';
 	}
 	if (isset($items['extra_long'])) {
-		$reasons[] = 'Två långa klubbor med olika dokumenterade loft ger fler klubbval före järnsetet.';
+		$reasons[] = 'Två långa klubbor med olika loft ger fler klubbval före järnsetet.';
 	}
 	if (isset($items['extra_wedge'])) {
 		$reasons[] = 'En extra wedge delar loftsteget mellan pitching wedge och sandwedge.';
@@ -577,11 +629,10 @@ function bagpicker_quick_build_result($items, $input, $strategy, $label, $weight
 	if (isset($items['high_wedge'])) {
 		$reasons[] = 'En wedge med högre loft ger ytterligare ett val nära green och fortsätter loftkedjan efter sandwedgen.';
 	}
-	$reasons[] = 'Sandwedgens roll stöds av den angivna specifikationskällan.';
 	if ($items['tee']['category'] !== 'drivers') {
 		$reasons[] = $driver_feasible
 			? 'En annan utslagsklubba gör plats för fler användbara klubbval inom budgeten.'
-			: 'En lång klubba med dokumenterat loft fyller tee-rollen eftersom en komplett uppsättning med driver inte ryms i budgeten eller saknas i sortimentet.';
+			: 'En lång klubba fyller tee-rollen eftersom en komplett uppsättning med driver inte ryms i budgeten eller saknas i sortimentet.';
 	}
 	if (isset($items['bag'])) {
 		$reasons[] = 'Golfbagens faktiska pris är avdraget före fördelningen av klubbbudgeten.';

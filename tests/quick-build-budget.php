@@ -117,6 +117,15 @@ $expanded['drivers'][] = club(161, 'drivers', 3500, 9, array('head_profiles' => 
 $expanded_results = bagpicker_quick_build_search($automatic, $expanded);
 check(array_column($expanded_results['recommendations'][0]['items'], 'product_id', 'role')['tee'] === 161,
 	'A suitable candidate late in a larger catalog must remain eligible for selection.');
+$specialists = $catalog;
+array_unshift($specialists['fairwaywoods'], club(162, 'fairwaywoods', 900, 13, array('equipment_role' => 'mini_driver')));
+array_unshift($specialists['wedgar'], club(163, 'wedgar', 500, 50, array('wedge_role' => 'chipper')));
+foreach (bagpicker_quick_build_search($profile, $specialists)['recommendations'] as $recommendation) {
+	foreach ($recommendation['items'] as $item) {
+		check($item['product_id'] !== 162 || $item['role'] === 'tee', 'A mini-driver may only fill the tee role.');
+		check($item['product_id'] !== 163, 'A chipper may not fill a conventional wedge role.');
+	}
+}
 check(!array_intersect(array(11, 51, 43), bagpicker_quick_build_ids($base['items'])), 'Equivalent expensive items and duplicate lofts must not be added.');
 check(count($high['recommendations']) === 3, 'Distinct documented strategies should be offered.');
 check($high === bagpicker_quick_build_search($profile, $catalog), 'Identical input must produce identical output.');

@@ -52,12 +52,13 @@ function bagpicker_quick_build_validate_cart($recommendation, $profile, $cart) {
 		if (is_string($current)) {
 			return array('status' => 'unavailable', 'reason' => $current) + $context;
 		}
-		foreach (array('handedness', 'attributes', 'loft', 'set_clubs', 'bag_type', 'club_count') as $field) {
+		foreach (array('handedness', 'attributes', 'loft', 'set_clubs', 'bag_type', 'club_count', 'equipment_role') as $field) {
 			if ($current[$field] !== $item[$field]) {
 				return array('status' => 'catalog_changed', 'reason' => $field) + $context;
 			}
 		}
-		if ($role === 'wedges' && $current['wedge_role'] !== 'sand') {
+		if (($role === 'wedges' && $current['wedge_role'] !== 'sand')
+			|| (in_array($role, array('extra_wedge', 'high_wedge'), true) && $current['wedge_role'] === 'chipper')) {
 			return array('status' => 'catalog_changed', 'reason' => 'wedge_role') + $context;
 		}
 		$qty = (int) $item['quantity'];
