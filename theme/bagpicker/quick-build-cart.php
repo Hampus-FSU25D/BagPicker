@@ -92,6 +92,7 @@ function bagpicker_submit_quick_build_cart($state, $session) {
 		$outcome['strategy'] = $strategy;
 		$outcome['label'] = $recommendation['label'] ?? '';
 		$outcome['original_total_ore'] = $recommendation['total_ore'] ?? null;
+		$lines = $outcome['lines'] ?? array();
 		unset($outcome['lines']);
 		$state['cart_feedback'] = $outcome;
 		set_transient($attempt, $outcome, 30 * MINUTE_IN_SECONDS);
@@ -101,6 +102,9 @@ function bagpicker_submit_quick_build_cart($state, $session) {
 		$log['result'] = array_diff_key($outcome, array('quote' => true, 'name' => true));
 		$log['price_confirmation_requested'] = $confirmation;
 		bagpicker_log_event('quick_build_cart', $log);
+		if ($outcome['status'] === 'added') {
+			do_action('bagpicker_quick_build_added', $id, $strategy, $lines);
+		}
 		return $state;
 	} finally {
 		delete_option($lock);

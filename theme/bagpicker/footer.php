@@ -37,6 +37,8 @@ $cart_url = bagpicker_store_page_url('cart');
 	</div>
 	<div class="site-footer__bottom">
 		<span>&copy; <?php echo esc_html(wp_date('Y')); ?> BagPicker</span>
+		<a href="<?php echo esc_url(bagpicker_cookie_page_url()); ?>" data-cookie-settings>Cookieinställningar</a>
+		<a href="<?php echo esc_url(bagpicker_cookie_page_url()); ?>">Cookies och integritet</a>
 		<a href="#top" class="back-to-top">Till sidans början</a>
 	</div>
 </footer>

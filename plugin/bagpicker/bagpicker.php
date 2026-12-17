@@ -14,6 +14,7 @@ if (!defined('ABSPATH')) {
 
 define('BAGPICKER_PLUGIN_FILE', __FILE__);
 require_once __DIR__ . '/demo-orders.php';
+require_once __DIR__ . '/analytics.php';
 require_once __DIR__ . '/quick-build.php';
 if (is_admin()) {
 	require_once __DIR__ . '/batch-admin.php';

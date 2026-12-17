@@ -185,6 +185,9 @@ function bagpicker_submit_quick_build($state, $session) {
 			), 30 * MINUTE_IN_SECONDS);
 		}
 		set_transient($response_key, array_intersect_key($state, array_flip(array('values', 'beginner', 'include_bag', 'result', 'notice', 'result_id', 'result_form'))), 31 * MINUTE_IN_SECONDS);
+		if (!empty($state['result_id'])) {
+			do_action('bagpicker_quick_build_generated', $state['result_id']);
+		}
 		return $state;
 	} finally {
 		delete_option($lock);

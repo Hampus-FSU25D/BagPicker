@@ -16,7 +16,7 @@ $physical = array_map('bagpicker_quick_build_physical_clubs', $recommendations);
 $base_keys = array_column($physical[0], 'key');
 $purchase_disabled = empty($state['result_id']) || !empty($state['outdated']);
 ?>
-<section class="quick-build__results" aria-labelledby="qb-result-title" data-result-form="<?php echo esc_attr(wp_json_encode($state['result_form'] ?? null)); ?>">
+<section class="quick-build__results" aria-labelledby="qb-result-title" data-result-id="<?php echo esc_attr($state['result_id'] ?? ''); ?>" data-result-form="<?php echo esc_attr(wp_json_encode($state['result_form'] ?? null)); ?>">
 	<h2 id="qb-result-title" tabindex="-1">Dina utrustningsförslag</h2>
 	<p class="quick-build__notice quick-build__stale" role="status" <?php if (empty($state['outdated'])) : ?>hidden<?php endif; ?>>Formuläret har ändrats. Visa nya utrustningsförslag eller återställ dina tidigare val innan du lägger till en uppsättning.</p>
 	<?php if ($feedback && $feedback['status'] !== 'outdated') : ?>

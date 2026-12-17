@@ -8,6 +8,7 @@ if (!defined('ABSPATH')) {
 require_once __DIR__ . '/catalog-filters.php';
 require_once __DIR__ . '/product-details.php';
 require_once __DIR__ . '/quick-build-page.php';
+require_once __DIR__ . '/cookies.php';
 
 function bagpicker_setup() {
 	add_theme_support('title-tag');

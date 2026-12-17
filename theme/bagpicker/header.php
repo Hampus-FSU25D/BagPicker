@@ -55,3 +55,4 @@ $cart_url = bagpicker_store_page_url('cart');
 		</div>
 	<?php endif; ?>
 </header>
+<?php bagpicker_render_cookie_banner(); ?>
