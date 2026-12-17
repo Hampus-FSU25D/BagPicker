@@ -2689,6 +2689,1842 @@
       "status": "representative",
       "match_level": "generic_category",
       "alt": "Golfbag med klubbor – illustrativ bild."
+    },
+    "BP500-DRIVERS-TAYLORMADE-STEALTH-2-2023-8DA8D5245E": {
+      "asset_id": "generic-driver",
+      "status": "placeholder",
+      "alt": "Drivers",
+      "match_level": "placeholder"
+    },
+    "BP500-DRIVERS-TAYLORMADE-STEALTH-2-PLUS-2023-580ACA6329": {
+      "asset_id": "generic-driver",
+      "status": "placeholder",
+      "alt": "Drivers",
+      "match_level": "placeholder"
+    },
+    "BP500-DRIVERS-TAYLORMADE-STEALTH-2-HD-2023-2E5231E580": {
+      "asset_id": "generic-driver",
+      "status": "placeholder",
+      "alt": "Drivers",
+      "match_level": "placeholder"
+    },
+    "BP500-DRIVERS-TAYLORMADE-STEALTH-2022-BBA6094A13": {
+      "asset_id": "generic-driver",
+      "status": "placeholder",
+      "alt": "Drivers",
+      "match_level": "placeholder"
+    },
+    "BP500-DRIVERS-TAYLORMADE-STEALTH-PLUS-2022-98B1790BA7": {
+      "asset_id": "generic-driver",
+      "status": "placeholder",
+      "alt": "Drivers",
+      "match_level": "placeholder"
+    },
+    "BP500-DRIVERS-TAYLORMADE-STEALTH-HD-2022-C25F204946": {
+      "asset_id": "generic-driver",
+      "status": "placeholder",
+      "alt": "Drivers",
+      "match_level": "placeholder"
+    },
+    "BP500-DRIVERS-TAYLORMADE-SIM2-2021-B3AB104EB8": {
+      "asset_id": "generic-driver",
+      "status": "placeholder",
+      "alt": "Drivers",
+      "match_level": "placeholder"
+    },
+    "BP500-DRIVERS-TAYLORMADE-SIM2-MAX-2021-5790FCFF48": {
+      "asset_id": "generic-driver",
+      "status": "placeholder",
+      "alt": "Drivers",
+      "match_level": "placeholder"
+    },
+    "BP500-DRIVERS-TAYLORMADE-SIM2-MAX-D-2021-D561B3E53F": {
+      "asset_id": "generic-driver",
+      "status": "placeholder",
+      "alt": "Drivers",
+      "match_level": "placeholder"
+    },
+    "BP500-DRIVERS-TAYLORMADE-SIM-2020-DB8DBDFD03": {
+      "asset_id": "generic-driver",
+      "status": "placeholder",
+      "alt": "Drivers",
+      "match_level": "placeholder"
+    },
+    "BP500-DRIVERS-TAYLORMADE-SIM-MAX-2020-7ED6F47535": {
+      "asset_id": "generic-driver",
+      "status": "placeholder",
+      "alt": "Drivers",
+      "match_level": "placeholder"
+    },
+    "BP500-DRIVERS-TAYLORMADE-SIM-MAX-D-2020-A988D990C7": {
+      "asset_id": "generic-driver",
+      "status": "placeholder",
+      "alt": "Drivers",
+      "match_level": "placeholder"
+    },
+    "BP500-DRIVERS-TAYLORMADE-M6-2019-551E003E9A": {
+      "asset_id": "generic-driver",
+      "status": "placeholder",
+      "alt": "Drivers",
+      "match_level": "placeholder"
+    },
+    "BP500-DRIVERS-TAYLORMADE-M5-2019-123E242A73": {
+      "asset_id": "generic-driver",
+      "status": "placeholder",
+      "alt": "Drivers",
+      "match_level": "placeholder"
+    },
+    "BP500-DRIVERS-TAYLORMADE-M4-2018-C24CB76E64": {
+      "asset_id": "generic-driver",
+      "status": "placeholder",
+      "alt": "Drivers",
+      "match_level": "placeholder"
+    },
+    "BP500-DRIVERS-TAYLORMADE-M3-2018-CC0FF04FAF": {
+      "asset_id": "generic-driver",
+      "status": "placeholder",
+      "alt": "Drivers",
+      "match_level": "placeholder"
+    },
+    "BP500-DRIVERS-CALLAWAY-PARADYM-2023-BC5ED81EF9": {
+      "asset_id": "generic-driver",
+      "status": "placeholder",
+      "alt": "Drivers",
+      "match_level": "placeholder"
+    },
+    "BP500-DRIVERS-CALLAWAY-PARADYM-X-2023-B62D952ACB": {
+      "asset_id": "generic-driver",
+      "status": "placeholder",
+      "alt": "Drivers",
+      "match_level": "placeholder"
+    },
+    "BP500-DRIVERS-CALLAWAY-PARADYM-TRIPLE-DIAMOND-2-68E048D1E7": {
+      "asset_id": "generic-driver",
+      "status": "placeholder",
+      "alt": "Drivers",
+      "match_level": "placeholder"
+    },
+    "BP500-DRIVERS-CALLAWAY-ROGUE-ST-MAX-2022-B69477EACB": {
+      "asset_id": "generic-driver",
+      "status": "placeholder",
+      "alt": "Drivers",
+      "match_level": "placeholder"
+    },
+    "BP500-DRIVERS-CALLAWAY-ROGUE-ST-MAX-D-2022-98DC5B5284": {
+      "asset_id": "generic-driver",
+      "status": "placeholder",
+      "alt": "Drivers",
+      "match_level": "placeholder"
+    },
+    "BP500-DRIVERS-CALLAWAY-ROGUE-ST-MAX-LS-2022-B0DCA010A2": {
+      "asset_id": "generic-driver",
+      "status": "placeholder",
+      "alt": "Drivers",
+      "match_level": "placeholder"
+    },
+    "BP500-DRIVERS-CALLAWAY-ROGUE-ST-TRIPLE-DIAMOND--34D9593D31": {
+      "asset_id": "generic-driver",
+      "status": "placeholder",
+      "alt": "Drivers",
+      "match_level": "placeholder"
+    },
+    "BP500-DRIVERS-CALLAWAY-EPIC-SPEED-2021-0476ACD6F3": {
+      "asset_id": "generic-driver",
+      "status": "placeholder",
+      "alt": "Drivers",
+      "match_level": "placeholder"
+    },
+    "BP500-DRIVERS-CALLAWAY-EPIC-MAX-2021-E8635D1866": {
+      "asset_id": "generic-driver",
+      "status": "placeholder",
+      "alt": "Drivers",
+      "match_level": "placeholder"
+    },
+    "BP500-DRIVERS-CALLAWAY-EPIC-MAX-LS-2021-4123EF8E55": {
+      "asset_id": "generic-driver",
+      "status": "placeholder",
+      "alt": "Drivers",
+      "match_level": "placeholder"
+    },
+    "BP500-DRIVERS-CALLAWAY-MAVRIK-2020-1346A44C29": {
+      "asset_id": "generic-driver",
+      "status": "placeholder",
+      "alt": "Drivers",
+      "match_level": "placeholder"
+    },
+    "BP500-DRIVERS-CALLAWAY-MAVRIK-MAX-2020-14A998019C": {
+      "asset_id": "generic-driver",
+      "status": "placeholder",
+      "alt": "Drivers",
+      "match_level": "placeholder"
+    },
+    "BP500-DRIVERS-CALLAWAY-MAVRIK-SUB-ZERO-2020-37CEC7038F": {
+      "asset_id": "generic-driver",
+      "status": "placeholder",
+      "alt": "Drivers",
+      "match_level": "placeholder"
+    },
+    "BP500-DRIVERS-CALLAWAY-EPIC-FLASH-2019-AD813DF3D7": {
+      "asset_id": "generic-driver",
+      "status": "placeholder",
+      "alt": "Drivers",
+      "match_level": "placeholder"
+    },
+    "BP500-DRIVERS-CALLAWAY-EPIC-FLASH-SUB-ZERO-2019-6390FDFA7E": {
+      "asset_id": "generic-driver",
+      "status": "placeholder",
+      "alt": "Drivers",
+      "match_level": "placeholder"
+    },
+    "BP500-DRIVERS-PING-G425-MAX-2021-6669ECEDDF": {
+      "asset_id": "generic-driver",
+      "status": "placeholder",
+      "alt": "Drivers",
+      "match_level": "placeholder"
+    },
+    "BP500-DRIVERS-PING-G425-LST-2021-5C7295FD6B": {
+      "asset_id": "generic-driver",
+      "status": "placeholder",
+      "alt": "Drivers",
+      "match_level": "placeholder"
+    },
+    "BP500-DRIVERS-PING-G425-SFT-2021-8A54EB35CF": {
+      "asset_id": "generic-driver",
+      "status": "placeholder",
+      "alt": "Drivers",
+      "match_level": "placeholder"
+    },
+    "BP500-DRIVERS-PING-G410-PLUS-2019-F8046E2447": {
+      "asset_id": "generic-driver",
+      "status": "placeholder",
+      "alt": "Drivers",
+      "match_level": "placeholder"
+    },
+    "BP500-DRIVERS-PING-G410-LST-2019-59A0DE75C5": {
+      "asset_id": "generic-driver",
+      "status": "placeholder",
+      "alt": "Drivers",
+      "match_level": "placeholder"
+    },
+    "BP500-DRIVERS-PING-G410-SFT-2019-152744C84E": {
+      "asset_id": "generic-driver",
+      "status": "placeholder",
+      "alt": "Drivers",
+      "match_level": "placeholder"
+    },
+    "BP500-DRIVERS-PING-G400-MAX-2018-16AB9ACCC5": {
+      "asset_id": "generic-driver",
+      "status": "placeholder",
+      "alt": "Drivers",
+      "match_level": "placeholder"
+    },
+    "BP500-DRIVERS-PING-G400-2017-BFAB497255": {
+      "asset_id": "generic-driver",
+      "status": "placeholder",
+      "alt": "Drivers",
+      "match_level": "placeholder"
+    },
+    "BP500-DRIVERS-PING-G400-LST-2017-1240943686": {
+      "asset_id": "generic-driver",
+      "status": "placeholder",
+      "alt": "Drivers",
+      "match_level": "placeholder"
+    },
+    "BP500-DRIVERS-TITLEIST-TSR1-2023-23BBD4B7C6": {
+      "asset_id": "generic-driver",
+      "status": "placeholder",
+      "alt": "Drivers",
+      "match_level": "placeholder"
+    },
+    "BP500-DRIVERS-TITLEIST-TSR4-2022-E9819B458E": {
+      "asset_id": "generic-driver",
+      "status": "placeholder",
+      "alt": "Drivers",
+      "match_level": "placeholder"
+    },
+    "BP500-DRIVERS-TITLEIST-TSI1-2021-0C5AEDC29A": {
+      "asset_id": "generic-driver",
+      "status": "placeholder",
+      "alt": "Drivers",
+      "match_level": "placeholder"
+    },
+    "BP500-DRIVERS-TITLEIST-TSI2-2020-D2F8C0BC53": {
+      "asset_id": "generic-driver",
+      "status": "placeholder",
+      "alt": "Drivers",
+      "match_level": "placeholder"
+    },
+    "BP500-DRIVERS-TITLEIST-TSI3-2020-FDABDB049E": {
+      "asset_id": "generic-driver",
+      "status": "placeholder",
+      "alt": "Drivers",
+      "match_level": "placeholder"
+    },
+    "BP500-DRIVERS-TITLEIST-TSI4-2021-E54DDC1959": {
+      "asset_id": "generic-driver",
+      "status": "placeholder",
+      "alt": "Drivers",
+      "match_level": "placeholder"
+    },
+    "BP500-DRIVERS-TITLEIST-TS2-2018-99FEDF51D8": {
+      "asset_id": "generic-driver",
+      "status": "placeholder",
+      "alt": "Drivers",
+      "match_level": "placeholder"
+    },
+    "BP500-DRIVERS-TITLEIST-TS3-2018-2D2F1943FC": {
+      "asset_id": "generic-driver",
+      "status": "placeholder",
+      "alt": "Drivers",
+      "match_level": "placeholder"
+    },
+    "BP500-DRIVERS-COBRA-AEROJET-2023-48FA10BDDF": {
+      "asset_id": "generic-driver",
+      "status": "placeholder",
+      "alt": "Drivers",
+      "match_level": "placeholder"
+    },
+    "BP500-DRIVERS-COBRA-AEROJET-MAX-2023-60027E522B": {
+      "asset_id": "generic-driver",
+      "status": "placeholder",
+      "alt": "Drivers",
+      "match_level": "placeholder"
+    },
+    "BP500-DRIVERS-COBRA-AEROJET-LS-2023-CF1A1C03FB": {
+      "asset_id": "generic-driver",
+      "status": "placeholder",
+      "alt": "Drivers",
+      "match_level": "placeholder"
+    },
+    "BP500-DRIVERS-COBRA-LTDX-2022-9E1E8A3FF4": {
+      "asset_id": "generic-driver",
+      "status": "placeholder",
+      "alt": "Drivers",
+      "match_level": "placeholder"
+    },
+    "BP500-DRIVERS-COBRA-LTDX-MAX-2022-F4D8AEA236": {
+      "asset_id": "generic-driver",
+      "status": "placeholder",
+      "alt": "Drivers",
+      "match_level": "placeholder"
+    },
+    "BP500-DRIVERS-COBRA-LTDX-LS-2022-D9E80BAED8": {
+      "asset_id": "generic-driver",
+      "status": "placeholder",
+      "alt": "Drivers",
+      "match_level": "placeholder"
+    },
+    "BP500-DRIVERS-COBRA-RADSPEED-2021-CFDE6F716A": {
+      "asset_id": "generic-driver",
+      "status": "placeholder",
+      "alt": "Drivers",
+      "match_level": "placeholder"
+    },
+    "BP500-DRIVERS-COBRA-RADSPEED-XB-2021-71B6131EE0": {
+      "asset_id": "generic-driver",
+      "status": "placeholder",
+      "alt": "Drivers",
+      "match_level": "placeholder"
+    },
+    "BP500-DRIVERS-MIZUNO-ST-Z-230-2023-8A88BBC005": {
+      "asset_id": "generic-driver",
+      "status": "placeholder",
+      "alt": "Drivers",
+      "match_level": "placeholder"
+    },
+    "BP500-DRIVERS-MIZUNO-ST-X-230-2023-F7E38DA937": {
+      "asset_id": "generic-driver",
+      "status": "placeholder",
+      "alt": "Drivers",
+      "match_level": "placeholder"
+    },
+    "BP500-DRIVERS-SRIXON-ZX5-2021-A3C40C2FA8": {
+      "asset_id": "generic-driver",
+      "status": "placeholder",
+      "alt": "Drivers",
+      "match_level": "placeholder"
+    },
+    "BP500-FAIRWAYWOODS-TAYLORMADE-STEALTH-2-FAIRWAY-EB131F245B": {
+      "asset_id": "commons-fairway-wood-ball",
+      "status": "placeholder",
+      "alt": "Fairwaywoods",
+      "match_level": "placeholder"
+    },
+    "BP500-FAIRWAYWOODS-TAYLORMADE-STEALTH-2-PLUS-FA-A84AFC566B": {
+      "asset_id": "commons-fairway-wood-ball",
+      "status": "placeholder",
+      "alt": "Fairwaywoods",
+      "match_level": "placeholder"
+    },
+    "BP500-FAIRWAYWOODS-TAYLORMADE-STEALTH-2-HD-FAIR-D8CE52A588": {
+      "asset_id": "commons-fairway-wood-ball",
+      "status": "placeholder",
+      "alt": "Fairwaywoods",
+      "match_level": "placeholder"
+    },
+    "BP500-FAIRWAYWOODS-TAYLORMADE-STEALTH-FAIRWAY-2-261975684C": {
+      "asset_id": "commons-fairway-wood-ball",
+      "status": "placeholder",
+      "alt": "Fairwaywoods",
+      "match_level": "placeholder"
+    },
+    "BP500-FAIRWAYWOODS-TAYLORMADE-STEALTH-PLUS-FAIR-BB97DB6A02": {
+      "asset_id": "commons-fairway-wood-ball",
+      "status": "placeholder",
+      "alt": "Fairwaywoods",
+      "match_level": "placeholder"
+    },
+    "BP500-FAIRWAYWOODS-TAYLORMADE-SIM2-TITANIUM-FAI-DC3BD87CF2": {
+      "asset_id": "commons-fairway-wood-ball",
+      "status": "placeholder",
+      "alt": "Fairwaywoods",
+      "match_level": "placeholder"
+    },
+    "BP500-FAIRWAYWOODS-TAYLORMADE-SIM2-MAX-FAIRWAY--B7D2C2897E": {
+      "asset_id": "commons-fairway-wood-ball",
+      "status": "placeholder",
+      "alt": "Fairwaywoods",
+      "match_level": "placeholder"
+    },
+    "BP500-FAIRWAYWOODS-TAYLORMADE-SIM2-MAX-D-FAIRWA-891B244756": {
+      "asset_id": "commons-fairway-wood-ball",
+      "status": "placeholder",
+      "alt": "Fairwaywoods",
+      "match_level": "placeholder"
+    },
+    "BP500-FAIRWAYWOODS-TAYLORMADE-SIM-TITANIUM-FAIR-5C35D912F9": {
+      "asset_id": "commons-fairway-wood-ball",
+      "status": "placeholder",
+      "alt": "Fairwaywoods",
+      "match_level": "placeholder"
+    },
+    "BP500-FAIRWAYWOODS-TAYLORMADE-SIM-MAX-FAIRWAY-2-2A6450B5B0": {
+      "asset_id": "commons-fairway-wood-ball",
+      "status": "placeholder",
+      "alt": "Fairwaywoods",
+      "match_level": "placeholder"
+    },
+    "BP500-FAIRWAYWOODS-TAYLORMADE-SIM-MAX-D-FAIRWAY-E01419B2DF": {
+      "asset_id": "commons-fairway-wood-ball",
+      "status": "placeholder",
+      "alt": "Fairwaywoods",
+      "match_level": "placeholder"
+    },
+    "BP500-FAIRWAYWOODS-TAYLORMADE-M6-FAIRWAY-2019-0FB6A10987": {
+      "asset_id": "commons-fairway-wood-ball",
+      "status": "placeholder",
+      "alt": "Fairwaywoods",
+      "match_level": "placeholder"
+    },
+    "BP500-FAIRWAYWOODS-TAYLORMADE-M5-FAIRWAY-2019-087DEBBA93": {
+      "asset_id": "commons-fairway-wood-ball",
+      "status": "placeholder",
+      "alt": "Fairwaywoods",
+      "match_level": "placeholder"
+    },
+    "BP500-FAIRWAYWOODS-TAYLORMADE-M4-FAIRWAY-2018-B0704CCD8D": {
+      "asset_id": "commons-fairway-wood-ball",
+      "status": "placeholder",
+      "alt": "Fairwaywoods",
+      "match_level": "placeholder"
+    },
+    "BP500-FAIRWAYWOODS-CALLAWAY-PARADYM-FAIRWAY-202-71D99D3518": {
+      "asset_id": "commons-fairway-wood-ball",
+      "status": "placeholder",
+      "alt": "Fairwaywoods",
+      "match_level": "placeholder"
+    },
+    "BP500-FAIRWAYWOODS-CALLAWAY-PARADYM-X-FAIRWAY-2-B9B8DB03E2": {
+      "asset_id": "commons-fairway-wood-ball",
+      "status": "placeholder",
+      "alt": "Fairwaywoods",
+      "match_level": "placeholder"
+    },
+    "BP500-FAIRWAYWOODS-CALLAWAY-PARADYM-TRIPLE-DIAM-54312E5334": {
+      "asset_id": "commons-fairway-wood-ball",
+      "status": "placeholder",
+      "alt": "Fairwaywoods",
+      "match_level": "placeholder"
+    },
+    "BP500-FAIRWAYWOODS-CALLAWAY-ROGUE-ST-MAX-FAIRWA-F07C4BBC2D": {
+      "asset_id": "commons-fairway-wood-ball",
+      "status": "placeholder",
+      "alt": "Fairwaywoods",
+      "match_level": "placeholder"
+    },
+    "BP500-FAIRWAYWOODS-CALLAWAY-ROGUE-ST-MAX-D-FAIR-496097FE72": {
+      "asset_id": "commons-fairway-wood-ball",
+      "status": "placeholder",
+      "alt": "Fairwaywoods",
+      "match_level": "placeholder"
+    },
+    "BP500-FAIRWAYWOODS-CALLAWAY-ROGUE-ST-LS-FAIRWAY-2660CA33F1": {
+      "asset_id": "commons-fairway-wood-ball",
+      "status": "placeholder",
+      "alt": "Fairwaywoods",
+      "match_level": "placeholder"
+    },
+    "BP500-FAIRWAYWOODS-CALLAWAY-EPIC-SPEED-FAIRWAY--FC402C5C6D": {
+      "asset_id": "commons-fairway-wood-ball",
+      "status": "placeholder",
+      "alt": "Fairwaywoods",
+      "match_level": "placeholder"
+    },
+    "BP500-FAIRWAYWOODS-CALLAWAY-EPIC-MAX-FAIRWAY-20-4AA99E9F37": {
+      "asset_id": "commons-fairway-wood-ball",
+      "status": "placeholder",
+      "alt": "Fairwaywoods",
+      "match_level": "placeholder"
+    },
+    "BP500-FAIRWAYWOODS-CALLAWAY-MAVRIK-FAIRWAY-2020-2CA993FA3E": {
+      "asset_id": "commons-fairway-wood-ball",
+      "status": "placeholder",
+      "alt": "Fairwaywoods",
+      "match_level": "placeholder"
+    },
+    "BP500-FAIRWAYWOODS-CALLAWAY-MAVRIK-MAX-FAIRWAY--355482B0A7": {
+      "asset_id": "commons-fairway-wood-ball",
+      "status": "placeholder",
+      "alt": "Fairwaywoods",
+      "match_level": "placeholder"
+    },
+    "BP500-FAIRWAYWOODS-CALLAWAY-MAVRIK-SUB-ZERO-FAI-FAEABE88BF": {
+      "asset_id": "commons-fairway-wood-ball",
+      "status": "placeholder",
+      "alt": "Fairwaywoods",
+      "match_level": "placeholder"
+    },
+    "BP500-FAIRWAYWOODS-PING-G425-MAX-FAIRWAY-2021-A6BB0B2AF1": {
+      "asset_id": "commons-fairway-wood-ball",
+      "status": "placeholder",
+      "alt": "Fairwaywoods",
+      "match_level": "placeholder"
+    },
+    "BP500-FAIRWAYWOODS-PING-G425-LST-FAIRWAY-2021-93A0ED9EDE": {
+      "asset_id": "commons-fairway-wood-ball",
+      "status": "placeholder",
+      "alt": "Fairwaywoods",
+      "match_level": "placeholder"
+    },
+    "BP500-FAIRWAYWOODS-PING-G425-SFT-FAIRWAY-2021-6038EBA6E2": {
+      "asset_id": "commons-fairway-wood-ball",
+      "status": "placeholder",
+      "alt": "Fairwaywoods",
+      "match_level": "placeholder"
+    },
+    "BP500-FAIRWAYWOODS-PING-G410-FAIRWAY-2019-FCCB206C5D": {
+      "asset_id": "commons-fairway-wood-ball",
+      "status": "placeholder",
+      "alt": "Fairwaywoods",
+      "match_level": "placeholder"
+    },
+    "BP500-FAIRWAYWOODS-PING-G410-LST-FAIRWAY-2019-711E280A11": {
+      "asset_id": "commons-fairway-wood-ball",
+      "status": "placeholder",
+      "alt": "Fairwaywoods",
+      "match_level": "placeholder"
+    },
+    "BP500-FAIRWAYWOODS-PING-G410-SFT-FAIRWAY-2019-25FECBFBAC": {
+      "asset_id": "commons-fairway-wood-ball",
+      "status": "placeholder",
+      "alt": "Fairwaywoods",
+      "match_level": "placeholder"
+    },
+    "BP500-FAIRWAYWOODS-PING-G400-FAIRWAY-2017-7061F20C99": {
+      "asset_id": "commons-fairway-wood-ball",
+      "status": "placeholder",
+      "alt": "Fairwaywoods",
+      "match_level": "placeholder"
+    },
+    "BP500-FAIRWAYWOODS-TITLEIST-TSR1-FAIRWAY-2023-3B212B5A69": {
+      "asset_id": "commons-fairway-wood-ball",
+      "status": "placeholder",
+      "alt": "Fairwaywoods",
+      "match_level": "placeholder"
+    },
+    "BP500-FAIRWAYWOODS-TITLEIST-TSR2-FAIRWAY-2022-99B18C9A94": {
+      "asset_id": "commons-fairway-wood-ball",
+      "status": "placeholder",
+      "alt": "Fairwaywoods",
+      "match_level": "placeholder"
+    },
+    "BP500-FAIRWAYWOODS-TITLEIST-TSI1-FAIRWAY-2021-8CCCEB4019": {
+      "asset_id": "commons-fairway-wood-ball",
+      "status": "placeholder",
+      "alt": "Fairwaywoods",
+      "match_level": "placeholder"
+    },
+    "BP500-FAIRWAYWOODS-TITLEIST-TSI2-FAIRWAY-2020-8F188AF92A": {
+      "asset_id": "commons-fairway-wood-ball",
+      "status": "placeholder",
+      "alt": "Fairwaywoods",
+      "match_level": "placeholder"
+    },
+    "BP500-FAIRWAYWOODS-TITLEIST-TSI3-FAIRWAY-2020-2EFAAD5E70": {
+      "asset_id": "commons-fairway-wood-ball",
+      "status": "placeholder",
+      "alt": "Fairwaywoods",
+      "match_level": "placeholder"
+    },
+    "BP500-FAIRWAYWOODS-TITLEIST-TS2-FAIRWAY-2018-2590051159": {
+      "asset_id": "commons-fairway-wood-ball",
+      "status": "placeholder",
+      "alt": "Fairwaywoods",
+      "match_level": "placeholder"
+    },
+    "BP500-FAIRWAYWOODS-TITLEIST-TS3-FAIRWAY-2018-45F94C3FF2": {
+      "asset_id": "commons-fairway-wood-ball",
+      "status": "placeholder",
+      "alt": "Fairwaywoods",
+      "match_level": "placeholder"
+    },
+    "BP500-FAIRWAYWOODS-COBRA-AEROJET-FAIRWAY-2023-2CA86E2BF0": {
+      "asset_id": "commons-fairway-wood-ball",
+      "status": "placeholder",
+      "alt": "Fairwaywoods",
+      "match_level": "placeholder"
+    },
+    "BP500-FAIRWAYWOODS-COBRA-AEROJET-MAX-FAIRWAY-20-00605EF2A1": {
+      "asset_id": "commons-fairway-wood-ball",
+      "status": "placeholder",
+      "alt": "Fairwaywoods",
+      "match_level": "placeholder"
+    },
+    "BP500-FAIRWAYWOODS-COBRA-AEROJET-LS-FAIRWAY-202-AF33B5DC16": {
+      "asset_id": "commons-fairway-wood-ball",
+      "status": "placeholder",
+      "alt": "Fairwaywoods",
+      "match_level": "placeholder"
+    },
+    "BP500-FAIRWAYWOODS-COBRA-LTDX-FAIRWAY-2022-7F82E5DA1B": {
+      "asset_id": "commons-fairway-wood-ball",
+      "status": "placeholder",
+      "alt": "Fairwaywoods",
+      "match_level": "placeholder"
+    },
+    "BP500-FAIRWAYWOODS-COBRA-LTDX-MAX-FAIRWAY-2022-9D74AE34DF": {
+      "asset_id": "commons-fairway-wood-ball",
+      "status": "placeholder",
+      "alt": "Fairwaywoods",
+      "match_level": "placeholder"
+    },
+    "BP500-FAIRWAYWOODS-COBRA-LTDX-LS-FAIRWAY-2022-5F859B6AB9": {
+      "asset_id": "commons-fairway-wood-ball",
+      "status": "placeholder",
+      "alt": "Fairwaywoods",
+      "match_level": "placeholder"
+    },
+    "BP500-FAIRWAYWOODS-COBRA-RADSPEED-FAIRWAY-2021-D011460E30": {
+      "asset_id": "commons-fairway-wood-ball",
+      "status": "placeholder",
+      "alt": "Fairwaywoods",
+      "match_level": "placeholder"
+    },
+    "BP500-FAIRWAYWOODS-COBRA-RADSPEED-BIG-TOUR-FAIR-A413623D19": {
+      "asset_id": "commons-fairway-wood-ball",
+      "status": "placeholder",
+      "alt": "Fairwaywoods",
+      "match_level": "placeholder"
+    },
+    "BP500-FAIRWAYWOODS-COBRA-RADSPEED-DRAW-FAIRWAY--D528A831ED": {
+      "asset_id": "commons-fairway-wood-ball",
+      "status": "placeholder",
+      "alt": "Fairwaywoods",
+      "match_level": "placeholder"
+    },
+    "BP500-FAIRWAYWOODS-MIZUNO-ST-Z-230-FAIRWAY-2023-7D896B9601": {
+      "asset_id": "commons-fairway-wood-ball",
+      "status": "placeholder",
+      "alt": "Fairwaywoods",
+      "match_level": "placeholder"
+    },
+    "BP500-FAIRWAYWOODS-MIZUNO-ST-Z-FAIRWAY-2021-B437FF4EB1": {
+      "asset_id": "commons-fairway-wood-ball",
+      "status": "placeholder",
+      "alt": "Fairwaywoods",
+      "match_level": "placeholder"
+    },
+    "BP500-FAIRWAYWOODS-SRIXON-ZX-FAIRWAY-2021-633A08ABFE": {
+      "asset_id": "commons-fairway-wood-ball",
+      "status": "placeholder",
+      "alt": "Fairwaywoods",
+      "match_level": "placeholder"
+    },
+    "BP500-HYBRIDER-TAYLORMADE-STEALTH-2-RESCUE-2023-13B8BA4702": {
+      "asset_id": "commons-hybrid-iron-set",
+      "status": "placeholder",
+      "alt": "Hybrider",
+      "match_level": "placeholder"
+    },
+    "BP500-HYBRIDER-TAYLORMADE-STEALTH-2-PLUS-RESCUE-DD72E85D59": {
+      "asset_id": "commons-hybrid-iron-set",
+      "status": "placeholder",
+      "alt": "Hybrider",
+      "match_level": "placeholder"
+    },
+    "BP500-HYBRIDER-TAYLORMADE-STEALTH-2-HD-RESCUE-2-47D36C8A77": {
+      "asset_id": "commons-hybrid-iron-set",
+      "status": "placeholder",
+      "alt": "Hybrider",
+      "match_level": "placeholder"
+    },
+    "BP500-HYBRIDER-TAYLORMADE-STEALTH-RESCUE-2022-D8B72D296B": {
+      "asset_id": "commons-hybrid-iron-set",
+      "status": "placeholder",
+      "alt": "Hybrider",
+      "match_level": "placeholder"
+    },
+    "BP500-HYBRIDER-TAYLORMADE-STEALTH-PLUS-RESCUE-2-C7905D18A2": {
+      "asset_id": "commons-hybrid-iron-set",
+      "status": "placeholder",
+      "alt": "Hybrider",
+      "match_level": "placeholder"
+    },
+    "BP500-HYBRIDER-TAYLORMADE-SIM2-RESCUE-2021-8743A28B78": {
+      "asset_id": "commons-hybrid-iron-set",
+      "status": "placeholder",
+      "alt": "Hybrider",
+      "match_level": "placeholder"
+    },
+    "BP500-HYBRIDER-TAYLORMADE-SIM2-MAX-RESCUE-2021-6E539509AA": {
+      "asset_id": "commons-hybrid-iron-set",
+      "status": "placeholder",
+      "alt": "Hybrider",
+      "match_level": "placeholder"
+    },
+    "BP500-HYBRIDER-TAYLORMADE-SIM-MAX-RESCUE-2020-B1E1C94CFE": {
+      "asset_id": "commons-hybrid-iron-set",
+      "status": "placeholder",
+      "alt": "Hybrider",
+      "match_level": "placeholder"
+    },
+    "BP500-HYBRIDER-TAYLORMADE-M6-RESCUE-2019-CFC5400D0C": {
+      "asset_id": "commons-hybrid-iron-set",
+      "status": "placeholder",
+      "alt": "Hybrider",
+      "match_level": "placeholder"
+    },
+    "BP500-HYBRIDER-TAYLORMADE-M4-RESCUE-2018-342520CCED": {
+      "asset_id": "commons-hybrid-iron-set",
+      "status": "placeholder",
+      "alt": "Hybrider",
+      "match_level": "placeholder"
+    },
+    "BP500-HYBRIDER-CALLAWAY-PARADYM-HYBRID-2023-A81D398325": {
+      "asset_id": "commons-hybrid-iron-set",
+      "status": "placeholder",
+      "alt": "Hybrider",
+      "match_level": "placeholder"
+    },
+    "BP500-HYBRIDER-CALLAWAY-PARADYM-X-HYBRID-2023-DF30FE5ED5": {
+      "asset_id": "commons-hybrid-iron-set",
+      "status": "placeholder",
+      "alt": "Hybrider",
+      "match_level": "placeholder"
+    },
+    "BP500-HYBRIDER-CALLAWAY-ROGUE-ST-MAX-HYBRID-202-778D82624D": {
+      "asset_id": "commons-hybrid-iron-set",
+      "status": "placeholder",
+      "alt": "Hybrider",
+      "match_level": "placeholder"
+    },
+    "BP500-HYBRIDER-CALLAWAY-ROGUE-ST-MAX-OS-HYBRID--7E2A101154": {
+      "asset_id": "commons-hybrid-iron-set",
+      "status": "placeholder",
+      "alt": "Hybrider",
+      "match_level": "placeholder"
+    },
+    "BP500-HYBRIDER-CALLAWAY-ROGUE-ST-PRO-HYBRID-202-0953D67E0A": {
+      "asset_id": "commons-hybrid-iron-set",
+      "status": "placeholder",
+      "alt": "Hybrider",
+      "match_level": "placeholder"
+    },
+    "BP500-HYBRIDER-CALLAWAY-APEX-HYBRID-2021-46404AD06B": {
+      "asset_id": "commons-hybrid-iron-set",
+      "status": "placeholder",
+      "alt": "Hybrider",
+      "match_level": "placeholder"
+    },
+    "BP500-HYBRIDER-CALLAWAY-APEX-PRO-HYBRID-2021-1AD58D1981": {
+      "asset_id": "commons-hybrid-iron-set",
+      "status": "placeholder",
+      "alt": "Hybrider",
+      "match_level": "placeholder"
+    },
+    "BP500-HYBRIDER-CALLAWAY-MAVRIK-HYBRID-2020-1E7E1E60FF": {
+      "asset_id": "commons-hybrid-iron-set",
+      "status": "placeholder",
+      "alt": "Hybrider",
+      "match_level": "placeholder"
+    },
+    "BP500-HYBRIDER-CALLAWAY-MAVRIK-MAX-HYBRID-2020-FA37796C07": {
+      "asset_id": "commons-hybrid-iron-set",
+      "status": "placeholder",
+      "alt": "Hybrider",
+      "match_level": "placeholder"
+    },
+    "BP500-HYBRIDER-CALLAWAY-MAVRIK-PRO-HYBRID-2020-4967B99B94": {
+      "asset_id": "commons-hybrid-iron-set",
+      "status": "placeholder",
+      "alt": "Hybrider",
+      "match_level": "placeholder"
+    },
+    "BP500-HYBRIDER-PING-G425-HYBRID-2021-781D1B39FC": {
+      "asset_id": "commons-hybrid-iron-set",
+      "status": "placeholder",
+      "alt": "Hybrider",
+      "match_level": "placeholder"
+    },
+    "BP500-HYBRIDER-PING-G410-HYBRID-2019-E2E702A5BB": {
+      "asset_id": "commons-hybrid-iron-set",
+      "status": "placeholder",
+      "alt": "Hybrider",
+      "match_level": "placeholder"
+    },
+    "BP500-HYBRIDER-PING-G400-HYBRID-2017-AEDAEEA4A9": {
+      "asset_id": "commons-hybrid-iron-set",
+      "status": "placeholder",
+      "alt": "Hybrider",
+      "match_level": "placeholder"
+    },
+    "BP500-HYBRIDER-TITLEIST-TSR1-HYBRID-2023-7E415B2EE7": {
+      "asset_id": "commons-hybrid-iron-set",
+      "status": "placeholder",
+      "alt": "Hybrider",
+      "match_level": "placeholder"
+    },
+    "BP500-HYBRIDER-TITLEIST-TSI1-HYBRID-2021-7B56741CE9": {
+      "asset_id": "commons-hybrid-iron-set",
+      "status": "placeholder",
+      "alt": "Hybrider",
+      "match_level": "placeholder"
+    },
+    "BP500-HYBRIDER-TITLEIST-TSI2-HYBRID-2021-DC7653D3A2": {
+      "asset_id": "commons-hybrid-iron-set",
+      "status": "placeholder",
+      "alt": "Hybrider",
+      "match_level": "placeholder"
+    },
+    "BP500-HYBRIDER-TITLEIST-TSI3-HYBRID-2021-A8222DF584": {
+      "asset_id": "commons-hybrid-iron-set",
+      "status": "placeholder",
+      "alt": "Hybrider",
+      "match_level": "placeholder"
+    },
+    "BP500-HYBRIDER-TITLEIST-TS2-HYBRID-2019-767DBACB97": {
+      "asset_id": "commons-hybrid-iron-set",
+      "status": "placeholder",
+      "alt": "Hybrider",
+      "match_level": "placeholder"
+    },
+    "BP500-HYBRIDER-TITLEIST-TS3-HYBRID-2019-2A3ABDFCE9": {
+      "asset_id": "commons-hybrid-iron-set",
+      "status": "placeholder",
+      "alt": "Hybrider",
+      "match_level": "placeholder"
+    },
+    "BP500-HYBRIDER-COBRA-AEROJET-HYBRID-2023-54815E4FCD": {
+      "asset_id": "commons-hybrid-iron-set",
+      "status": "placeholder",
+      "alt": "Hybrider",
+      "match_level": "placeholder"
+    },
+    "BP500-HYBRIDER-COBRA-AEROJET-ONE-LENGTH-HYBRID--0C9A5C0E7A": {
+      "asset_id": "commons-hybrid-iron-set",
+      "status": "placeholder",
+      "alt": "Hybrider",
+      "match_level": "placeholder"
+    },
+    "BP500-HYBRIDER-COBRA-LTDX-HYBRID-2022-E78E0B30CF": {
+      "asset_id": "commons-hybrid-iron-set",
+      "status": "placeholder",
+      "alt": "Hybrider",
+      "match_level": "placeholder"
+    },
+    "BP500-HYBRIDER-COBRA-LTDX-ONE-LENGTH-HYBRID-202-E874837007": {
+      "asset_id": "commons-hybrid-iron-set",
+      "status": "placeholder",
+      "alt": "Hybrider",
+      "match_level": "placeholder"
+    },
+    "BP500-HYBRIDER-COBRA-RADSPEED-HYBRID-2021-91B3C24C5D": {
+      "asset_id": "commons-hybrid-iron-set",
+      "status": "placeholder",
+      "alt": "Hybrider",
+      "match_level": "placeholder"
+    },
+    "BP500-HYBRIDER-COBRA-KING-TEC-HYBRID-2021-A03AB3A2F8": {
+      "asset_id": "commons-hybrid-iron-set",
+      "status": "placeholder",
+      "alt": "Hybrider",
+      "match_level": "placeholder"
+    },
+    "BP500-HYBRIDER-COBRA-KING-SPEEDZONE-HYBRID-2020-7DB59C4328": {
+      "asset_id": "commons-hybrid-iron-set",
+      "status": "placeholder",
+      "alt": "Hybrider",
+      "match_level": "placeholder"
+    },
+    "BP500-HYBRIDER-MIZUNO-ST-Z-230-HYBRID-2023-A8C0B362CD": {
+      "asset_id": "commons-hybrid-iron-set",
+      "status": "placeholder",
+      "alt": "Hybrider",
+      "match_level": "placeholder"
+    },
+    "BP500-HYBRIDER-MIZUNO-CLK-HYBRID-2020-D21DDF62C0": {
+      "asset_id": "commons-hybrid-iron-set",
+      "status": "placeholder",
+      "alt": "Hybrider",
+      "match_level": "placeholder"
+    },
+    "BP500-HYBRIDER-SRIXON-ZX-HYBRID-2021-BAC9E5A988": {
+      "asset_id": "commons-hybrid-iron-set",
+      "status": "placeholder",
+      "alt": "Hybrider",
+      "match_level": "placeholder"
+    },
+    "BP500-HYBRIDER-CLEVELAND-LAUNCHER-XL-HALO-HYBRI-EB04F25198": {
+      "asset_id": "commons-hybrid-iron-set",
+      "status": "placeholder",
+      "alt": "Hybrider",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-TAYLORMADE-STEALTH-IRONS-2022-07C812A7B9": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-TAYLORMADE-STEALTH-HD-IRONS-2023-5D5CFE6230": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-TAYLORMADE-SIM2-MAX-IRONS-2021-D66890EBB1": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-TAYLORMADE-SIM2-MAX-OS-IRONS-2021-9A1F280556": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-TAYLORMADE-SIM-MAX-IRONS-2020-69EC4632FF": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-TAYLORMADE-SIM-MAX-OS-IRONS-2020-CA873C0E26": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-TAYLORMADE-M6-IRONS-2019-627D3880F4": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-TAYLORMADE-M4-IRONS-2018-DBAB879D14": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-TAYLORMADE-M2-IRONS-2017-8B044F2857": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-TAYLORMADE-P790-2019-6D0AB5721C": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-TAYLORMADE-P790-2017-75BE05FA8F": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-TAYLORMADE-P770-2020-37DD768EBC": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-TAYLORMADE-P7MC-2020-7A03005FF9": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-TAYLORMADE-P7MB-2020-6A9B23CF94": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-TAYLORMADE-P760-2018-8F50A908DE": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-TAYLORMADE-P750-TOUR-PROTO-2017-C57266CF5E": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-CALLAWAY-PARADYM-IRONS-2023-5B66C05579": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-CALLAWAY-PARADYM-X-IRONS-2023-745052667E": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-CALLAWAY-ROGUE-ST-MAX-IRONS-2022-11C564DD88": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-CALLAWAY-ROGUE-ST-MAX-OS-IRONS-20-C36CCB46CC": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-CALLAWAY-ROGUE-ST-MAX-OS-LITE-IRO-7C5029CFD5": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-CALLAWAY-ROGUE-ST-PRO-IRONS-2022-E81BB80D0B": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-CALLAWAY-APEX-DCB-21-2021-0D89D35E9F": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-CALLAWAY-APEX-PRO-21-2021-4A419BA308": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-CALLAWAY-APEX-TCB-2021-6CA955C492": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-CALLAWAY-MAVRIK-IRONS-2020-E4E61D4297": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-CALLAWAY-MAVRIK-MAX-IRONS-2020-91F025508E": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-CALLAWAY-MAVRIK-PRO-IRONS-2020-24A32B787E": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-CALLAWAY-APEX-19-2019-454FC10132": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-CALLAWAY-APEX-PRO-19-2019-B8380E25C4": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-CALLAWAY-BIG-BERTHA-B21-IRONS-202-58CEEA34A3": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-PING-G430-IRONS-2023-5245BFF196": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-PING-G425-IRONS-2021-40EF091F6E": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-PING-G410-IRONS-2019-12850006EB": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-PING-G400-IRONS-2017-9FCC9C0B6D": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-PING-G-LE3-IRONS-2023-6BE6204D73": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-PING-G710-IRONS-2020-053DEE28A0": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-PING-G700-IRONS-2018-6F0CD27FD0": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-PING-I210-2018-D6787AE3B4": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-PING-I500-2018-C6F5CAB88C": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-PING-IBLADE-2016-CACA335624": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-PING-BLUEPRINT-2019-B4A891C3A4": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-TITLEIST-T100S-2021-4C0E42341D": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-TITLEIST-T200-2021-68A4D74E6F": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-TITLEIST-T300-2021-96D0AEECDC": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-TITLEIST-T400-2020-5B466536EE": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-TITLEIST-T100-2019-DB7FF0A5CA": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-TITLEIST-T200-2019-21BB7FF2AC": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-TITLEIST-T300-2019-6F871A8D3C": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-TITLEIST-718-AP1-2017-83F8BC618D": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-TITLEIST-718-AP2-2017-9BDA339FA2": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-TITLEIST-718-AP3-2017-55E048FCAE": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-TITLEIST-620-CB-2019-C2C41B7E56": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-TITLEIST-620-MB-2019-30CB78EC00": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-COBRA-AEROJET-IRONS-2023-DD13470ACA": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-COBRA-LTDX-IRONS-2022-47FE5768D6": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-COBRA-RADSPEED-IRONS-2021-59C50F91ED": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-COBRA-KING-SPEEDZONE-IRONS-2020-F9E60A2207": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-COBRA-T-RAIL-IRONS-2023-CD9FD14C6D": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-COBRA-KING-FORGED-TEC-2022-74857688BD": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-COBRA-KING-FORGED-TEC-X-2022-037F7F9C6D": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-COBRA-KING-CB-2023-261DB5B2DF": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-COBRA-KING-MB-2023-20DF3E1065": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-MIZUNO-JPX923-FORGED-2023-C633B92768": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-MIZUNO-JPX923-TOUR-2023-ABCDF8FF0C": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-MIZUNO-JPX923-HOT-METAL-HL-2023-8A8C5AC537": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-MIZUNO-JPX921-HOT-METAL-2020-F088DBFD82": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-MIZUNO-JPX921-FORGED-2020-FEE85846D4": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-MIZUNO-JPX921-TOUR-2020-1B7DB90CFE": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-JARNSET-MIZUNO-PRO-221-2022-A85344E908": {
+      "asset_id": "generic-irons",
+      "status": "placeholder",
+      "alt": "J?rnset",
+      "match_level": "placeholder"
+    },
+    "BP500-WEDGAR-TITLEIST-VOKEY-SM8-2020-EFE41BB406": {
+      "asset_id": "generic-wedge",
+      "status": "placeholder",
+      "alt": "Wedgar",
+      "match_level": "placeholder"
+    },
+    "BP500-WEDGAR-TITLEIST-VOKEY-SM7-2018-E724AC2975": {
+      "asset_id": "generic-wedge",
+      "status": "placeholder",
+      "alt": "Wedgar",
+      "match_level": "placeholder"
+    },
+    "BP500-WEDGAR-TITLEIST-VOKEY-SM6-2016-AB116D0AEE": {
+      "asset_id": "generic-wedge",
+      "status": "placeholder",
+      "alt": "Wedgar",
+      "match_level": "placeholder"
+    },
+    "BP500-WEDGAR-TITLEIST-VOKEY-SM5-2014-4D489C4E58": {
+      "asset_id": "generic-wedge",
+      "status": "placeholder",
+      "alt": "Wedgar",
+      "match_level": "placeholder"
+    },
+    "BP500-WEDGAR-CLEVELAND-RTX-ZIPCORE-2020-30473471AC": {
+      "asset_id": "generic-wedge",
+      "status": "placeholder",
+      "alt": "Wedgar",
+      "match_level": "placeholder"
+    },
+    "BP500-WEDGAR-CLEVELAND-RTX-4-2018-C2744DABC1": {
+      "asset_id": "generic-wedge",
+      "status": "placeholder",
+      "alt": "Wedgar",
+      "match_level": "placeholder"
+    },
+    "BP500-WEDGAR-CLEVELAND-RTX-3-2016-AB80F6ED5E": {
+      "asset_id": "generic-wedge",
+      "status": "placeholder",
+      "alt": "Wedgar",
+      "match_level": "placeholder"
+    },
+    "BP500-WEDGAR-CLEVELAND-CBX-ZIPCORE-2022-8B6BC8E494": {
+      "asset_id": "generic-wedge",
+      "status": "placeholder",
+      "alt": "Wedgar",
+      "match_level": "placeholder"
+    },
+    "BP500-WEDGAR-CLEVELAND-CBX-2-2019-55C8AD9126": {
+      "asset_id": "generic-wedge",
+      "status": "placeholder",
+      "alt": "Wedgar",
+      "match_level": "placeholder"
+    },
+    "BP500-WEDGAR-CLEVELAND-CBX-FULL-FACE-2020-8681A00F56": {
+      "asset_id": "generic-wedge",
+      "status": "placeholder",
+      "alt": "Wedgar",
+      "match_level": "placeholder"
+    },
+    "BP500-WEDGAR-CLEVELAND-CBX-FULL-FACE-2-2023-E3363658F4": {
+      "asset_id": "generic-wedge",
+      "status": "placeholder",
+      "alt": "Wedgar",
+      "match_level": "placeholder"
+    },
+    "BP500-WEDGAR-CLEVELAND-SMART-SOLE-4-2020-B312BDBB0A": {
+      "asset_id": "generic-wedge",
+      "status": "placeholder",
+      "alt": "Wedgar",
+      "match_level": "placeholder"
+    },
+    "BP500-WEDGAR-CLEVELAND-RTX-FULL-FACE-2021-D019671AA5": {
+      "asset_id": "generic-wedge",
+      "status": "placeholder",
+      "alt": "Wedgar",
+      "match_level": "placeholder"
+    },
+    "BP500-WEDGAR-TAYLORMADE-MILLED-GRIND-2-2019-FDCC2E9716": {
+      "asset_id": "generic-wedge",
+      "status": "placeholder",
+      "alt": "Wedgar",
+      "match_level": "placeholder"
+    },
+    "BP500-WEDGAR-TAYLORMADE-MILLED-GRIND-2017-6EB8D04405": {
+      "asset_id": "generic-wedge",
+      "status": "placeholder",
+      "alt": "Wedgar",
+      "match_level": "placeholder"
+    },
+    "BP500-WEDGAR-TAYLORMADE-HI-TOE-2018-D8E4AC739C": {
+      "asset_id": "generic-wedge",
+      "status": "placeholder",
+      "alt": "Wedgar",
+      "match_level": "placeholder"
+    },
+    "BP500-WEDGAR-TAYLORMADE-HI-TOE-RAW-2021-D94A0462C9": {
+      "asset_id": "generic-wedge",
+      "status": "placeholder",
+      "alt": "Wedgar",
+      "match_level": "placeholder"
+    },
+    "BP500-WEDGAR-TAYLORMADE-HI-TOE-4-2024-07598CDD3A": {
+      "asset_id": "generic-wedge",
+      "status": "placeholder",
+      "alt": "Wedgar",
+      "match_level": "placeholder"
+    },
+    "BP500-WEDGAR-TAYLORMADE-BIG-FOOT-HI-TOE-2019-186F9C9472": {
+      "asset_id": "generic-wedge",
+      "status": "placeholder",
+      "alt": "Wedgar",
+      "match_level": "placeholder"
+    },
+    "BP500-WEDGAR-CALLAWAY-JAWS-MD5-2019-1B2991A582": {
+      "asset_id": "generic-wedge",
+      "status": "placeholder",
+      "alt": "Wedgar",
+      "match_level": "placeholder"
+    },
+    "BP500-WEDGAR-CALLAWAY-MACK-DADDY-4-2018-F382AD5420": {
+      "asset_id": "generic-wedge",
+      "status": "placeholder",
+      "alt": "Wedgar",
+      "match_level": "placeholder"
+    },
+    "BP500-WEDGAR-CALLAWAY-MACK-DADDY-3-2015-33D9B23600": {
+      "asset_id": "generic-wedge",
+      "status": "placeholder",
+      "alt": "Wedgar",
+      "match_level": "placeholder"
+    },
+    "BP500-WEDGAR-CALLAWAY-MACK-DADDY-CB-2020-9B63D3DEDF": {
+      "asset_id": "generic-wedge",
+      "status": "placeholder",
+      "alt": "Wedgar",
+      "match_level": "placeholder"
+    },
+    "BP500-WEDGAR-CALLAWAY-JAWS-FULL-TOE-2021-36DDA697EB": {
+      "asset_id": "generic-wedge",
+      "status": "placeholder",
+      "alt": "Wedgar",
+      "match_level": "placeholder"
+    },
+    "BP500-WEDGAR-CALLAWAY-OPUS-PLATINUM-2024-44EF0A1E1D": {
+      "asset_id": "generic-wedge",
+      "status": "placeholder",
+      "alt": "Wedgar",
+      "match_level": "placeholder"
+    },
+    "BP500-WEDGAR-PING-GLIDE-3-0-2019-6561F76D01": {
+      "asset_id": "generic-wedge",
+      "status": "placeholder",
+      "alt": "Wedgar",
+      "match_level": "placeholder"
+    },
+    "BP500-WEDGAR-PING-GLIDE-FORGED-PRO-2021-83A5DA3E28": {
+      "asset_id": "generic-wedge",
+      "status": "placeholder",
+      "alt": "Wedgar",
+      "match_level": "placeholder"
+    },
+    "BP500-WEDGAR-PING-GLIDE-FORGED-2018-84E173B19D": {
+      "asset_id": "generic-wedge",
+      "status": "placeholder",
+      "alt": "Wedgar",
+      "match_level": "placeholder"
+    },
+    "BP500-WEDGAR-PING-GLIDE-2-0-2017-C1BCB4DC5A": {
+      "asset_id": "generic-wedge",
+      "status": "placeholder",
+      "alt": "Wedgar",
+      "match_level": "placeholder"
+    },
+    "BP500-WEDGAR-MIZUNO-T20-2019-EB6CA46CD5": {
+      "asset_id": "generic-wedge",
+      "status": "placeholder",
+      "alt": "Wedgar",
+      "match_level": "placeholder"
+    },
+    "BP500-WEDGAR-MIZUNO-ES21-2020-364645316D": {
+      "asset_id": "generic-wedge",
+      "status": "placeholder",
+      "alt": "Wedgar",
+      "match_level": "placeholder"
+    },
+    "BP500-WEDGAR-MIZUNO-S23-2023-B914D5A60F": {
+      "asset_id": "generic-wedge",
+      "status": "placeholder",
+      "alt": "Wedgar",
+      "match_level": "placeholder"
+    },
+    "BP500-WEDGAR-COBRA-KING-MIM-WEDGE-2019-2DA497044D": {
+      "asset_id": "generic-wedge",
+      "status": "placeholder",
+      "alt": "Wedgar",
+      "match_level": "placeholder"
+    },
+    "BP500-WEDGAR-COBRA-KING-SNAKEBITE-X-2023-4A636E5CA2": {
+      "asset_id": "generic-wedge",
+      "status": "placeholder",
+      "alt": "Wedgar",
+      "match_level": "placeholder"
+    },
+    "BP500-WEDGAR-WILSON-HARMONIZED-WEDGE-2016-CE8ADB09C3": {
+      "asset_id": "generic-wedge",
+      "status": "placeholder",
+      "alt": "Wedgar",
+      "match_level": "placeholder"
+    },
+    "BP500-PUTTERS-ODYSSEY-WHITE-HOT-OG-5-2021-F9AD86001D": {
+      "asset_id": "generic-putter",
+      "status": "placeholder",
+      "alt": "Putters",
+      "match_level": "placeholder"
+    },
+    "BP500-PUTTERS-ODYSSEY-WHITE-HOT-OG-ROSSIE-2021-6857E1B12C": {
+      "asset_id": "generic-putter",
+      "status": "placeholder",
+      "alt": "Putters",
+      "match_level": "placeholder"
+    },
+    "BP500-PUTTERS-ODYSSEY-WHITE-HOT-OG-2M-2021-991053388E": {
+      "asset_id": "generic-putter",
+      "status": "placeholder",
+      "alt": "Putters",
+      "match_level": "placeholder"
+    },
+    "BP500-PUTTERS-ODYSSEY-WHITE-HOT-OG-DOUBLE-WIDE--4A3C4072F1": {
+      "asset_id": "generic-putter",
+      "status": "placeholder",
+      "alt": "Putters",
+      "match_level": "placeholder"
+    },
+    "BP500-PUTTERS-ODYSSEY-AI-ONE-1-2024-EEC6648557": {
+      "asset_id": "generic-putter",
+      "status": "placeholder",
+      "alt": "Putters",
+      "match_level": "placeholder"
+    },
+    "BP500-PUTTERS-ODYSSEY-AI-ONE-DOUBLE-WIDE-2024-1E8DCB1C06": {
+      "asset_id": "generic-putter",
+      "status": "placeholder",
+      "alt": "Putters",
+      "match_level": "placeholder"
+    },
+    "BP500-PUTTERS-ODYSSEY-AI-ONE-ROSSIE-S-2024-6F0940C7B7": {
+      "asset_id": "generic-putter",
+      "status": "placeholder",
+      "alt": "Putters",
+      "match_level": "placeholder"
+    },
+    "BP500-PUTTERS-ODYSSEY-AI-ONE-2-2024-36FF6E6A62": {
+      "asset_id": "generic-putter",
+      "status": "placeholder",
+      "alt": "Putters",
+      "match_level": "placeholder"
+    },
+    "BP500-PUTTERS-ODYSSEY-AI-ONE-MILLED-SEVEN-T-202-1BCE178C93": {
+      "asset_id": "generic-putter",
+      "status": "placeholder",
+      "alt": "Putters",
+      "match_level": "placeholder"
+    },
+    "BP500-PUTTERS-ODYSSEY-AI-ONE-MILLED-ONE-T-2024-04A4F19C3F": {
+      "asset_id": "generic-putter",
+      "status": "placeholder",
+      "alt": "Putters",
+      "match_level": "placeholder"
+    },
+    "BP500-PUTTERS-ODYSSEY-TRI-HOT-5K-ONE-2022-80239B9A84": {
+      "asset_id": "generic-putter",
+      "status": "placeholder",
+      "alt": "Putters",
+      "match_level": "placeholder"
+    },
+    "BP500-PUTTERS-ODYSSEY-TRI-HOT-5K-TWO-2022-47D6B3646D": {
+      "asset_id": "generic-putter",
+      "status": "placeholder",
+      "alt": "Putters",
+      "match_level": "placeholder"
+    },
+    "BP500-PUTTERS-ODYSSEY-TRI-HOT-5K-DOUBLE-WIDE-20-8CDBABFA1C": {
+      "asset_id": "generic-putter",
+      "status": "placeholder",
+      "alt": "Putters",
+      "match_level": "placeholder"
+    },
+    "BP500-PUTTERS-ODYSSEY-ELEVEN-TOUR-LINED-2022-C4FD5FDE2C": {
+      "asset_id": "generic-putter",
+      "status": "placeholder",
+      "alt": "Putters",
+      "match_level": "placeholder"
+    },
+    "BP500-PUTTERS-ODYSSEY-TEN-2021-057A814E68": {
+      "asset_id": "generic-putter",
+      "status": "placeholder",
+      "alt": "Putters",
+      "match_level": "placeholder"
+    },
+    "BP500-PUTTERS-ODYSSEY-2-BALL-TEN-2021-FAD09D758B": {
+      "asset_id": "generic-putter",
+      "status": "placeholder",
+      "alt": "Putters",
+      "match_level": "placeholder"
+    },
+    "BP500-PUTTERS-TAYLORMADE-SPIDER-X-2019-03DB11441F": {
+      "asset_id": "generic-putter",
+      "status": "placeholder",
+      "alt": "Putters",
+      "match_level": "placeholder"
+    },
+    "BP500-PUTTERS-TAYLORMADE-SPIDER-EX-2021-D599D68812": {
+      "asset_id": "generic-putter",
+      "status": "placeholder",
+      "alt": "Putters",
+      "match_level": "placeholder"
+    },
+    "BP500-PUTTERS-TAYLORMADE-SPIDER-GTX-2023-D7DE7CC609": {
+      "asset_id": "generic-putter",
+      "status": "placeholder",
+      "alt": "Putters",
+      "match_level": "placeholder"
+    },
+    "BP500-PUTTERS-TAYLORMADE-SPIDER-GT-2022-B81B41BB54": {
+      "asset_id": "generic-putter",
+      "status": "placeholder",
+      "alt": "Putters",
+      "match_level": "placeholder"
+    },
+    "BP500-PUTTERS-TAYLORMADE-SPIDER-GT-SPLITBACK-20-D276D58EA9": {
+      "asset_id": "generic-putter",
+      "status": "placeholder",
+      "alt": "Putters",
+      "match_level": "placeholder"
+    },
+    "BP500-PUTTERS-TAYLORMADE-SPIDER-GT-NOTCHBACK-20-B0A15A861C": {
+      "asset_id": "generic-putter",
+      "status": "placeholder",
+      "alt": "Putters",
+      "match_level": "placeholder"
+    },
+    "BP500-PUTTERS-TAYLORMADE-TP-HYDRO-BLAST-SOTO-20-FB69714717": {
+      "asset_id": "generic-putter",
+      "status": "placeholder",
+      "alt": "Putters",
+      "match_level": "placeholder"
+    },
+    "BP500-PUTTERS-TAYLORMADE-TP-HYDRO-BLAST-DEL-MON-B6F7EB3BDC": {
+      "asset_id": "generic-putter",
+      "status": "placeholder",
+      "alt": "Putters",
+      "match_level": "placeholder"
+    },
+    "BP500-PUTTERS-TAYLORMADE-TP-HYDRO-BLAST-BANDON--890E8A72DE": {
+      "asset_id": "generic-putter",
+      "status": "placeholder",
+      "alt": "Putters",
+      "match_level": "placeholder"
+    },
+    "BP500-PUTTERS-TAYLORMADE-TP-RESERVE-M21-2023-4A82EF0384": {
+      "asset_id": "generic-putter",
+      "status": "placeholder",
+      "alt": "Putters",
+      "match_level": "placeholder"
+    },
+    "BP500-PUTTERS-PING-ANSER-2-2023-51AAD58A7C": {
+      "asset_id": "generic-putter",
+      "status": "placeholder",
+      "alt": "Putters",
+      "match_level": "placeholder"
+    },
+    "BP500-PUTTERS-PING-DS72-2023-0AA060A589": {
+      "asset_id": "generic-putter",
+      "status": "placeholder",
+      "alt": "Putters",
+      "match_level": "placeholder"
+    },
+    "BP500-PUTTERS-PING-TYNE-G-2023-7E68045EC6": {
+      "asset_id": "generic-putter",
+      "status": "placeholder",
+      "alt": "Putters",
+      "match_level": "placeholder"
+    },
+    "BP500-PUTTERS-PING-PRIME-TYNE-4-2023-337FE8955A": {
+      "asset_id": "generic-putter",
+      "status": "placeholder",
+      "alt": "Putters",
+      "match_level": "placeholder"
+    },
+    "BP500-PUTTERS-PING-TOMCAT-14-2023-26A3A6EFA2": {
+      "asset_id": "generic-putter",
+      "status": "placeholder",
+      "alt": "Putters",
+      "match_level": "placeholder"
+    },
+    "BP500-PUTTERS-PING-PLD-MILLED-ANSER-2022-BFD68E037F": {
+      "asset_id": "generic-putter",
+      "status": "placeholder",
+      "alt": "Putters",
+      "match_level": "placeholder"
+    },
+    "BP500-PUTTERS-PING-PLD-MILLED-PRIME-TYNE-4-2022-3AD3B9EBEC": {
+      "asset_id": "generic-putter",
+      "status": "placeholder",
+      "alt": "Putters",
+      "match_level": "placeholder"
+    },
+    "BP500-PUTTERS-SCOTTY-CAMERON-SUPER-SELECT-NEWPO-A646611918": {
+      "asset_id": "generic-putter",
+      "status": "placeholder",
+      "alt": "Putters",
+      "match_level": "placeholder"
+    },
+    "BP500-PUTTERS-SCOTTY-CAMERON-SUPER-SELECT-NEWPO-C68D1BB346": {
+      "asset_id": "generic-putter",
+      "status": "placeholder",
+      "alt": "Putters",
+      "match_level": "placeholder"
+    },
+    "BP500-PUTTERS-SCOTTY-CAMERON-SUPER-SELECT-NEWPO-5622561D1B": {
+      "asset_id": "generic-putter",
+      "status": "placeholder",
+      "alt": "Putters",
+      "match_level": "placeholder"
+    },
+    "BP500-PUTTERS-SCOTTY-CAMERON-PHANTOM-X-5-2022-3ECAF4FD18": {
+      "asset_id": "generic-putter",
+      "status": "placeholder",
+      "alt": "Putters",
+      "match_level": "placeholder"
+    },
+    "BP500-PUTTERS-SCOTTY-CAMERON-PHANTOM-X-7-2022-EE0025324B": {
+      "asset_id": "generic-putter",
+      "status": "placeholder",
+      "alt": "Putters",
+      "match_level": "placeholder"
+    },
+    "BP500-PUTTERS-SCOTTY-CAMERON-PHANTOM-X-11-2022-FFD2AFC8F1": {
+      "asset_id": "generic-putter",
+      "status": "placeholder",
+      "alt": "Putters",
+      "match_level": "placeholder"
+    },
+    "BP500-PUTTERS-BETTINARDI-BB1-2022-022EB17F41": {
+      "asset_id": "generic-putter",
+      "status": "placeholder",
+      "alt": "Putters",
+      "match_level": "placeholder"
+    },
+    "BP500-PUTTERS-BETTINARDI-BB8W-2022-BA622A7A7C": {
+      "asset_id": "generic-putter",
+      "status": "placeholder",
+      "alt": "Putters",
+      "match_level": "placeholder"
+    },
+    "BP500-PUTTERS-BETTINARDI-INOVAI-6-0-2022-F0809326CB": {
+      "asset_id": "generic-putter",
+      "status": "placeholder",
+      "alt": "Putters",
+      "match_level": "placeholder"
+    },
+    "BP500-PUTTERS-CLEVELAND-HUNTINGTON-BEACH-SOFT-4-B8C0C55DC0": {
+      "asset_id": "generic-putter",
+      "status": "placeholder",
+      "alt": "Putters",
+      "match_level": "placeholder"
+    },
+    "BP500-PUTTERS-CLEVELAND-HUNTINGTON-BEACH-SOFT-1-923A27EF2C": {
+      "asset_id": "generic-putter",
+      "status": "placeholder",
+      "alt": "Putters",
+      "match_level": "placeholder"
+    },
+    "BP500-GOLFBAGAR-CALLAWAY-FAIRWAY-14-MODEL-F849BAEAE8": {
+      "asset_id": "generic-bag",
+      "status": "placeholder",
+      "alt": "Golfbagar",
+      "match_level": "placeholder"
+    },
+    "BP500-GOLFBAGAR-CALLAWAY-CHEV-DRY-MODEL-E4DB3E8501": {
+      "asset_id": "generic-bag",
+      "status": "placeholder",
+      "alt": "Golfbagar",
+      "match_level": "placeholder"
+    },
+    "BP500-GOLFBAGAR-TAYLORMADE-FLEXTECH-MODEL-4066CD9CF9": {
+      "asset_id": "generic-bag",
+      "status": "placeholder",
+      "alt": "Golfbagar",
+      "match_level": "placeholder"
+    },
+    "BP500-GOLFBAGAR-TAYLORMADE-PRO-CART-MODEL-4608625C19": {
+      "asset_id": "generic-bag",
+      "status": "placeholder",
+      "alt": "Golfbagar",
+      "match_level": "placeholder"
+    },
+    "BP500-GOLFBAGAR-COBRA-ULTRALIGHT-SUNDAY-MODEL-D61FBF4451": {
+      "asset_id": "generic-bag",
+      "status": "placeholder",
+      "alt": "Golfbagar",
+      "match_level": "placeholder"
+    },
+    "BP500-ACEMENT-SPIDER-TOUR-V-B93D9BDBCB": {
+      "asset_id": "generic-putter",
+      "status": "placeholder",
+      "alt": "Putters",
+      "match_level": "placeholder"
+    },
+    "BP500-ACEMENT-LAB-DF3I-4743A1D47B": {
+      "asset_id": "generic-putter",
+      "status": "placeholder",
+      "alt": "Putters",
+      "match_level": "placeholder"
     }
   }
 }

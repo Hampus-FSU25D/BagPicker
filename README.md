@@ -1,5 +1,7 @@
 # BagPicker
-BagPicker är en utbildningsdemo byggd med WordPress och WooCommerce. Sortimentet använder verkliga golfmodeller och källstödda specifikationer. Priser i SEK och lager simuleras. WooCommerce registrerar demobeställningar utan betalning eller leverans.
+BagPicker är en utbildningsdemo byggd med WordPress och WooCommerce. Delar av sortimentet och specifikationerna är illustrativa eller uppskattade. Priser, lager och köp simuleras. Katalogen är ingen auktoritativ referens för golfutrustning. Demobeställningar registreras utan betalning eller leverans.
+
+Delar av katalogen bygger på [Golf Equipment Database av GolferX](https://github.com/golferx/golf-equipment-database), licensierad under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). De posterna har anpassats till utbildningsbutiken.
 
 ## Teknik
 
