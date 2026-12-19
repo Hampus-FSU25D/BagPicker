@@ -101,9 +101,13 @@ function bagpicker_catalog_filter_unit($product, $unit, $fields) {
 		}
 		$values[$key] = $slugs;
 	}
-	$iron_type = $unit->get_meta('_bagpicker_iron_type') ?: $product->get_meta('_bagpicker_iron_type');
-	if (isset($fields['iron']['choices'][$iron_type])) {
-		$values['iron'] = array($iron_type);
+	if ($fields['iron']['choices']) {
+		// This is BagPicker post metadata. Use the already primed WordPress meta cache.
+		$iron_type = get_post_meta($unit->get_id(), '_bagpicker_iron_type', true)
+			?: get_post_meta($product->get_id(), '_bagpicker_iron_type', true);
+		if (is_string($iron_type) && isset($fields['iron']['choices'][$iron_type])) {
+			$values['iron'] = array($iron_type);
+		}
 	}
 	return $values;
 }
@@ -121,7 +125,49 @@ function bagpicker_catalog_filter_unit_matches($values, $price, $selected) {
 	return true;
 }
 
-function bagpicker_catalog_filter_query($query) {
+function bagpicker_catalog_invalidate_facets() {
+	update_option('bagpicker_catalog_facets_revision', wp_generate_uuid4(), false);
+}
+add_action('woocommerce_delete_product_transients', 'bagpicker_catalog_invalidate_facets');
+add_action('woocommerce_product_set_stock', 'bagpicker_catalog_invalidate_facets');
+add_action('woocommerce_variation_set_stock', 'bagpicker_catalog_invalidate_facets');
+
+foreach (array('added_post_meta', 'updated_post_meta', 'deleted_post_meta') as $hook) {
+	add_action($hook, static function ($meta_ids, $id, $key) {
+		if ((in_array($key, array('_price', '_stock_status', '_product_attributes', '_bagpicker_iron_type'), true)
+			|| str_starts_with($key, 'attribute_'))
+			&& in_array(get_post_type($id), array('product', 'product_variation'), true)) {
+			bagpicker_catalog_invalidate_facets();
+		}
+	}, 10, 3);
+}
+
+foreach (array('created_term', 'edited_term', 'delete_term', 'deleted_term_relationships') as $hook) {
+	add_action($hook, 'bagpicker_catalog_term_changed', 10, 3);
+}
+add_action('set_object_terms', static function ($id, $terms, $term_ids, $taxonomy) {
+	bagpicker_catalog_term_changed($id, $term_ids, $taxonomy);
+}, 10, 4);
+
+function bagpicker_catalog_term_changed($id, $term_ids, $taxonomy) {
+	if (in_array($taxonomy, array('product_cat', 'product_tag', 'product_brand', 'product_type', 'product_visibility'), true)
+		|| str_starts_with($taxonomy, 'pa_')) {
+		bagpicker_catalog_invalidate_facets();
+	}
+}
+
+add_action('transition_post_status', static function ($new, $old, $post) {
+	if ($new !== $old && in_array($post->post_type, array('product', 'product_variation'), true)) {
+		bagpicker_catalog_invalidate_facets();
+	}
+}, 10, 3);
+add_action('deleted_post', static function ($id, $post) {
+	if (in_array($post->post_type, array('product', 'product_variation'), true)) {
+		bagpicker_catalog_invalidate_facets();
+	}
+}, 10, 2);
+
+function bagpicker_catalog_filter_query($query, $wc_query) {
 	$is_category = $query->is_tax('product_cat');
 	if (!$is_category && !$query->is_post_type_archive('product')) {
 		return;
@@ -131,102 +177,175 @@ function bagpicker_catalog_filter_query($query) {
 	$unit_filters = array_diff_key($selected, array('category' => true, 'brand' => true));
 
 	// Use the same search, archive and visibility constraints as the WooCommerce loop.
-	// Read the unpaginated candidates once to discover usable choices and match variations.
+	// Choices and filter matches must cover the whole archive, including later pages.
 	$args = $query->query_vars;
 	unset($args['wc_query'], $args['meta_key'], $args['offset']);
 	$candidates = new WP_Query(array_merge($args, array(
 		'posts_per_page' => -1,
 		'nopaging' => true,
 		'paged' => 1,
+		'fields' => 'ids',
 		'orderby' => 'none',
 		'no_found_rows' => true,
 		'suppress_filters' => true,
 	)));
-	$parent_ids = wp_list_pluck($candidates->posts, 'ID');
-	$variations = array();
-	if ($parent_ids) {
-		$children = get_posts(array(
-			'post_type' => 'product_variation',
-			'post_status' => 'publish',
-			'post_parent__in' => $parent_ids,
-			'numberposts' => -1,
-			'orderby' => 'none',
-			'update_post_term_cache' => false,
-		));
-		foreach ($children as $child) {
-			$variations[$child->post_parent][] = $child->ID;
+	$parent_ids = $candidates->posts;
+
+	$hide_out_of_stock = get_option('woocommerce_hide_out_of_stock_items') === 'yes';
+	$cache_key = '';
+	$signature = null;
+	$facets = false;
+	$category_id = $is_category ? $query->get_queried_object_id() : 0;
+	if (!$query->is_search() && !is_user_logged_in() && !isset($selected['category']) && (!$is_category || $category_id)) {
+		// Bound storage to one entry per public archive. Sort and pagination share choices.
+		$cache_key = 'bp_catalog_facets_' . $category_id;
+		$sorted_ids = $parent_ids;
+		sort($sorted_ids, SORT_NUMERIC);
+		$signature = array(get_option('bagpicker_catalog_facets_revision'), $hide_out_of_stock, md5(implode(',', $sorted_ids)));
+		$cached = get_transient($cache_key);
+		if (($cached['signature'] ?? null) === $signature) {
+			$facets = $cached['facets'];
 		}
 	}
 
-	$available = array();
 	$matches = array();
-	$has_prices = false;
 	$has_variable_matches = false;
-	$hide_out_of_stock = get_option('woocommerce_hide_out_of_stock_items') === 'yes';
+	if ($facets === false || $selected) {
+		list($facets, $matches, $has_variable_matches) = bagpicker_catalog_filter_scan(
+			$query, $wc_query, $parent_ids, $fields, $selected, $unit_filters, $hide_out_of_stock, $facets
+		);
+		if ($cache_key && ($cached['signature'] ?? null) !== $signature) {
+			set_transient($cache_key, array('signature' => $signature, 'facets' => $facets), 10 * MINUTE_IN_SECONDS);
+		}
+	}
+	if ($selected) {
+		$query->set('post__in', $matches ?: array(0));
+	}
+	$query->set('bagpicker_catalog_filters', $facets + array(
+		'fields' => $fields,
+		'selected' => $selected,
+		'show_variant_note' => $has_variable_matches,
+	));
+}
+add_action('woocommerce_product_query', 'bagpicker_catalog_filter_query', 20, 2);
+
+function bagpicker_catalog_filter_scan($query, $wc_query, $parent_ids, $fields, $selected, $unit_filters, $hide_out_of_stock, $facets) {
+	$collect_facets = $facets === false;
+	$available = $facets['available'] ?? array();
+	$has_prices = $facets['has_prices'] ?? false;
+	$matches = array();
+	$has_variable_matches = false;
+	$price_filters = array_intersect_key($unit_filters, array('min' => true, 'max' => true));
+	$attribute_filters = array_diff_key($unit_filters, $price_filters);
+
+	update_object_term_cache($parent_ids, 'product');
+	$products_to_scan = array();
 	foreach ($parent_ids as $id) {
+		if ($collect_facets || isset($selected['category'])) {
+			$category_terms = bagpicker_catalog_filter_terms($id, 'product_cat');
+			$categories = wp_list_pluck($category_terms, 'slug');
+			foreach ($category_terms as $term) {
+				foreach (get_ancestors($term->term_id, 'product_cat', 'taxonomy') as $ancestor_id) {
+					$ancestor = get_term($ancestor_id, 'product_cat');
+					if ($ancestor instanceof WP_Term) {
+						$categories[] = $ancestor->slug;
+					}
+				}
+			}
+			$available['category'] = ($available['category'] ?? array()) + array_fill_keys($categories, true);
+			if (isset($selected['category']) && !in_array($selected['category'], $categories, true)) {
+				continue;
+			}
+		}
+
+		$brand_matches = true;
+		if ($collect_facets || isset($selected['brand'])) {
+			$brands = bagpicker_catalog_filter_terms($id, 'product_brand');
+			if (!$brands) {
+				// Imported products use a single product tag for their brand.
+				$tags = bagpicker_catalog_filter_terms($id, 'product_tag');
+				$brands = count($tags) === 1 ? $tags : array();
+			}
+			$brand_slugs = wp_list_pluck($brands, 'slug');
+			if ($collect_facets) {
+				$available['brand'] = ($available['brand'] ?? array()) + array_fill_keys($brand_slugs, true);
+			}
+			$brand_matches = !isset($selected['brand']) || in_array($selected['brand'], $brand_slugs, true);
+		}
+		if ($collect_facets || ($brand_matches && $unit_filters)) {
+			$products_to_scan[$id] = $brand_matches;
+		} elseif ($brand_matches) {
+			$matches[] = $id;
+		}
+	}
+
+	$variations = array();
+	$scan_ids = array_keys($products_to_scan);
+	if ($scan_ids) {
+		_prime_post_caches($scan_ids, false, true);
+		// WooCommerce already provides bulk priming for variable product options.
+		if (is_callable(array($wc_query, 'prime_variable_products_transients'))) {
+			foreach (array_chunk($scan_ids, 100) as $batch) {
+				$wc_query->prime_variable_products_transients(array_map('get_post', $batch), $query);
+			}
+		}
+		$children = new WP_Query(array(
+			'post_type' => 'product_variation',
+			'post_status' => 'publish',
+			'post_parent__in' => $scan_ids,
+			'posts_per_page' => -1,
+			'orderby' => 'none',
+			'fields' => 'id=>parent',
+			'no_found_rows' => true,
+			'suppress_filters' => true,
+		));
+		foreach ($children->posts as $child) {
+			$variations[$child->post_parent][] = $child->ID;
+		}
+		foreach (array_chunk(wp_list_pluck($children->posts, 'ID'), 500) as $batch) {
+			// Loading a variation also reads its shipping class, even in the catalog.
+			_prime_post_caches($batch, true, true);
+		}
+	}
+
+	foreach ($products_to_scan as $id => $brand_matches) {
 		$product = wc_get_product($id);
 		if (!$product) {
 			continue;
 		}
-		$category_terms = bagpicker_catalog_filter_terms($id, 'product_cat');
-		$categories = wp_list_pluck($category_terms, 'slug');
-		foreach ($category_terms as $term) {
-			foreach (get_ancestors($term->term_id, 'product_cat', 'taxonomy') as $ancestor_id) {
-				$ancestor = get_term($ancestor_id, 'product_cat');
-				if ($ancestor instanceof WP_Term) {
-					$categories[] = $ancestor->slug;
-				}
-			}
-		}
-		$available['category'] = ($available['category'] ?? array()) + array_fill_keys($categories, true);
-		if (isset($selected['category']) && !in_array($selected['category'], $categories, true)) {
-			continue;
-		}
-
-		$brands = bagpicker_catalog_filter_terms($id, 'product_brand');
-		if (!$brands) {
-			// Imported products use a single product tag for their brand.
-			$tags = bagpicker_catalog_filter_terms($id, 'product_tag');
-			$brands = count($tags) === 1 ? $tags : array();
-		}
-		$brand_slugs = wp_list_pluck($brands, 'slug');
-		$available['brand'] = ($available['brand'] ?? array()) + array_fill_keys($brand_slugs, true);
-		$brand_matches = !isset($selected['brand']) || in_array($selected['brand'], $brand_slugs, true);
+		$is_variable = $product->is_type('variable');
+		$units = $is_variable ? ($variations[$id] ?? array()) : array($id);
 		$unit_matches = !$unit_filters;
-		$units = $product->is_type('variable') ? ($variations[$id] ?? array()) : array($id);
 		foreach ($units as $unit_id) {
+			if (!$collect_facets && $unit_matches) {
+				break;
+			}
 			$unit = $unit_id === $id ? $product : wc_get_product($unit_id);
 			if (!$unit || ($unit->is_type('variation') && !$unit->variation_is_visible())
 				|| ($hide_out_of_stock && !$unit->is_in_stock())) {
 				continue;
 			}
 			$values = bagpicker_catalog_filter_unit($product, $unit, $fields);
-			$price = $unit->get_price() === '' ? null : (float) wc_get_price_to_display($unit);
-			$has_prices = $has_prices || $price !== null;
-			foreach ($values as $key => $slugs) {
-				$available[$key] = ($available[$key] ?? array()) + array_fill_keys($slugs, true);
+			$has_price = $unit->get_price() !== '';
+			if ($collect_facets) {
+				$has_prices = $has_prices || $has_price;
+				foreach ($values as $key => $slugs) {
+					$available[$key] = ($available[$key] ?? array()) + array_fill_keys($slugs, true);
+				}
 			}
 			// Price, stock and technical attributes must agree on one purchasable unit.
-			$unit_matches = $unit_matches || bagpicker_catalog_filter_unit_matches($values, $price, $unit_filters);
+			if ($brand_matches && !$unit_matches && bagpicker_catalog_filter_unit_matches($values, null, $attribute_filters)) {
+				$price = $price_filters && $has_price ? (float) wc_get_price_to_display($unit) : null;
+				$unit_matches = bagpicker_catalog_filter_unit_matches($values, $price, $price_filters);
+			}
 		}
-		if ($brand_matches && $unit_matches) {
+		if ($selected && $brand_matches && $unit_matches) {
 			$matches[] = $id;
-			$has_variable_matches = $has_variable_matches || $product->is_type('variable');
+			$has_variable_matches = $has_variable_matches || ($is_variable && $unit_filters);
 		}
 	}
-
-	if ($selected) {
-		$query->set('post__in', $matches ?: array(0));
-	}
-	$query->set('bagpicker_catalog_filters', array(
-		'fields' => $fields,
-		'selected' => $selected,
-		'available' => $available,
-		'has_prices' => $has_prices,
-		'show_variant_note' => $has_variable_matches && (bool) $unit_filters,
-	));
+	return array(array('available' => $available, 'has_prices' => $has_prices), $matches, $has_variable_matches);
 }
-add_action('woocommerce_product_query', 'bagpicker_catalog_filter_query', 20);
 
 function bagpicker_catalog_filter_base_url() {
 	$url = wc_get_page_permalink('shop');
