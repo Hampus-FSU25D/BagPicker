@@ -124,14 +124,24 @@ function bagpicker_batch_redirect($args) {
 	exit;
 }
 
+function bagpicker_batch_log_rejection($stage, $reason) {
+	bagpicker_log_event('batch', array(
+		'stage' => $stage,
+		'administrator_id' => get_current_user_id(),
+		'result' => array('status' => 'rejected', 'reason' => $reason),
+	));
+}
+
 add_action('admin_post_bagpicker_batch_preview', static function () {
 	bagpicker_batch_require_access();
 	check_admin_referer('bagpicker_batch_preview');
 	$batch = bagpicker_batch_prepare($_POST);
 	if (is_string($batch)) {
+		bagpicker_batch_log_rejection('preview', $batch);
 		bagpicker_batch_redirect(array('notice' => $batch));
 	}
 	if (!set_transient('bp_batch_' . $batch['batch_id'], $batch, 20 * MINUTE_IN_SECONDS)) {
+		bagpicker_batch_log_rejection('preview', 'preview_failed');
 		bagpicker_batch_redirect(array('notice' => 'preview_failed'));
 	}
 	bagpicker_batch_redirect(array('preview' => $batch['batch_id']));
@@ -144,6 +154,7 @@ add_action('admin_post_bagpicker_batch_apply', static function () {
 	$key = 'bp_batch_' . $id;
 	$batch = wp_is_uuid($id, 4) ? get_transient($key) : false;
 	if (!$batch || $batch['administrator_id'] !== get_current_user_id() || !delete_transient($key)) {
+		bagpicker_batch_log_rejection('apply', 'needs_preview');
 		bagpicker_batch_redirect(array('notice' => 'needs_preview'));
 	}
 	$result = bagpicker_batch_apply($batch);
@@ -156,6 +167,7 @@ function bagpicker_batch_apply($batch) {
 	$value = $batch['requested_value'];
 	$option = bagpicker_batch_options()[$field] ?? null;
 	if (!isset($option['values'][$value]) || ($field === 'iron_type' && !$batch['source'])) {
+		bagpicker_batch_log_rejection('apply', 'invalid_change');
 		return new WP_Error('invalid_change', bagpicker_batch_reason('invalid_change'));
 	}
 	$batch['result'] = array('status' => 'running');

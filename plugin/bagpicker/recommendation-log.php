@@ -29,6 +29,52 @@ function bagpicker_log_event($operation, array $data) {
 	), true);
 }
 
+function bagpicker_product_metadata_labels() {
+	return array(
+		'_bagpicker_enabled' => 'Rekommendationsstatus',
+		'_bagpicker_iron_type' => 'Järnklassificering',
+		'_bagpicker_head_profile' => 'Egenskaper',
+		'_bagpicker_wedge_role' => 'Wedge-roll',
+		'_bagpicker_source_url' => 'Specifikationskälla',
+		'_bagpicker_classification_source' => 'Klassificeringskälla',
+		'_bagpicker_set_clubs' => 'Klubbinnehåll',
+	);
+}
+
+/** Audit only the persisted changes from this editor save. */
+function bagpicker_log_product_metadata_after_save($product) {
+	$before = array();
+	foreach (bagpicker_product_metadata_labels() as $key => $label) {
+		$before[$key] = $product->get_id() ? get_post_meta($product->get_id(), $key) : array();
+	}
+	$actor = get_current_user_id();
+	$record = static function ($saved) use ($product, $before, $actor, &$record) {
+		if ($saved !== $product) {
+			return;
+		}
+		remove_action('woocommerce_after_product_object_save', $record);
+		$changes = array();
+		foreach ($before as $key => $previous) {
+			$current = get_post_meta($saved->get_id(), $key);
+			if ($current !== $previous) {
+				$changes[$key] = !$previous ? 'added' : (!$current ? 'removed' : 'changed');
+			}
+		}
+		if (!$changes) {
+			return;
+		}
+		$is_variation = $saved->is_type('variation');
+		bagpicker_log_event('product_metadata', array(
+			'product_id' => $is_variation ? $saved->get_parent_id() : $saved->get_id(),
+			'variation_id' => $is_variation ? $saved->get_id() : null,
+			'editor_id' => $actor,
+			'changes' => $changes,
+			'result' => array('status' => 'success'),
+		));
+	};
+	add_action('woocommerce_after_product_object_save', $record);
+}
+
 function bagpicker_log_read($id) {
 	if (get_post_type($id) !== 'bagpicker_event' || get_post_status($id) !== 'private') {
 		return null;
@@ -59,14 +105,16 @@ function bagpicker_render_log() {
 	if (!current_user_can('manage_options')) {
 		wp_die('Du saknar behörighet att läsa BagPickers logg.', '', array('response' => 403));
 	}
-	$types = array('quick_build' => 'Rekommendation', 'quick_build_cart' => 'Varukorg', 'batch' => 'Batchändring');
+	$types = array('quick_build' => 'Rekommendation', 'quick_build_cart' => 'Varukorg',
+		'batch' => 'Batchändring', 'product_metadata' => 'Produktmetadata');
 	$statuses = array('ok' => 'Förslag skapat', 'invalid_input' => 'Ogiltiga indata', 'insufficient_budget' => 'Otillräcklig budget',
 		'missing_equipment' => 'Utrustning saknas', 'catalog_unavailable' => 'Katalogen är otillgänglig', 'generation_failed' => 'Genereringen misslyckades',
 		'added' => 'Uppsättning tillagd', 'price_confirmation' => 'Prisändring väntar på godkännande', 'addition_failed' => 'Tillägg misslyckades',
 		'unavailable' => 'Artikel otillgänglig', 'over_budget' => 'Priset överskrider budgeten', 'invalid_or_expired' => 'Ogiltigt eller utgånget förslag',
 		'outdated' => 'Inaktuellt förslag', 'catalog_changed' => 'Katalogen har ändrats', 'invalid_configuration' => 'Ogiltig uppsättning',
 		'validation_failed' => 'Validering misslyckades', 'busy' => 'Varukorgen behandlar en annan begäran',
-		'running' => 'Påbörjad', 'success' => 'Genomförd', 'partial' => 'Delvis genomförd', 'failed' => 'Misslyckad', 'skipped' => 'Överhoppad', 'validated' => 'Validerad');
+		'running' => 'Påbörjad', 'success' => 'Genomförd', 'partial' => 'Delvis genomförd', 'failed' => 'Misslyckad',
+		'skipped' => 'Överhoppad', 'validated' => 'Validerad', 'rejected' => 'Avvisad');
 	$type = bagpicker_batch_input($_GET, 'event_type');
 	$status = bagpicker_batch_input($_GET, 'event_status');
 	$page = max(1, absint(bagpicker_batch_input($_GET, 'log_page')));
@@ -114,7 +162,27 @@ function bagpicker_render_log() {
 	<?php
 }
 
+function bagpicker_log_rejection_reason($type, $data) {
+	$reason = $data['result']['reason'] ?? '';
+	if ($type === 'batch') {
+		$stage = ($data['stage'] ?? '') === 'preview' ? 'Förhandsgranskning' : 'Genomförande';
+		return $stage . ' · ' . bagpicker_batch_reason($reason);
+	}
+	return array(
+		'invalid_or_expired_form' => 'Ogiltigt eller utgånget formulär',
+		'busy' => 'En begäran bearbetas redan',
+		'rate_limited' => 'För många begäranden på kort tid',
+	)[$reason] ?? 'Begäran avvisades';
+}
+
 function bagpicker_log_summary($type, $data, $statuses) {
+	if (($data['result']['status'] ?? '') === 'rejected') {
+		return bagpicker_log_rejection_reason($type, $data);
+	}
+	if ($type === 'product_metadata') {
+		return sprintf('Produkt #%d%s · %d ändrade fält', (int) $data['product_id'],
+			empty($data['variation_id']) ? '' : ' · Variant #' . (int) $data['variation_id'], count($data['changes']));
+	}
 	if ($type === 'batch') { $result = $data['result'] ?? array(); return sprintf('%s · %d valda, %d ändrade, %d överhoppade, %d misslyckade',
 		bagpicker_batch_options()[$data['field']]['label'] ?? 'Batchändring', (int) ($result['selected'] ?? count($data['products'] ?? array())), (int) ($result['applied'] ?? 0), (int) ($result['skipped'] ?? 0), (int) ($result['failed'] ?? 0)); }
 	if ($type === 'quick_build') { $result = $data['result'] ?? array(); $recommendations = $result['recommendations'] ?? array(); $counts = array_column($recommendations, 'club_count');
@@ -122,6 +190,24 @@ function bagpicker_log_summary($type, $data, $statuses) {
 	return $statuses[$data['result']['status'] ?? ''] ?? 'Varukorgshändelse';
 }
 function bagpicker_render_log_event_details($type, $data, $statuses) {
+	if (($data['result']['status'] ?? '') === 'rejected') {
+		echo '<p>' . esc_html(bagpicker_log_rejection_reason($type, $data)) . '</p>';
+		if ($type === 'batch') {
+			printf('<p>Administratör #%d</p>', (int) ($data['administrator_id'] ?? 0));
+		}
+		return;
+	}
+	if ($type === 'product_metadata') {
+		printf('<p>%s · Redigerare #%d</p>', esc_html(bagpicker_log_summary($type, $data, $statuses)), (int) $data['editor_id']);
+		$labels = bagpicker_product_metadata_labels();
+		$actions = array('added' => 'Tillagt', 'removed' => 'Borttaget', 'changed' => 'Ändrat');
+		echo '<ul>';
+		foreach ($data['changes'] as $key => $change) {
+			echo '<li>' . esc_html(($labels[$key] ?? $key) . ' · ' . ($actions[$change] ?? $change)) . '</li>';
+		}
+		echo '</ul>';
+		return;
+	}
 	if ($type === 'batch') { printf('<p><strong>Batch-ID:</strong> %s &nbsp; <strong>Administratör:</strong> #%d</p>', esc_html($data['batch_id'] ?? '–'), (int) ($data['administrator_id'] ?? 0)); bagpicker_render_batch_record($data); return; }
 	if ($type === 'quick_build') {
 		$input = $data['input'] ?? array(); $result = $data['result'] ?? array();

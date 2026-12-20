@@ -318,6 +318,7 @@ function bagpicker_save_product_metadata($product) {
 		return;
 	}
 
+	bagpicker_log_product_metadata_after_save($product);
 	$product->update_meta_data('_bagpicker_enabled', isset($_POST['_bagpicker_enabled']) && 'yes' === wp_unslash($_POST['_bagpicker_enabled']) ? 'yes' : 'no');
 	if (isset($_POST['_bagpicker_wedge_role'])) {
 		bagpicker_save_wedge_role($product, wp_unslash($_POST['_bagpicker_wedge_role']));
@@ -408,6 +409,7 @@ function bagpicker_save_variation_metadata($variation_id, $loop) {
 	if (!$variation) {
 		return;
 	}
+	bagpicker_log_product_metadata_after_save($variation);
 	if (isset($posted['wedge_role'])) {
 		bagpicker_save_wedge_role($variation, $posted['wedge_role']);
 	}

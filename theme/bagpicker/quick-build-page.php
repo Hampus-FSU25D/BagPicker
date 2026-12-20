@@ -112,12 +112,27 @@ function bagpicker_quick_build_valid_form($session) {
 		&& wp_verify_nonce($nonce, 'bagpicker_qb_' . $session . $form . $issued);
 }
 
+function bagpicker_log_quick_build_rejection($reason, $network) {
+	if (!function_exists('bagpicker_log_event')) {
+		return;
+	}
+	// Keep repeated public rejections from filling the activity log.
+	$key = 'bp_qb_rejection_' . $reason . '_' . $network;
+	if (!get_transient($key)) {
+		set_transient($key, true, MINUTE_IN_SECONDS);
+		bagpicker_log_event('quick_build', array('result' => array('status' => 'rejected', 'reason' => $reason)));
+	}
+}
+
 function bagpicker_submit_quick_build($state, $session) {
 	$state = bagpicker_quick_build_submitted_state($state);
 	$request = bagpicker_quick_build_request($state);
 	$form = bagpicker_quick_build_post_value('qb_form');
 	$now = time();
+	// Use a short-lived network counter without storing the address itself.
+	$network = substr(wp_hash($_SERVER['REMOTE_ADDR'] ?? 'unknown'), 0, 32);
 	if (!bagpicker_quick_build_valid_form($session)) {
+		bagpicker_log_quick_build_rejection('invalid_or_expired_form', $network);
 		status_header(403);
 		$state['notice'] = 'Formuläret har gått ut. Dina uppgifter finns kvar och kan skickas igen.';
 		return $state;
@@ -130,8 +145,6 @@ function bagpicker_submit_quick_build($state, $session) {
 		return array_replace($state, $previous);
 	}
 
-	// Use a short-lived network counter without storing the address itself.
-	$network = substr(wp_hash($_SERVER['REMOTE_ADDR'] ?? 'unknown'), 0, 32);
 	$rate_key = 'bp_qb_rate_' . $network;
 	$lock = 'bp_qb_lock_' . $network;
 	$locked_at = (int) get_option($lock, 0);
@@ -139,6 +152,7 @@ function bagpicker_submit_quick_build($state, $session) {
 		delete_option($lock);
 	}
 	if (!add_option($lock, $now, '', false)) {
+		bagpicker_log_quick_build_rejection('busy', $network);
 		status_header(429);
 		$state['notice'] = 'En begäran bearbetas redan. Vänta ett ögonblick och försök sedan igen.';
 		return $state;
@@ -153,6 +167,7 @@ function bagpicker_submit_quick_build($state, $session) {
 			$rate = array('count' => 0, 'until' => $now + MINUTE_IN_SECONDS);
 		}
 		if ($rate['count'] >= 20) {
+			bagpicker_log_quick_build_rejection('rate_limited', $network);
 			status_header(429);
 			$state['notice'] = 'Många förslag har begärts på kort tid. Vänta en minut och försök igen.';
 			return $state;
